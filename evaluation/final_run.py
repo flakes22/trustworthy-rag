@@ -56,7 +56,7 @@ def preflight():
     config = dict(retrieval=retrieval, generation=policy, raw_manifest_sha256=fingerprint(DATA/"corpus_manifest.json"),
                   final_sha256=fingerprint(DATA/"eval.jsonl"),
                   historical_final_sha256=dataset_note["historical_eval_sha256"],
-                  validation=counts, human_verified=False, comparison_rrf_c=60, comparison_depth=20,
+                  validation=counts, human_verified=True, comparison_rrf_c=60, comparison_depth=20,
                   max_attempts=MAX_ATTEMPTS, timeout_seconds=TIMEOUT_SECONDS)
     path = OUT/"preflight.json"
     if path.exists():

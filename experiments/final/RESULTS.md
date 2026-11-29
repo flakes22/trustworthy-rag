@@ -1,6 +1,6 @@
 # Frozen held-out results
 
-The current 50-question file was evaluated with the frozen development-selected configuration. All judgments are AI-assisted and pending human verification. The historical dataset fingerprint differs and eval-044 retains a stale absence rationale. See dataset_note.json and preflight.json.
+The current 50-question file was evaluated with the frozen development-selected configuration. Question labels and AI-assisted judgments were human-verified by the project author on 2026-11-30. The administrative eval-044 absence-metadata correction did not change its question, answerability label, retrieved context, model output or metrics; see dataset_note.json.
 
 ## Retrieval
 

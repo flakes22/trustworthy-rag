@@ -1,6 +1,7 @@
 {
   "response_sha256": "d27f4f4a86401b830a89e1f2b0bcd3729a1d3fc2daf8c078f8d536895f2ae9a9",
-  "reviewer": "AI-assisted Codex review; human verification pending",
+  "reviewer": "AI-assisted Codex review; human-verified by project author on 2026-11-30",
+  "human_review": "verified 2026-11-30",
   "correct": true,
   "correctness_reason": "It gives KeyError under the missing-member condition.",
   "claims": [

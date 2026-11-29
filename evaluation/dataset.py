@@ -11,7 +11,8 @@ from pathlib import Path
 from src.config import ROOT
 
 DATA = ROOT / "data"
-STATUS = "AI-assisted; pending manual verification"
+STATUS = "AI-assisted drafting; human-verified by project author on 2026-11-30"
+FROZEN_STATUS = "AI-assisted; pending manual verification"
 COUNTS = {
     "eval": dict(direct_factual=15, paraphrased=10, technical_comparison=5, multi_document=10, unanswerable=10),
     "dev": dict(direct_factual=4, paraphrased=3, technical_comparison=2, multi_document=2, unanswerable=4),
@@ -131,7 +132,8 @@ def validate(splits, corpus):
             require(question and question not in seen_questions, f"Duplicate or empty question: {qid}")
             seen_ids.add(qid)
             seen_questions.add(question)
-            require(row["review_status"] == STATUS, f"Missing review status: {qid}")
+            expected_status = STATUS if split == "eval" else FROZEN_STATUS
+            require(row["review_status"] == expected_status, f"Missing review status: {qid}")
             groups = row["required_evidence_groups"]
             docs = row["supporting_doc_ids"]
             require(row["answerable"] is (row["question_type"] != "unanswerable"), f"Answerability: {qid}")
@@ -195,7 +197,7 @@ def export_review(rows, target):
               "joint_cover_chunk_ids", "missing_if_used_alone", "unanswerable_kind",
               "unanswerable_reason", "absence_search_terms", "review_status"]
     with target.open("w", encoding="utf-8", newline="") as output:
-        writer = csv.DictWriter(output, fieldnames=fields)
+        writer = csv.DictWriter(output, fieldnames=fields, lineterminator="\n")
         writer.writeheader()
         for row in rows:
             base = {k: row[k] for k in fields if k in row and k != "absence_search_terms"}

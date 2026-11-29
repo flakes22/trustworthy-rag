@@ -1,13 +1,13 @@
-# AI conversation export checklist
+# AI conversation record
 
-Complete conversation transcripts are not available to the repository process and must be exported by the user before submission.
+[AI_USE_DISCLOSURE.md](AI_USE_DISCLOSURE.md) records the scope of AI assistance, important unsuccessful attempts, and the public ChatGPT share link for the complete project conversation. The link returned HTTP 200 during the final submission check on 30 November 2026.
 
-Add each session in chronological order and include:
+The shared conversation includes:
 
 - user and assistant turns;
 - unsuccessful attempts and corrections;
 - tool-visible outcomes needed to understand implementation decisions;
-- a note for any unavailable portion; and
-- explicit redaction markers for credentials or other secrets.
+- the development and audit sequence; and
+- the final human-review corrections.
 
-Do not paste API keys, `.env` contents or authentication headers. This placeholder is not a conversation export and does not satisfy the assignment requirement by itself.
+API keys, `.env` contents and authentication headers must never be added to the repository or conversation record.

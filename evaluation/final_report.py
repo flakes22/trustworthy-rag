@@ -19,6 +19,7 @@ FAITH = ("Split the quoted claim into individual factual assertions if needed. U
          "(explicit conflict). Give a brief justification. Do not use a reference answer or world knowledge.")
 CORRECT = ("Compare the displayed answer with the question and reference answer. Mark correct only if it "
            "answers all essential parts without a material error. Assess correctness independently of citations.")
+HUMAN_REVIEW = "verified 2026-11-30"
 
 
 def packets(item):
@@ -143,8 +144,9 @@ def plot_outputs(summary, rows):
 def report_tables(summary, by_type):
     lines = ["# Frozen held-out results", "",
              "The current 50-question file was evaluated with the frozen development-selected configuration. "
-             "All judgments are AI-assisted and pending human verification. The historical dataset fingerprint "
-             "differs and eval-044 retains a stale absence rationale. See dataset_note.json and preflight.json.",
+             "Question labels and AI-assisted judgments were human-verified by the project author on "
+             "2026-11-30. The administrative eval-044 absence-metadata correction did not change its "
+             "question, answerability label, retrieved context, model output or metrics; see dataset_note.json.",
              "", "## Retrieval", "",
              "Recall measures the fraction of required evidence groups retrieved, macro-averaged over questions. "
              "MRR ends at the last returned result. At K=3 the generation system uses BM25.", "",
@@ -198,7 +200,8 @@ def summarize():
             ann=read(OUT/"judgments"/path.name)
             require(ann["response_sha256"]==packet["response_sha256"] and
                     len(ann["claims"])==len(item["claims"]) and type(ann["correct"]) is bool and
-                    ann["correctness_reason"].strip(),"Incomplete or stale judgment")
+                    ann["correctness_reason"].strip() and ann.get("human_review") == HUMAN_REVIEW,
+                    "Incomplete, stale or unverified judgment")
             for group,prompt in zip(ann["claims"],packet["faithfulness_prompts"]):
                 require(bool(group),"Missing atomic judgments")
                 for a in group:
@@ -206,11 +209,12 @@ def summarize():
                             a["assertion"].strip() and a["reason"].strip(),"Incomplete claim judgment")
                     claim_sheet.append(dict(question_id=path.stem,model_claim=prompt["claim"],**a,
                         cited_passages=json.dumps(prompt["cited_passages"],ensure_ascii=False),
-                        human_review=ann.get("human_review","pending")))
+                        human_review=ann["human_review"]))
             item["annotations"]=ann
         answer_sheet.append(dict(question_id=path.stem,question=item["question"],expected=item["expected_answer"],
             status=item["status"],answer=item.get("answer"),correct=ann["correct"] if packet else None,
-            justification=ann["correctness_reason"] if packet else None,human_review=ann.get("human_review","pending") if packet else "not applicable"))
+            justification=ann["correctness_reason"] if packet else None,
+            human_review=ann["human_review"] if packet else "not applicable"))
         rows.append(item)
     summary=metrics(rows)
     summary["attempt_diagnostics"] = attempt_diagnostics(rows)

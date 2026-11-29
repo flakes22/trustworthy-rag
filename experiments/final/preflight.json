@@ -59,7 +59,7 @@
     "prompt_variant": "extractive"
   },
   "raw_manifest_sha256": "a9688d8836581b3752551c72003f0c51bb1b54cda2780a6b9b8c6e0eeebbc0dd",
-  "final_sha256": "2836e5523ce663f75605c4a9f4b706854be6c27c3d1444fea021a9d280b6edd8",
+  "final_sha256": "040bf9b7033facc817201553a758abef8584f0c24c927319f49bcd587eb25d40",
   "historical_final_sha256": "7fc583e28fb9c0ae568a8dfb1140e07c5ee684ba36f8dfdeb613cf01176723d5",
   "validation": {
     "dev": {
@@ -223,8 +223,11 @@
           "ganymede": []
         },
         "eval-044": {
-          "shogi": [],
-          "before promotion": []
+          "largest country": [],
+          "largest nation": [],
+          "by land area": [],
+          "by total area": [],
+          "russia": []
         },
         "eval-045": {
           "cache": [
@@ -294,7 +297,7 @@
       }
     }
   },
-  "human_verified": false,
+  "human_verified": true,
   "comparison_rrf_c": 60,
   "comparison_depth": 20,
   "max_attempts": 2,

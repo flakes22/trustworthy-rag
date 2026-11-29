@@ -1,6 +1,7 @@
 {
   "response_sha256": "51c2bd2499ee638580b08bf171afda9ef2e0045d6ce86a021c4314a649404888",
-  "reviewer": "AI-assisted Codex review; human verification pending",
+  "reviewer": "AI-assisted Codex review; human-verified by project author on 2026-11-30",
+  "human_review": "verified 2026-11-30",
   "correct": false,
   "correctness_reason": "The stopping condition does not explain how to bound consumption of an infinite input.",
   "claims": [

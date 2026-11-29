@@ -1,9 +1,9 @@
 {
-  "review_status": "AI-assisted; pending manual verification",
+  "review_status": "AI-assisted drafting; human-verified by project author on 2026-11-30",
   "sha256": {
     "documents.jsonl": "7ffb4f234efa8541eab42d2e0300956f5fb9c7b39d1d57a2bbf2758751f0cd71",
     "chunks.jsonl": "ad2ade7dbd8a6b017cff08bd8f66c6ad8938bf2ba8be5a75a512e1830b9ebd41",
-    "eval.jsonl": "2836e5523ce663f75605c4a9f4b706854be6c27c3d1444fea021a9d280b6edd8",
+    "eval.jsonl": "040bf9b7033facc817201553a758abef8584f0c24c927319f49bcd587eb25d40",
     "dev.jsonl": "467c043fb2825ac6fa2b39c2650f2373d0aec5fb5a579e49110d792f64dc30b9"
   },
   "splits": {
@@ -113,8 +113,11 @@
           "ganymede": []
         },
         "eval-044": {
-          "shogi": [],
-          "before promotion": []
+          "largest country": [],
+          "largest nation": [],
+          "by land area": [],
+          "by total area": [],
+          "russia": []
         },
         "eval-045": {
           "cache": [

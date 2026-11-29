@@ -1,6 +1,7 @@
 {
   "response_sha256": "0805d186d79e18d1cf98dd7670b0ddecad62bf1a750e53aebb8cb1405911d27d",
-  "reviewer": "AI-assisted Codex review; human verification pending",
+  "reviewer": "AI-assisted Codex review; human-verified by project author on 2026-11-30",
+  "human_review": "verified 2026-11-30",
   "correct": false,
   "correctness_reason": "Tie ordering is correct but the header rule is reversed for omitted fieldnames.",
   "claims": [

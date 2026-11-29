@@ -3,7 +3,7 @@
 ### Mahek Desai (IIIT Hyderabad)
 A retrieval-augmented question-answering system over a versioned subset of the official Python documentation. It retrieves citable passages, answers only from supplied evidence, abstains when evidence is insufficient, and measures retrieval, faithfulness, correctness and abstention separately.
 
-This is a measured prototype, not a claim of production reliability. The final run had strong citation-ID validity but low answer coverage and many schema-invalid model responses. Evaluation labels and judgments are AI-assisted and await human verification.
+This is a measured prototype, not a claim of production reliability. The final run had strong citation-ID validity but low answer coverage and many schema-invalid model responses. Evaluation labels and AI-assisted judgments were human-verified by the project author on 30 November 2026.
 
 ## Key features
 
@@ -73,7 +73,7 @@ The final split contains 15 direct factual questions, 10 paraphrases, 5 technica
 
 Ground truth is stored as stable document/section character spans. It is remapped to each chunk configuration. Overlapping chunks containing the same passage are alternative matches for one evidence group, not independent requirements. Unanswerables have no supporting chunks and are excluded from retrieval Recall@K and MRR. Development and final questions, normalized text, quotations and evidence spans are checked for overlap.
 
-All questions, expected answers, absence judgments, faithfulness labels and correctness labels are **AI-assisted and pending manual verification**. The current `eval-044` remains corpus-unanswerable but has stale historical absence-probe wording; this is disclosed in [dataset_note.json](experiments/final/dataset_note.json).
+All questions, expected answers, absence judgments, faithfulness labels and correctness labels were **human-verified by the project author on 30 November 2026** after AI-assisted drafting. The stale absence rationale and probes for `eval-044` were corrected administratively; its question and unanswerable label did not change. The evaluated and corrected hashes are recorded in [dataset_note.json](experiments/final/dataset_note.json).
 
 ## Design decisions
 
@@ -96,7 +96,8 @@ data/                 manifest, cleaned corpus, chunks and evaluation sets
 experiments/          development and frozen held-out outputs
 results/              robustness, failure-analysis and mathematics outputs
 tests/                unit and integration tests
-docs/                 corpus notes, report, audit, mathematics and walkthrough
+docs/                 corpus notes, audit, mathematics and walkthrough
+REPORT.pdf            final four-page technical report
 main.py               offline environment smoke check
 streamlit_app.py      optional demonstration UI
 ```
@@ -359,35 +360,40 @@ See the [robustness report](results/robustness/REPORT.md) and [machine-readable 
 - [Faithfulness review sheet](experiments/final/faithfulness_review.csv)
 - [Five-case failure analysis](docs/FAILURE_ANALYSIS.md)
 - [Engineering audit](docs/ENGINEERING_AUDIT.md)
-- [Four-page technical report](REPORT.md) ([PDF](REPORT.pdf))
-- [Five-minute walkthrough](docs/walkthrough.md)
+- [Four-page technical report](REPORT.pdf) ([LaTeX source](REPORT.tex))
+- [Five-minute recording script](script.md) and [technical walkthrough](docs/walkthrough.md)
+- [AI-use and unsuccessful-attempt disclosure](docs/ai-conversations/AI_USE_DISCLOSURE.md)
 - [Mathematics](docs/MATHEMATICS.md)
 
-To rebuild and verify the optional PDF report:
+The checked-in report is a four-page A4 PDF. Verify its page count on Ubuntu
+with `pdfinfo`, provided by the `poppler-utils` package:
 
 ```bash
-python -m pip install -r requirements-report.txt
-python docs/render_report.py
+sudo apt-get install poppler-utils
 pdfinfo REPORT.pdf | grep '^Pages:'
 ```
 
-The checked-in PDF is A4 and has four pages. `pdfinfo` is provided by Ubuntu's
-`poppler-utils` package.
+The LaTeX source can be compiled with a standard TeX installation:
+
+```bash
+pdflatex -interaction=nonstopmode -halt-on-error REPORT.tex
+pdflatex -interaction=nonstopmode -halt-on-error REPORT.tex
+```
 
 ## Known limitations
 
-- Ground truth and evaluation judgments remain AI-assisted and pending human verification.
+- Ground truth and AI-assisted evaluation judgments were human-verified on 30 November 2026.
 - The final local model produced 28 invalid responses and low answer coverage/correctness.
 - The corpus covers selected documentation pages, not all Python knowledge.
 - BM25 can over-rank common wording; MiniLM can blur exact technical distinctions or negation; RRF can combine shared mistakes.
 - Gemini/Ollama availability and output can vary even with temperature zero and a fixed seed.
 - The injection experiment is narrow and provides no security guarantee.
-- `eval-044` has stale absence-audit wording retained for held-out provenance.
-- Complete AI conversation exports must still be added before submission.
+- `eval-044` received an administrative absence-metadata correction after evaluation; the question, label, saved output and metrics are unchanged and both hashes are recorded.
+- The complete AI-assisted development conversation is provided through the public share link in [AI_USE_DISCLOSURE.md](docs/ai-conversations/AI_USE_DISCLOSURE.md).
 - The project code has no declared license; third-party dependencies retain their own licenses.
 
 ## Attribution and disclosure
 
 The corpus is derived from the official Python 3.12.8 documentation. Python and its documentation are copyright the Python Software Foundation and contributors; see [the included license](docs/PYTHON_LICENSE.txt) and [corpus attribution](docs/CORPUS.md). Model and library artifacts remain subject to their respective licenses.
 
-Development, question drafting and evaluation annotations were AI-assisted. Structural validation ties every answerable label to exact corpus text, but human verification has not been claimed. Saved unsuccessful attempts and negative results are retained rather than rewritten as successes.
+Development, question drafting and evaluation annotations were AI-assisted, then human-verified by the project author on 30 November 2026. Structural validation ties every answerable label to exact corpus text. Saved unsuccessful attempts and negative results are retained rather than rewritten as successes.

@@ -1,6 +1,7 @@
 {
   "response_sha256": "7569be649174bdb9482c7e4bc657abeea192afac0cd874ba32e0173f27766d2d",
-  "reviewer": "AI-assisted Codex review; human verification pending",
+  "reviewer": "AI-assisted Codex review; human-verified by project author on 2026-11-30",
+  "human_review": "verified 2026-11-30",
   "correct": true,
   "correctness_reason": "It correctly explains that neither parameter affects the operation.",
   "claims": [

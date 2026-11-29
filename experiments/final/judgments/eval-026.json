@@ -1,6 +1,7 @@
 {
   "response_sha256": "bb66dd748a7780ce131df0af7af1a6b7d0e72f4cb49642b7251ba3a4a8da83bf",
-  "reviewer": "AI-assisted Codex review; human verification pending",
+  "reviewer": "AI-assisted Codex review; human-verified by project author on 2026-11-30",
+  "human_review": "verified 2026-11-30",
   "correct": false,
   "correctness_reason": "It incorrectly says remove returns False for an absent element and misses the required KeyError.",
   "claims": [

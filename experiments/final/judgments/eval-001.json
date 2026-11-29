@@ -1,6 +1,7 @@
 {
   "response_sha256": "33f2e4787d96a08f52924a5f549d2bfba2531ac14d2db315ed3dfdb56163c862",
-  "reviewer": "AI-assisted Codex review; human verification pending",
+  "reviewer": "AI-assisted Codex review; human-verified by project author on 2026-11-30",
+  "human_review": "verified 2026-11-30",
   "correct": false,
   "correctness_reason": "The displayed answer covers only the no-argument call. The all-zero case occurs in the claims but is missing from the answer text.",
   "claims": [

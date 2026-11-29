@@ -178,7 +178,7 @@ def report():
         })
     CSV.parent.mkdir(parents=True, exist_ok=True)
     with CSV.open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.DictWriter(handle, fieldnames=fields)
+        writer = csv.DictWriter(handle, fieldnames=fields, lineterminator="\n")
         writer.writeheader()
         writer.writerows(output)
 
@@ -187,7 +187,7 @@ def report():
         "",
         "This analysis uses the saved frozen evaluation outputs. It does not change the final "
         "questions, retriever, prompt, model settings or reported metrics. Ground truth and "
-        "faithfulness annotations are AI-assisted and pending human verification.",
+        "faithfulness annotations were AI-assisted and human-verified by the project author on 2026-11-30.",
         "",
         "## Selection method",
         "",

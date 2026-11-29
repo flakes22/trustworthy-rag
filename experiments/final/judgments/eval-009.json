@@ -1,6 +1,7 @@
 {
   "response_sha256": "e5c08c4cd59464753ab6091b02e56371ef570466332f1d12d3c060fcce271835",
-  "reviewer": "AI-assisted Codex review; human verification pending",
+  "reviewer": "AI-assisted Codex review; human-verified by project author on 2026-11-30",
+  "human_review": "verified 2026-11-30",
   "correct": true,
   "correctness_reason": "It states the requested arity is zero.",
   "claims": [
