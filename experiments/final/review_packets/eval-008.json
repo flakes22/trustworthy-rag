@@ -1,0 +1,20 @@
+{
+  "question_id": "eval-008",
+  "response_sha256": "0c0e050315c274f7f94259175ad5cd355f3fc2db8fff6a8bdef71014c89adf03",
+  "faithfulness_prompts": [
+    {
+      "instruction": "Split the quoted claim into individual factual assertions if needed. Using ONLY the attached cited passages, mark each supported, unsupported (insufficient evidence), or contradicted (explicit conflict). Give a brief justification. Do not use a reference answer or world knowledge.",
+      "claim": "If an enumeration contains an alias, the @enum.unique decorator raises a ValueError with the details: duplicate values found in <enum 'Mistake'>: FOUR -> THREE.",
+      "cited_passages": {
+        "library/enum#utilities-and-decorators:160-32:406-560": "an enumeration’s __members__, gathering any aliases it finds; if any are found ValueError is raised with the details:\n\n>>> from enum import Enum, unique\n>>> @unique\n... class Mistake(Enum):\n...     ONE = 1\n...     TWO = 2\n...     THREE = 3\n...     FOUR = 3\n...\nTraceback (most recent call last):\n...\nValueError: duplicate values found in <enum 'Mistake'>: FOUR -> THREE\n\n@enum.verify\n\nA class decorator specifically for enumerations. Members from EnumCheck are used to specify which constraints should be checked on the decorated enumeration.\n\n"
+      }
+    }
+  ],
+  "correctness_prompt": {
+    "instruction": "Compare the displayed answer with the question and reference answer. Mark correct only if it answers all essential parts without a material error. Assess correctness independently of citations.",
+    "question": "What does the enum.unique decorator do if an enumeration contains an alias?",
+    "answer": "If an enumeration contains an alias, the @enum.unique decorator raises a ValueError with the details: duplicate values found in <enum 'Mistake'>: FOUR -> THREE.",
+    "reference": "It raises ValueError with details of the alias.",
+    "answerable": true
+  }
+}

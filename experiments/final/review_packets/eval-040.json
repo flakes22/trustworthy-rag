@@ -1,0 +1,27 @@
+{
+  "question_id": "eval-040",
+  "response_sha256": "9411261ed8c1d0c899a5c1cd581592906b03a3de55f2fefa7b6c226e3120c4ce",
+  "faithfulness_prompts": [
+    {
+      "instruction": "Split the quoted claim into individual factual assertions if needed. Using ONLY the attached cited passages, mark each supported, unsupported (insufficient evidence), or contradicted (explicit conflict). Give a brief justification. Do not use a reference answer or world knowledge.",
+      "claim": "The path read returns a bytes object.",
+      "cited_passages": {
+        "library/pathlib#reading-and-writing-files:160-32:196-323": "().\n\nAdded in version 3.5.\n\nPath.read_bytes()\n\nReturn the binary contents of the pointed-to file as a bytes object:\n\n>>> p = Path('my_binary_file')\n>>> p.write_bytes(b'Binary file contents')\n20\n>>> p.read_bytes()\nb'Binary file contents'\n\nAdded in version 3.5.\n\nPath.write_text(data, encoding=None, errors=None, newline=None)\n\nOpen the file pointed to in text mode, write data to it, and close the file:\n\n"
+      }
+    },
+    {
+      "instruction": "Split the quoted claim into individual factual assertions if needed. Using ONLY the attached cited passages, mark each supported, unsupported (insufficient evidence), or contradicted (explicit conflict). Give a brief justification. Do not use a reference answer or world knowledge.",
+      "claim": "As long as the view exists, the BytesIO object cannot be resized or closed.",
+      "cited_passages": {
+        "library/io#buffered-streams:160-32:120-274": "and writable view over the contents of the buffer without copying them. Also, mutating the view will transparently update the contents of the buffer:\n\n>>> b = io.BytesIO(b\"abcdef\")\n>>> view = b.getbuffer()\n>>> view[2:4] = b\"56\"\n>>> b.getvalue()\nb'ab56ef'\n\nNote\n\nAs long as the view exists, the BytesIO object cannot be resized or closed.\n\nAdded in version 3.2.\n\ngetvalue()\n\nReturn bytes containing the entire contents of the buffer.\n\nread1(size=-1, /)\n\nIn BytesIO, this is the same as read().\n\n"
+      }
+    }
+  ],
+  "correctness_prompt": {
+    "instruction": "Compare the displayed answer with the question and reference answer. Mark correct only if it answers all essential parts without a material error. Assess correctness independently of citations.",
+    "question": "I use pathlib.Path.read_bytes() to load a file into memory, then wrap the result in io.BytesIO and keep its getbuffer() view. What type does the path read return, and can I resize or close the BytesIO while that view lives?",
+    "answer": "The path read returns a bytes object. As long as the view exists, the BytesIO object cannot be resized or closed.",
+    "reference": "The path read returns bytes. While the view exists, the BytesIO object can neither be resized nor closed.",
+    "answerable": true
+  }
+}

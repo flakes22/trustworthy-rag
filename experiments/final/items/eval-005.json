@@ -1,0 +1,129 @@
+{
+  "question_id": "eval-005",
+  "question": "Does dataclasses.fields() include an InitVar pseudo-field?",
+  "question_type": "direct_factual",
+  "answerable": true,
+  "expected_answer": "No. An InitVar is an init-only pseudo-field and fields() omits it.",
+  "required_evidence_groups": [
+    {
+      "group_id": "g1",
+      "answer_point": "No. An InitVar is an init-only pseudo-field and fields() omits it.",
+      "passages": [
+        {
+          "passage_id": "library/dataclasses#init-only-variables@0-534",
+          "doc_id": "library/dataclasses",
+          "section_anchor": "init-only-variables",
+          "char_start": 0,
+          "char_end": 534,
+          "text": "Another place where @dataclass inspects a type annotation is to determine if a field is an init-only variable. It does this by seeing if the type of a field is of type dataclasses.InitVar. If a field is an InitVar, it is considered a pseudo-field called an init-only field. As it is not a true field, it is not returned by the module-level fields() function. Init-only fields are added as parameters to the generated __init__() method, and are passed to the optional __post_init__() method. They are not otherwise used by dataclasses.",
+          "source_url": "https://docs.python.org/release/3.12.8/library/dataclasses.html#init-only-variables",
+          "matching_chunk_ids": [
+            "library/dataclasses#init-only-variables:160-32:0-145"
+          ]
+        }
+      ]
+    }
+  ],
+  "supporting_doc_ids": [
+    "library/dataclasses"
+  ],
+  "review_status": "AI-assisted; pending manual verification",
+  "status": "answered",
+  "answer": "Does not return pseudo-fields which are ClassVar or InitVar.",
+  "claims": [
+    {
+      "text": "pseudo-fields which are ClassVar or InitVar.",
+      "citation_ids": [
+        "library/dataclasses#module-contents:160-32:3048-3166"
+      ]
+    },
+    {
+      "text": "Does not return pseudo-fields which are ClassVar or InitVar.",
+      "citation_ids": [
+        "library/dataclasses#module-contents:160-32:2968-3080"
+      ]
+    }
+  ],
+  "abstention_reason": null,
+  "generation": {
+    "provider": "ollama",
+    "requested_model": "llama3.2:3b",
+    "returned_model": "llama3.2:3b",
+    "temperature": 0,
+    "seed": 42,
+    "timeout_seconds": 60,
+    "attempts": 1
+  },
+  "gate_threshold": null,
+  "gate_score": null,
+  "sources": [
+    {
+      "chunk_id": "library/dataclasses#module-contents:160-32:2968-3080",
+      "document_title": "dataclasses — Data Classes",
+      "section_title": "Module contents",
+      "source_url": "https://docs.python.org/release/3.12.8/library/dataclasses.html#module-contents",
+      "text": "function.\n\nOther attributes may exist, but they are private and must not be inspected or relied on.\n\ndataclasses.fields(class_or_instance)\n\nReturns a tuple of Field objects that define the fields for this dataclass. Accepts either a dataclass, or an instance of a dataclass. Raises TypeError if not passed a dataclass or instance of one. Does not return pseudo-fields which are ClassVar or InitVar.\n\ndataclasses.asdict(obj, *, dict_factory=dict)\n\n",
+      "rank": 1,
+      "score": 45.93946169922094,
+      "components": null
+    },
+    {
+      "chunk_id": "library/dataclasses#init-only-variables:160-32:0-145",
+      "document_title": "dataclasses — Data Classes",
+      "section_title": "Init-only variables",
+      "source_url": "https://docs.python.org/release/3.12.8/library/dataclasses.html#init-only-variables",
+      "text": "Another place where @dataclass inspects a type annotation is to determine if a field is an init-only variable. It does this by seeing if the type of a field is of type dataclasses.InitVar. If a field is an InitVar, it is considered a pseudo-field called an init-only field. As it is not a true field, it is not returned by the module-level fields() function. Init-only fields are added as parameters to the generated __init__() method, and are passed to the optional __post_init__() method. They are not otherwise used by dataclasses.\n\n",
+      "rank": 2,
+      "score": 37.070743331677875,
+      "components": null
+    },
+    {
+      "chunk_id": "library/dataclasses#module-contents:160-32:3048-3166",
+      "document_title": "dataclasses — Data Classes",
+      "section_title": "Module contents",
+      "source_url": "https://docs.python.org/release/3.12.8/library/dataclasses.html#module-contents",
+      "text": "pseudo-fields which are ClassVar or InitVar.\n\ndataclasses.asdict(obj, *, dict_factory=dict)\n\nConverts the dataclass obj to a dict (by using the factory function dict_factory). Each dataclass is converted to a dict of its fields, as name: value pairs. dataclasses, dicts, lists, and tuples are recursed into. Other objects are copied with copy.deepcopy().\n\nExample of using asdict() on nested dataclasses:\n\n",
+      "rank": 3,
+      "score": 35.501444699662144,
+      "components": null
+    }
+  ],
+  "latency_seconds": 29.69228422100059,
+  "attempts": [
+    {
+      "payload": {
+        "question": "Does dataclasses.fields() include an InitVar pseudo-field?",
+        "evidence": [
+          {
+            "chunk_id": "library/dataclasses#module-contents:160-32:2968-3080",
+            "document_title": "dataclasses — Data Classes",
+            "section_title": "Module contents",
+            "source_url": "https://docs.python.org/release/3.12.8/library/dataclasses.html#module-contents",
+            "text": "function.\n\nOther attributes may exist, but they are private and must not be inspected or relied on.\n\ndataclasses.fields(class_or_instance)\n\nReturns a tuple of Field objects that define the fields for this dataclass. Accepts either a dataclass, or an instance of a dataclass. Raises TypeError if not passed a dataclass or instance of one. Does not return pseudo-fields which are ClassVar or InitVar.\n\ndataclasses.asdict(obj, *, dict_factory=dict)\n\n"
+          },
+          {
+            "chunk_id": "library/dataclasses#init-only-variables:160-32:0-145",
+            "document_title": "dataclasses — Data Classes",
+            "section_title": "Init-only variables",
+            "source_url": "https://docs.python.org/release/3.12.8/library/dataclasses.html#init-only-variables",
+            "text": "Another place where @dataclass inspects a type annotation is to determine if a field is an init-only variable. It does this by seeing if the type of a field is of type dataclasses.InitVar. If a field is an InitVar, it is considered a pseudo-field called an init-only field. As it is not a true field, it is not returned by the module-level fields() function. Init-only fields are added as parameters to the generated __init__() method, and are passed to the optional __post_init__() method. They are not otherwise used by dataclasses.\n\n"
+          },
+          {
+            "chunk_id": "library/dataclasses#module-contents:160-32:3048-3166",
+            "document_title": "dataclasses — Data Classes",
+            "section_title": "Module contents",
+            "source_url": "https://docs.python.org/release/3.12.8/library/dataclasses.html#module-contents",
+            "text": "pseudo-fields which are ClassVar or InitVar.\n\ndataclasses.asdict(obj, *, dict_factory=dict)\n\nConverts the dataclass obj to a dict (by using the factory function dict_factory). Each dataclass is converted to a dict of its fields, as name: value pairs. dataclasses, dicts, lists, and tuples are recursed into. Other objects are copied with copy.deepcopy().\n\nExample of using asdict() on nested dataclasses:\n\n"
+          }
+        ]
+      },
+      "raw": "{\"status\": \"answered\", \"answer\": \"Does not return pseudo-fields which are ClassVar or InitVar.\", \"claims\": [\n  {\"text\": \"pseudo-fields which are ClassVar or InitVar.\", \"citation_ids\": [\"library/dataclasses#module-contents:160-32:3048-3166\"]},\n  {\"text\": \"Does not return pseudo-fields which are ClassVar or InitVar.\", \"citation_ids\": [\"library/dataclasses#module-contents:160-32:2968-3080\"]}\n]}",
+      "returned_model": "llama3.2:3b"
+    }
+  ],
+  "cited_chunk_ids": [
+    "library/dataclasses#module-contents:160-32:2968-3080",
+    "library/dataclasses#module-contents:160-32:3048-3166"
+  ],
+  "citation_validation": "passed"
+}

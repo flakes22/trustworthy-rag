@@ -1,0 +1,74 @@
+{
+  "diagnostic": "oracle context; excluded from held-out metrics",
+  "question_id": "eval-026",
+  "question": "For a missing member of a mutable set, how do remove and discard differ?",
+  "expected_answer": "remove raises KeyError; discard leaves the set unchanged.",
+  "final_response_sha256": "bb66dd748a7780ce131df0af7af1a6b7d0e72f4cb49642b7251ba3a4a8da83bf",
+  "model": "llama3.2:3b",
+  "seed": 42,
+  "temperature": 0,
+  "oracle_evidence": [
+    {
+      "chunk_id": "oracle:library/stdtypes#set-types-set-frozenset@5253-5353",
+      "document_title": "library/stdtypes",
+      "section_title": "set-types-set-frozenset",
+      "source_url": "https://docs.python.org/release/3.12.8/library/stdtypes.html#frozenset.remove",
+      "text": "remove(elem)\n\nRemove element elem from the set. Raises KeyError if elem is not contained in the set."
+    },
+    {
+      "chunk_id": "oracle:library/stdtypes#set-types-set-frozenset@5355-5420",
+      "document_title": "library/stdtypes",
+      "section_title": "set-types-set-frozenset",
+      "source_url": "https://docs.python.org/release/3.12.8/library/stdtypes.html#frozenset.discard",
+      "text": "discard(elem)\n\nRemove element elem from the set if it is present."
+    }
+  ],
+  "result": {
+    "status": "answered",
+    "answer": "remove(elem) raises KeyError if elem is not contained in the set, while discard(elem) does nothing if elem is not present.",
+    "claims": [
+      {
+        "text": "remove(elem) raises KeyError if elem is not contained in the set, while discard(elem) does nothing if elem is not present.",
+        "citation_ids": [
+          "oracle:library/stdtypes#set-types-set-frozenset@5253-5353"
+        ]
+      }
+    ],
+    "abstention_reason": null,
+    "generation": {
+      "provider": "ollama",
+      "requested_model": "llama3.2:3b",
+      "returned_model": "llama3.2:3b",
+      "temperature": 0,
+      "seed": 42,
+      "timeout_seconds": 60,
+      "attempts": 1
+    }
+  },
+  "attempts": [
+    {
+      "payload": {
+        "question": "For a missing member of a mutable set, how do remove and discard differ?",
+        "evidence": [
+          {
+            "chunk_id": "oracle:library/stdtypes#set-types-set-frozenset@5253-5353",
+            "document_title": "library/stdtypes",
+            "section_title": "set-types-set-frozenset",
+            "source_url": "https://docs.python.org/release/3.12.8/library/stdtypes.html#frozenset.remove",
+            "text": "remove(elem)\n\nRemove element elem from the set. Raises KeyError if elem is not contained in the set."
+          },
+          {
+            "chunk_id": "oracle:library/stdtypes#set-types-set-frozenset@5355-5420",
+            "document_title": "library/stdtypes",
+            "section_title": "set-types-set-frozenset",
+            "source_url": "https://docs.python.org/release/3.12.8/library/stdtypes.html#frozenset.discard",
+            "text": "discard(elem)\n\nRemove element elem from the set if it is present."
+          }
+        ]
+      },
+      "raw": "{\"status\": \"answered\", \"answer\": \"remove(elem) raises KeyError if elem is not contained in the set, while discard(elem) does nothing if elem is not present.\", \"claims\": [{\"text\": \"remove(elem) raises KeyError if elem is not contained in the set, while discard(elem) does nothing if elem is not present.\", \"citation_ids\": [\"oracle:library/stdtypes#set-types-set-frozenset@5253-5353\"]}]}",
+      "returned_model": "llama3.2:3b"
+    }
+  ],
+  "latency_seconds": 16.52524666699901
+}

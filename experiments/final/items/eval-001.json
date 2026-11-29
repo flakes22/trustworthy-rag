@@ -1,0 +1,128 @@
+{
+  "question_id": "eval-001",
+  "question": "What does math.gcd return with no arguments, and what does it return when all its arguments are zero?",
+  "question_type": "direct_factual",
+  "answerable": true,
+  "expected_answer": "Both calls return 0.",
+  "required_evidence_groups": [
+    {
+      "group_id": "g1",
+      "answer_point": "Both calls return 0.",
+      "passages": [
+        {
+          "passage_id": "library/math#number-theoretic-and-representation-functions@3153-3244",
+          "doc_id": "library/math",
+          "section_anchor": "number-theoretic-and-representation-functions",
+          "char_start": 3153,
+          "char_end": 3244,
+          "text": "If all arguments are zero, then the returned value is 0. gcd() without arguments returns 0.",
+          "source_url": "https://docs.python.org/release/3.12.8/library/math.html#math.gcd",
+          "matching_chunk_ids": [
+            "library/math#number-theoretic-and-representation-functions:160-32:749-908"
+          ]
+        }
+      ]
+    }
+  ],
+  "supporting_doc_ids": [
+    "library/math"
+  ],
+  "review_status": "AI-assisted; pending manual verification",
+  "status": "answered",
+  "answer": "math.gcd() without arguments returns 0.",
+  "claims": [
+    {
+      "text": "math.gcd() without arguments returns 0.",
+      "citation_ids": [
+        "library/math#number-theoretic-and-representation-functions:160-32:749-908"
+      ]
+    },
+    {
+      "text": "If all arguments are zero, then the returned value is 0.",
+      "citation_ids": [
+        "library/math#number-theoretic-and-representation-functions:160-32:749-908"
+      ]
+    }
+  ],
+  "abstention_reason": null,
+  "generation": {
+    "provider": "ollama",
+    "requested_model": "llama3.2:3b",
+    "returned_model": "llama3.2:3b",
+    "temperature": 0,
+    "seed": 42,
+    "timeout_seconds": 60,
+    "attempts": 1
+  },
+  "gate_threshold": null,
+  "gate_score": null,
+  "sources": [
+    {
+      "chunk_id": "library/math#number-theoretic-and-representation-functions:160-32:749-908",
+      "document_title": "math — Mathematical functions",
+      "section_title": "Number-theoretic and representation functions",
+      "source_url": "https://docs.python.org/release/3.12.8/library/math.html#number-theoretic-and-representation-functions",
+      "text": "For further discussion and two alternative approaches, see the ASPN cookbook recipes for accurate floating-point summation.\n\nmath.gcd(*integers)\n\nReturn the greatest common divisor of the specified integer arguments. If any of the arguments is nonzero, then the returned value is the largest positive integer that is a divisor of all arguments. If all arguments are zero, then the returned value is 0. gcd() without arguments returns 0.\n\nAdded in version 3.5.\n\nChanged in version 3.9: Added support for an arbitrary number of arguments. Formerly, only two arguments were supported.\n\nmath.isclose(a, b, *, rel_tol=1e-09, abs_tol=0.0)\n\n",
+      "rank": 1,
+      "score": 43.447855344340844,
+      "components": null
+    },
+    {
+      "chunk_id": "library/math#number-theoretic-and-representation-functions:160-32:630-781",
+      "document_title": "math — Mathematical functions",
+      "section_title": "Number-theoretic and representation functions",
+      "source_url": "https://docs.python.org/release/3.12.8/library/math.html#number-theoretic-and-representation-functions",
+      "text": ") < 1. This is used to “pick apart” the internal representation of a float in a portable way.\n\nmath.fsum(iterable)\n\nReturn an accurate floating-point sum of values in the iterable. Avoids loss of precision by tracking multiple intermediate partial sums.\n\nThe algorithm’s accuracy depends on IEEE-754 arithmetic guarantees and the typical case where the rounding mode is half-even. On some non-Windows builds, the underlying C library uses extended precision addition and may occasionally double-round an intermediate sum causing it to be off in its least significant bit.\n\nFor further discussion and two alternative approaches, see the ASPN cookbook recipes for accurate floating-point summation.\n\nmath.gcd(*integers)\n\n",
+      "rank": 2,
+      "score": 32.343341183878245,
+      "components": null
+    },
+    {
+      "chunk_id": "library/fractions#module-fractions:160-32:683-825",
+      "document_title": "fractions — Rational numbers",
+      "section_title": "fractions — Rational numbers",
+      "source_url": "https://docs.python.org/release/3.12.8/library/fractions.html#module-fractions",
+      "text": ". In addition, Fraction has the following properties and methods:\n\nChanged in version 3.2: The Fraction constructor now accepts float and decimal.Decimal instances.\n\nChanged in version 3.9: The math.gcd() function is now used to normalize the numerator and denominator. math.gcd() always returns an int type. Previously, the GCD type depended on numerator and denominator.\n\nChanged in version 3.11: Underscores are now permitted when creating a Fraction instance from a string, following PEP 515 rules.\n\nChanged in version 3.11: Fraction implements __int__ now to satisfy typing.SupportsInt instance checks.\n\n",
+      "rank": 3,
+      "score": 31.17739222875446,
+      "components": null
+    }
+  ],
+  "latency_seconds": 45.75640846499846,
+  "attempts": [
+    {
+      "payload": {
+        "question": "What does math.gcd return with no arguments, and what does it return when all its arguments are zero?",
+        "evidence": [
+          {
+            "chunk_id": "library/math#number-theoretic-and-representation-functions:160-32:749-908",
+            "document_title": "math — Mathematical functions",
+            "section_title": "Number-theoretic and representation functions",
+            "source_url": "https://docs.python.org/release/3.12.8/library/math.html#number-theoretic-and-representation-functions",
+            "text": "For further discussion and two alternative approaches, see the ASPN cookbook recipes for accurate floating-point summation.\n\nmath.gcd(*integers)\n\nReturn the greatest common divisor of the specified integer arguments. If any of the arguments is nonzero, then the returned value is the largest positive integer that is a divisor of all arguments. If all arguments are zero, then the returned value is 0. gcd() without arguments returns 0.\n\nAdded in version 3.5.\n\nChanged in version 3.9: Added support for an arbitrary number of arguments. Formerly, only two arguments were supported.\n\nmath.isclose(a, b, *, rel_tol=1e-09, abs_tol=0.0)\n\n"
+          },
+          {
+            "chunk_id": "library/math#number-theoretic-and-representation-functions:160-32:630-781",
+            "document_title": "math — Mathematical functions",
+            "section_title": "Number-theoretic and representation functions",
+            "source_url": "https://docs.python.org/release/3.12.8/library/math.html#number-theoretic-and-representation-functions",
+            "text": ") < 1. This is used to “pick apart” the internal representation of a float in a portable way.\n\nmath.fsum(iterable)\n\nReturn an accurate floating-point sum of values in the iterable. Avoids loss of precision by tracking multiple intermediate partial sums.\n\nThe algorithm’s accuracy depends on IEEE-754 arithmetic guarantees and the typical case where the rounding mode is half-even. On some non-Windows builds, the underlying C library uses extended precision addition and may occasionally double-round an intermediate sum causing it to be off in its least significant bit.\n\nFor further discussion and two alternative approaches, see the ASPN cookbook recipes for accurate floating-point summation.\n\nmath.gcd(*integers)\n\n"
+          },
+          {
+            "chunk_id": "library/fractions#module-fractions:160-32:683-825",
+            "document_title": "fractions — Rational numbers",
+            "section_title": "fractions — Rational numbers",
+            "source_url": "https://docs.python.org/release/3.12.8/library/fractions.html#module-fractions",
+            "text": ". In addition, Fraction has the following properties and methods:\n\nChanged in version 3.2: The Fraction constructor now accepts float and decimal.Decimal instances.\n\nChanged in version 3.9: The math.gcd() function is now used to normalize the numerator and denominator. math.gcd() always returns an int type. Previously, the GCD type depended on numerator and denominator.\n\nChanged in version 3.11: Underscores are now permitted when creating a Fraction instance from a string, following PEP 515 rules.\n\nChanged in version 3.11: Fraction implements __int__ now to satisfy typing.SupportsInt instance checks.\n\n"
+          }
+        ]
+      },
+      "raw": "{\"status\": \"answered\", \"answer\": \"math.gcd() without arguments returns 0.\", \"claims\": [\n  {\"text\": \"math.gcd() without arguments returns 0.\", \"citation_ids\": [\"library/math#number-theoretic-and-representation-functions:160-32:749-908\"]},\n  {\"text\": \"If all arguments are zero, then the returned value is 0.\", \"citation_ids\": [\"library/math#number-theoretic-and-representation-functions:160-32:749-908\"]}\n]}",
+      "returned_model": "llama3.2:3b"
+    }
+  ],
+  "cited_chunk_ids": [
+    "library/math#number-theoretic-and-representation-functions:160-32:749-908"
+  ],
+  "citation_validation": "passed"
+}

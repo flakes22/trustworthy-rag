@@ -1,0 +1,77 @@
+{
+  "diagnostic": "oracle context; excluded from held-out metrics",
+  "question_id": "eval-008",
+  "question": "What does the enum.unique decorator do if an enumeration contains an alias?",
+  "expected_answer": "It raises ValueError with details of the alias.",
+  "final_response_sha256": "0c0e050315c274f7f94259175ad5cd355f3fc2db8fff6a8bdef71014c89adf03",
+  "model": "llama3.2:3b",
+  "seed": 42,
+  "temperature": 0,
+  "oracle_evidence": [
+    {
+      "chunk_id": "oracle:library/enum#utilities-and-decorators@1582-1760",
+      "document_title": "library/enum",
+      "section_title": "utilities-and-decorators",
+      "source_url": "https://docs.python.org/release/3.12.8/library/enum.html#enum.unique",
+      "text": "A class decorator specifically for enumerations. It searches an enumeration’s __members__, gathering any aliases it finds; if any are found ValueError is raised with the details:"
+    }
+  ],
+  "result": {
+    "status": "answered",
+    "answer": "If an enumeration contains an alias, the enum.unique decorator raises a ValueError with the details.",
+    "claims": [
+      {
+        "text": "If an enumeration contains an alias, the enum.unique decorator raises a ValueError with the details.",
+        "citation_ids": [
+          "oracle:library/enum#utilities-and-decorators@1582-1760"
+        ]
+      }
+    ],
+    "abstention_reason": null,
+    "generation": {
+      "provider": "ollama",
+      "requested_model": "llama3.2:3b",
+      "returned_model": "llama3.2:3b",
+      "temperature": 0,
+      "seed": 42,
+      "timeout_seconds": 60,
+      "attempts": 2
+    }
+  },
+  "attempts": [
+    {
+      "payload": {
+        "question": "What does the enum.unique decorator do if an enumeration contains an alias?",
+        "evidence": [
+          {
+            "chunk_id": "oracle:library/enum#utilities-and-decorators@1582-1760",
+            "document_title": "library/enum",
+            "section_title": "utilities-and-decorators",
+            "source_url": "https://docs.python.org/release/3.12.8/library/enum.html#enum.unique",
+            "text": "A class decorator specifically for enumerations. It searches an enumeration’s __members__, gathering any aliases it finds; if any are found ValueError is raised with the details:"
+          }
+        ]
+      },
+      "raw": "{\"status\": \"answered\", \"answer\": \"If an enumeration contains an alias, the enum.unique decorator raises a ValueError.\", \"claims\": [{\"text\": \"A class decorator specifically for enumerations. It searches an enumeration\\u2019s __members__, gathering any aliases it finds; if any are found ValueError is raised with the details:\", \"citation_ids\": [\"oracle:library/enum#utilities-and-decorators@1582-1760\"]}]}",
+      "returned_model": "llama3.2:3b"
+    },
+    {
+      "payload": {
+        "question": "What does the enum.unique decorator do if an enumeration contains an alias?",
+        "evidence": [
+          {
+            "chunk_id": "oracle:library/enum#utilities-and-decorators@1582-1760",
+            "document_title": "library/enum",
+            "section_title": "utilities-and-decorators",
+            "source_url": "https://docs.python.org/release/3.12.8/library/enum.html#enum.unique",
+            "text": "A class decorator specifically for enumerations. It searches an enumeration’s __members__, gathering any aliases it finds; if any are found ValueError is raised with the details:"
+          }
+        ],
+        "correction": "Answer must consist of complete cited sentences"
+      },
+      "raw": "{\"status\": \"answered\", \"answer\": \"If an enumeration contains an alias, the enum.unique decorator raises a ValueError with the details.\", \"claims\": [{\"text\": \"If an enumeration contains an alias, the enum.unique decorator raises a ValueError with the details.\", \"citation_ids\": [\"oracle:library/enum#utilities-and-decorators@1582-1760\"]}]}",
+      "returned_model": "llama3.2:3b"
+    }
+  ],
+  "latency_seconds": 21.110852502002672
+}

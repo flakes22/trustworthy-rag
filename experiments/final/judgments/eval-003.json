@@ -1,0 +1,15 @@
+{
+  "response_sha256": "d27f4f4a86401b830a89e1f2b0bcd3729a1d3fc2daf8c078f8d536895f2ae9a9",
+  "reviewer": "AI-assisted Codex review; human verification pending",
+  "correct": true,
+  "correctness_reason": "It gives KeyError under the missing-member condition.",
+  "claims": [
+    [
+      {
+        "assertion": "Calling getinfo() for a name not currently contained in the archive will raise a KeyError.",
+        "label": "supported",
+        "reason": "The cited getinfo sentence states exactly this condition and exception."
+      }
+    ]
+  ]
+}

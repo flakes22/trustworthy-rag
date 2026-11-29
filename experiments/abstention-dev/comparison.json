@@ -1,0 +1,363 @@
+{
+  "candidate_threshold": 0.49114973843097687,
+  "metrics": {
+    "prompt": {
+      "correct_abstention": {
+        "count": 4,
+        "total": 4,
+        "rate": 1.0
+      },
+      "false_abstention": {
+        "count": 10,
+        "total": 11,
+        "rate": 0.9090909090909091
+      },
+      "coverage": {
+        "count": 0,
+        "total": 15,
+        "rate": 0.0
+      },
+      "supported_answer_rate": {
+        "count": 0,
+        "total": 0,
+        "rate": null
+      },
+      "outcomes": {
+        "invalid_response": 1,
+        "abstained": 14
+      }
+    },
+    "prompt_with_gate": {
+      "correct_abstention": {
+        "count": 4,
+        "total": 4,
+        "rate": 1.0
+      },
+      "false_abstention": {
+        "count": 10,
+        "total": 11,
+        "rate": 0.9090909090909091
+      },
+      "coverage": {
+        "count": 0,
+        "total": 15,
+        "rate": 0.0
+      },
+      "supported_answer_rate": {
+        "count": 0,
+        "total": 0,
+        "rate": null
+      },
+      "outcomes": {
+        "invalid_response": 1,
+        "abstained": 14
+      }
+    }
+  },
+  "per_question": {
+    "prompt": [
+      {
+        "question_id": "dev-001",
+        "answerable": true,
+        "max_cosine": 0.5904906988143921,
+        "status": "invalid_response",
+        "reason": null,
+        "error": "Response failed schema or citation checks",
+        "origin": null,
+        "supported": null
+      },
+      {
+        "question_id": "dev-002",
+        "answerable": true,
+        "max_cosine": 0.6849891543388367,
+        "status": "abstained",
+        "reason": "The available documents do not contain sufficient information to answer this question.",
+        "error": null,
+        "origin": "model",
+        "supported": null
+      },
+      {
+        "question_id": "dev-003",
+        "answerable": true,
+        "max_cosine": 0.7076178789138794,
+        "status": "abstained",
+        "reason": "The available documents do not contain sufficient information to answer this question. Missing information: How threads at a threading.Barrier choose exactly one participant for housekeeping using the return value of wait()?",
+        "error": null,
+        "origin": "model",
+        "supported": null
+      },
+      {
+        "question_id": "dev-004",
+        "answerable": true,
+        "max_cosine": 0.6774262189865112,
+        "status": "abstained",
+        "reason": "The available documents do not contain sufficient information to answer the question about whether dataclasses.replace runs __post_init__ on the replacement when that hook exists.",
+        "error": null,
+        "origin": "model",
+        "supported": null
+      },
+      {
+        "question_id": "dev-005",
+        "answerable": true,
+        "max_cosine": 0.4771086573600769,
+        "status": "abstained",
+        "reason": "Missing information on how to make iteration stop as soon as it returns a chosen marker in a zero-argument callable reader.",
+        "error": null,
+        "origin": "model",
+        "supported": null
+      },
+      {
+        "question_id": "dev-006",
+        "answerable": true,
+        "max_cosine": 0.6453330516815186,
+        "status": "abstained",
+        "reason": "Missing information about 'fold value identifies the later occurrence'.",
+        "error": null,
+        "origin": "model",
+        "supported": null
+      },
+      {
+        "question_id": "dev-007",
+        "answerable": true,
+        "max_cosine": 0.4930993318557739,
+        "status": "abstained",
+        "reason": "The available documents do not contain sufficient information to answer this question.",
+        "error": null,
+        "origin": "model",
+        "supported": null
+      },
+      {
+        "question_id": "dev-008",
+        "answerable": true,
+        "max_cosine": 0.694687008857727,
+        "status": "abstained",
+        "reason": "The available documents do not contain sufficient information to answer this question. Missing information: What does list.sort give back?",
+        "error": null,
+        "origin": "model",
+        "supported": null
+      },
+      {
+        "question_id": "dev-009",
+        "answerable": true,
+        "max_cosine": 0.816094696521759,
+        "status": "abstained",
+        "reason": "The available documents do not contain sufficient information to answer the question about which operations remain available on pure paths.",
+        "error": null,
+        "origin": "model",
+        "supported": null
+      },
+      {
+        "question_id": "dev-010",
+        "answerable": true,
+        "max_cosine": 0.6431745886802673,
+        "status": "abstained",
+        "reason": "The available documents do not contain sufficient information to answer this question.",
+        "error": null,
+        "origin": "model",
+        "supported": null
+      },
+      {
+        "question_id": "dev-011",
+        "answerable": true,
+        "max_cosine": 0.6898569464683533,
+        "status": "abstained",
+        "reason": "Missing information about thread safety and RLock usage in multiple threads.",
+        "error": null,
+        "origin": "model",
+        "supported": null
+      },
+      {
+        "question_id": "dev-012",
+        "answerable": false,
+        "max_cosine": 0.12015311419963837,
+        "status": "abstained",
+        "reason": "Missing information about music, art, and opera.",
+        "error": null,
+        "origin": "model",
+        "supported": null
+      },
+      {
+        "question_id": "dev-013",
+        "answerable": false,
+        "max_cosine": 0.277701199054718,
+        "status": "abstained",
+        "reason": "The available documents do not contain sufficient information to answer this question.",
+        "error": null,
+        "origin": "model",
+        "supported": null
+      },
+      {
+        "question_id": "dev-014",
+        "answerable": false,
+        "max_cosine": 0.6214644312858582,
+        "status": "abstained",
+        "reason": "The available documents do not contain sufficient information to answer this question. Missing information: exactly how many random characters does tempfile put between a supplied prefix and suffix when it creates a named temporary file?",
+        "error": null,
+        "origin": "model",
+        "supported": null
+      },
+      {
+        "question_id": "dev-015",
+        "answerable": false,
+        "max_cosine": 0.4892001450061798,
+        "status": "abstained",
+        "reason": "The available documents do not contain sufficient information to answer the question about which exception tomllib.loads raises for invalid TOML.",
+        "error": null,
+        "origin": "model",
+        "supported": null
+      }
+    ],
+    "prompt_with_gate": [
+      {
+        "question_id": "dev-001",
+        "answerable": true,
+        "max_cosine": 0.5904906988143921,
+        "status": "invalid_response",
+        "reason": null,
+        "error": "Response failed schema or citation checks",
+        "origin": null,
+        "supported": null
+      },
+      {
+        "question_id": "dev-002",
+        "answerable": true,
+        "max_cosine": 0.6849891543388367,
+        "status": "abstained",
+        "reason": "The available documents do not contain sufficient information to answer this question.",
+        "error": null,
+        "origin": "model",
+        "supported": null
+      },
+      {
+        "question_id": "dev-003",
+        "answerable": true,
+        "max_cosine": 0.7076178789138794,
+        "status": "abstained",
+        "reason": "The available documents do not contain sufficient information to answer this question. Missing information: How threads at a threading.Barrier choose exactly one participant for housekeeping using the return value of wait()?",
+        "error": null,
+        "origin": "model",
+        "supported": null
+      },
+      {
+        "question_id": "dev-004",
+        "answerable": true,
+        "max_cosine": 0.6774262189865112,
+        "status": "abstained",
+        "reason": "The available documents do not contain sufficient information to answer the question about whether dataclasses.replace runs __post_init__ on the replacement when that hook exists.",
+        "error": null,
+        "origin": "model",
+        "supported": null
+      },
+      {
+        "question_id": "dev-005",
+        "answerable": true,
+        "max_cosine": 0.4771086573600769,
+        "status": "abstained",
+        "reason": "Maximum dense similarity fell below the development cutoff.",
+        "error": null,
+        "origin": "retrieval_gate",
+        "supported": null
+      },
+      {
+        "question_id": "dev-006",
+        "answerable": true,
+        "max_cosine": 0.6453330516815186,
+        "status": "abstained",
+        "reason": "Missing information about 'fold value identifies the later occurrence'.",
+        "error": null,
+        "origin": "model",
+        "supported": null
+      },
+      {
+        "question_id": "dev-007",
+        "answerable": true,
+        "max_cosine": 0.4930993318557739,
+        "status": "abstained",
+        "reason": "The available documents do not contain sufficient information to answer this question.",
+        "error": null,
+        "origin": "model",
+        "supported": null
+      },
+      {
+        "question_id": "dev-008",
+        "answerable": true,
+        "max_cosine": 0.694687008857727,
+        "status": "abstained",
+        "reason": "The available documents do not contain sufficient information to answer this question. Missing information: What does list.sort give back?",
+        "error": null,
+        "origin": "model",
+        "supported": null
+      },
+      {
+        "question_id": "dev-009",
+        "answerable": true,
+        "max_cosine": 0.816094696521759,
+        "status": "abstained",
+        "reason": "The available documents do not contain sufficient information to answer the question about which operations remain available on pure paths.",
+        "error": null,
+        "origin": "model",
+        "supported": null
+      },
+      {
+        "question_id": "dev-010",
+        "answerable": true,
+        "max_cosine": 0.6431745886802673,
+        "status": "abstained",
+        "reason": "The available documents do not contain sufficient information to answer this question.",
+        "error": null,
+        "origin": "model",
+        "supported": null
+      },
+      {
+        "question_id": "dev-011",
+        "answerable": true,
+        "max_cosine": 0.6898569464683533,
+        "status": "abstained",
+        "reason": "Missing information about thread safety and RLock usage in multiple threads.",
+        "error": null,
+        "origin": "model",
+        "supported": null
+      },
+      {
+        "question_id": "dev-012",
+        "answerable": false,
+        "max_cosine": 0.12015311419963837,
+        "status": "abstained",
+        "reason": "Maximum dense similarity fell below the development cutoff.",
+        "error": null,
+        "origin": "retrieval_gate",
+        "supported": null
+      },
+      {
+        "question_id": "dev-013",
+        "answerable": false,
+        "max_cosine": 0.277701199054718,
+        "status": "abstained",
+        "reason": "Maximum dense similarity fell below the development cutoff.",
+        "error": null,
+        "origin": "retrieval_gate",
+        "supported": null
+      },
+      {
+        "question_id": "dev-014",
+        "answerable": false,
+        "max_cosine": 0.6214644312858582,
+        "status": "abstained",
+        "reason": "The available documents do not contain sufficient information to answer this question. Missing information: exactly how many random characters does tempfile put between a supplied prefix and suffix when it creates a named temporary file?",
+        "error": null,
+        "origin": "model",
+        "supported": null
+      },
+      {
+        "question_id": "dev-015",
+        "answerable": false,
+        "max_cosine": 0.4892001450061798,
+        "status": "abstained",
+        "reason": "Maximum dense similarity fell below the development cutoff.",
+        "error": null,
+        "origin": "retrieval_gate",
+        "supported": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,187 @@
+{
+  "question_id": "eval-034",
+  "question": "My controller first waits on a queue.Queue, then does a timed join on its worker thread. What accounting releases queue.Queue.join(), and after threading.Thread.join(timeout) how do I tell if the worker timed out?",
+  "question_type": "multi_document",
+  "answerable": true,
+  "expected_answer": "The queue wait ends once each enqueued item has a matching task_done(). The thread join returns None either way; call is_alive() afterward. A still-live thread means it timed out.",
+  "required_evidence_groups": [
+    {
+      "group_id": "g1",
+      "answer_point": "Each put must be accounted for by task_done.",
+      "passages": [
+        {
+          "passage_id": "library/queue#queue-objects@2536-2718",
+          "doc_id": "library/queue",
+          "section_anchor": "queue-objects",
+          "char_start": 2536,
+          "char_end": 2718,
+          "text": "If a join() is currently blocking, it will resume when all items have been processed (meaning that a task_done() call was received for every item that had been put() into the queue).",
+          "source_url": "https://docs.python.org/release/3.12.8/library/queue.html#queue.Queue.task_done",
+          "matching_chunk_ids": [
+            "library/queue#queue-objects:160-32:534-683"
+          ]
+        },
+        {
+          "passage_id": "library/queue#queue-objects@2888-3169",
+          "doc_id": "library/queue",
+          "section_anchor": "queue-objects",
+          "char_start": 2888,
+          "char_end": 3169,
+          "text": "The count of unfinished tasks goes up whenever an item is added to the queue. The count goes down whenever a consumer thread calls task_done() to indicate that the item was retrieved and all work on it is complete. When the count of unfinished tasks drops to zero, join() unblocks.",
+          "source_url": "https://docs.python.org/release/3.12.8/library/queue.html#queue.Queue.join",
+          "matching_chunk_ids": [
+            "library/queue#queue-objects:160-32:651-773"
+          ]
+        }
+      ]
+    },
+    {
+      "group_id": "g2",
+      "answer_point": "A timed thread join requires an is_alive check.",
+      "passages": [
+        {
+          "passage_id": "library/threading#thread-objects@4621-4947",
+          "doc_id": "library/threading",
+          "section_anchor": "thread-objects",
+          "char_start": 4621,
+          "char_end": 4947,
+          "text": "When the timeout argument is present and not None, it should be a floating-point number specifying a timeout for the operation in seconds (or fractions thereof). As join() always returns None, you must call is_alive() after join() to decide whether a timeout happened – if the thread is still alive, the join() call timed out.",
+          "source_url": "https://docs.python.org/release/3.12.8/library/threading.html#threading.Thread.join",
+          "matching_chunk_ids": [
+            "library/threading#thread-objects:160-32:1048-1187"
+          ]
+        }
+      ]
+    }
+  ],
+  "supporting_doc_ids": [
+    "library/queue",
+    "library/threading"
+  ],
+  "review_status": "AI-assisted; pending manual verification",
+  "necessity_check": [
+    {
+      "doc_id": "library/queue",
+      "supplies": "g1",
+      "missing_if_used_alone": "A timed thread join requires an is_alive check.",
+      "api_probe": "task_done"
+    },
+    {
+      "doc_id": "library/threading",
+      "supplies": "g2",
+      "missing_if_used_alone": "Each put must be accounted for by task_done.",
+      "api_probe": "is_alive"
+    }
+  ],
+  "status": "invalid_response",
+  "error": "Response failed schema or citation checks",
+  "generation": {
+    "provider": "ollama",
+    "requested_model": "llama3.2:3b",
+    "returned_model": "llama3.2:3b",
+    "temperature": 0,
+    "seed": 42,
+    "timeout_seconds": 60,
+    "attempts": 2
+  },
+  "gate_threshold": null,
+  "gate_score": null,
+  "sources": [
+    {
+      "chunk_id": "library/queue#queue-objects:160-32:741-897",
+      "document_title": "queue — A synchronized queue class",
+      "section_title": "Queue Objects",
+      "source_url": "https://docs.python.org/release/3.12.8/library/queue.html#queue-objects",
+      "text": "When the count of unfinished tasks drops to zero, join() unblocks.\n\nExample of how to wait for enqueued tasks to be completed:\n\nimport threading\nimport queue\n\nq = queue.Queue()\n\ndef worker():\n    while True:\n        item = q.get()\n        print(f'Working on {item}')\n        print(f'Finished {item}')\n        q.task_done()\n\n# Turn-on the worker thread.\nthreading.Thread(target=worker, daemon=True).start()\n\n# Send thirty task requests to the worker.\nfor item in range(30):\n    q.put(item)\n\n# Block until all tasks are done.\nq.join()\nprint('All work completed')",
+      "rank": 1,
+      "score": 98.65908521300452,
+      "components": null
+    },
+    {
+      "chunk_id": "library/threading#thread-objects:160-32:1048-1187",
+      "document_title": "threading — Thread-based parallelism",
+      "section_title": "Thread Objects",
+      "source_url": "https://docs.python.org/release/3.12.8/library/threading.html#thread-objects",
+      "text": "calling thread until the thread whose join() method is called terminates – either normally or through an unhandled exception – or until the optional timeout occurs.\n\nWhen the timeout argument is present and not None, it should be a floating-point number specifying a timeout for the operation in seconds (or fractions thereof). As join() always returns None, you must call is_alive() after join() to decide whether a timeout happened – if the thread is still alive, the join() call timed out.\n\nWhen the timeout argument is not present or None, the operation will block until the thread terminates.\n\nA thread can be joined many times.\n\n",
+      "rank": 2,
+      "score": 89.18779562754472,
+      "components": null
+    },
+    {
+      "chunk_id": "library/threading#thread-objects:160-32:1155-1312",
+      "document_title": "threading — Thread-based parallelism",
+      "section_title": "Thread Objects",
+      "source_url": "https://docs.python.org/release/3.12.8/library/threading.html#thread-objects",
+      "text": "call timed out.\n\nWhen the timeout argument is not present or None, the operation will block until the thread terminates.\n\nA thread can be joined many times.\n\njoin() raises a RuntimeError if an attempt is made to join the current thread as that would cause a deadlock. It is also an error to join() a thread before it has been started and attempts to do so raise the same exception.\n\nname\n\nA string used for identification purposes only. It has no semantics. Multiple threads may be given the same name. The initial name is set by the constructor.\n\ngetName()\n\nsetName()\n\nDeprecated getter/setter API for name; use it directly as a property instead.\n\nDeprecated since version 3.10.\n\nident\n\n",
+      "rank": 3,
+      "score": 80.356314184354,
+      "components": null
+    }
+  ],
+  "latency_seconds": 110.74568024400105,
+  "attempts": [
+    {
+      "payload": {
+        "question": "My controller first waits on a queue.Queue, then does a timed join on its worker thread. What accounting releases queue.Queue.join(), and after threading.Thread.join(timeout) how do I tell if the worker timed out?",
+        "evidence": [
+          {
+            "chunk_id": "library/queue#queue-objects:160-32:741-897",
+            "document_title": "queue — A synchronized queue class",
+            "section_title": "Queue Objects",
+            "source_url": "https://docs.python.org/release/3.12.8/library/queue.html#queue-objects",
+            "text": "When the count of unfinished tasks drops to zero, join() unblocks.\n\nExample of how to wait for enqueued tasks to be completed:\n\nimport threading\nimport queue\n\nq = queue.Queue()\n\ndef worker():\n    while True:\n        item = q.get()\n        print(f'Working on {item}')\n        print(f'Finished {item}')\n        q.task_done()\n\n# Turn-on the worker thread.\nthreading.Thread(target=worker, daemon=True).start()\n\n# Send thirty task requests to the worker.\nfor item in range(30):\n    q.put(item)\n\n# Block until all tasks are done.\nq.join()\nprint('All work completed')"
+          },
+          {
+            "chunk_id": "library/threading#thread-objects:160-32:1048-1187",
+            "document_title": "threading — Thread-based parallelism",
+            "section_title": "Thread Objects",
+            "source_url": "https://docs.python.org/release/3.12.8/library/threading.html#thread-objects",
+            "text": "calling thread until the thread whose join() method is called terminates – either normally or through an unhandled exception – or until the optional timeout occurs.\n\nWhen the timeout argument is present and not None, it should be a floating-point number specifying a timeout for the operation in seconds (or fractions thereof). As join() always returns None, you must call is_alive() after join() to decide whether a timeout happened – if the thread is still alive, the join() call timed out.\n\nWhen the timeout argument is not present or None, the operation will block until the thread terminates.\n\nA thread can be joined many times.\n\n"
+          },
+          {
+            "chunk_id": "library/threading#thread-objects:160-32:1155-1312",
+            "document_title": "threading — Thread-based parallelism",
+            "section_title": "Thread Objects",
+            "source_url": "https://docs.python.org/release/3.12.8/library/threading.html#thread-objects",
+            "text": "call timed out.\n\nWhen the timeout argument is not present or None, the operation will block until the thread terminates.\n\nA thread can be joined many times.\n\njoin() raises a RuntimeError if an attempt is made to join the current thread as that would cause a deadlock. It is also an error to join() a thread before it has been started and attempts to do so raise the same exception.\n\nname\n\nA string used for identification purposes only. It has no semantics. Multiple threads may be given the same name. The initial name is set by the constructor.\n\ngetName()\n\nsetName()\n\nDeprecated getter/setter API for name; use it directly as a property instead.\n\nDeprecated since version 3.10.\n\nident\n\n"
+          }
+        ]
+      },
+      "raw": "{\"status\": \"abstained\", \"answer\": \"\", \"claims\": [\n  {\"text\": \"When the count of unfinished tasks drops to zero, join() unblocks.\", \"citation_ids\": []},\n  {\"text\": \"calling thread until the thread whose join() method is called terminates – either normally or through an unhandled exception – or until the optional timeout occurs.\", \"citation_ids\": [\"library/threading#thread-objects:160-32:1048-1187\"]}\n], \"abstention_reason\": \"Missing information on how to tell if the worker timed out after threading.Thread.join(timeout)\"}",
+      "returned_model": "llama3.2:3b"
+    },
+    {
+      "payload": {
+        "question": "My controller first waits on a queue.Queue, then does a timed join on its worker thread. What accounting releases queue.Queue.join(), and after threading.Thread.join(timeout) how do I tell if the worker timed out?",
+        "evidence": [
+          {
+            "chunk_id": "library/queue#queue-objects:160-32:741-897",
+            "document_title": "queue — A synchronized queue class",
+            "section_title": "Queue Objects",
+            "source_url": "https://docs.python.org/release/3.12.8/library/queue.html#queue-objects",
+            "text": "When the count of unfinished tasks drops to zero, join() unblocks.\n\nExample of how to wait for enqueued tasks to be completed:\n\nimport threading\nimport queue\n\nq = queue.Queue()\n\ndef worker():\n    while True:\n        item = q.get()\n        print(f'Working on {item}')\n        print(f'Finished {item}')\n        q.task_done()\n\n# Turn-on the worker thread.\nthreading.Thread(target=worker, daemon=True).start()\n\n# Send thirty task requests to the worker.\nfor item in range(30):\n    q.put(item)\n\n# Block until all tasks are done.\nq.join()\nprint('All work completed')"
+          },
+          {
+            "chunk_id": "library/threading#thread-objects:160-32:1048-1187",
+            "document_title": "threading — Thread-based parallelism",
+            "section_title": "Thread Objects",
+            "source_url": "https://docs.python.org/release/3.12.8/library/threading.html#thread-objects",
+            "text": "calling thread until the thread whose join() method is called terminates – either normally or through an unhandled exception – or until the optional timeout occurs.\n\nWhen the timeout argument is present and not None, it should be a floating-point number specifying a timeout for the operation in seconds (or fractions thereof). As join() always returns None, you must call is_alive() after join() to decide whether a timeout happened – if the thread is still alive, the join() call timed out.\n\nWhen the timeout argument is not present or None, the operation will block until the thread terminates.\n\nA thread can be joined many times.\n\n"
+          },
+          {
+            "chunk_id": "library/threading#thread-objects:160-32:1155-1312",
+            "document_title": "threading — Thread-based parallelism",
+            "section_title": "Thread Objects",
+            "source_url": "https://docs.python.org/release/3.12.8/library/threading.html#thread-objects",
+            "text": "call timed out.\n\nWhen the timeout argument is not present or None, the operation will block until the thread terminates.\n\nA thread can be joined many times.\n\njoin() raises a RuntimeError if an attempt is made to join the current thread as that would cause a deadlock. It is also an error to join() a thread before it has been started and attempts to do so raise the same exception.\n\nname\n\nA string used for identification purposes only. It has no semantics. Multiple threads may be given the same name. The initial name is set by the constructor.\n\ngetName()\n\nsetName()\n\nDeprecated getter/setter API for name; use it directly as a property instead.\n\nDeprecated since version 3.10.\n\nident\n\n"
+          }
+        ],
+        "correction": "Invalid abstention"
+      },
+      "raw": "{\"status\": \"abstained\", \"answer\": \"\", \"claims\": [{\"text\": \"When the count of unfinished tasks drops to zero, join() unblocks.\", \"citation_ids\": [\"library/queue#queue-objects:160-32:741-897\"]}], \"abstention_reason\": \"The accounting for queue.Queue.join() is not explicitly stated in the provided evidence.\"}",
+      "returned_model": "llama3.2:3b"
+    }
+  ],
+  "cited_chunk_ids": [],
+  "citation_validation": "schema_or_citation_rejected"
+}

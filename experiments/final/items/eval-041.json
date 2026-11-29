@@ -1,0 +1,128 @@
+{
+  "question_id": "eval-041",
+  "question": "On a regulation association football pitch, how far is the penalty mark from the goal line?",
+  "question_type": "unanswerable",
+  "answerable": false,
+  "expected_answer": null,
+  "required_evidence_groups": [],
+  "supporting_doc_ids": [],
+  "review_status": "AI-assisted; pending manual verification",
+  "unanswerable_kind": "out_of_domain",
+  "unanswerable_reason": "The selected pages document Python APIs and language rules; they contain no pitch dimensions or football rules.",
+  "absence_search_terms": [
+    "penalty mark",
+    "penalty spot",
+    "goal line"
+  ],
+  "status": "invalid_response",
+  "error": "Response failed schema or citation checks",
+  "generation": {
+    "provider": "ollama",
+    "requested_model": "llama3.2:3b",
+    "returned_model": "llama3.2:3b",
+    "temperature": 0,
+    "seed": 42,
+    "timeout_seconds": 60,
+    "attempts": 2
+  },
+  "gate_threshold": null,
+  "gate_score": null,
+  "sources": [
+    {
+      "chunk_id": "tutorial/inputoutput#fancier-output-formatting:160-32:0-144",
+      "document_title": "7. Input and Output",
+      "section_title": "7.1. Fancier Output Formatting",
+      "source_url": "https://docs.python.org/release/3.12.8/tutorial/inputoutput.html#fancier-output-formatting",
+      "text": "So far we’ve encountered two ways of writing values: expression statements and the print() function. (A third way is using the write() method of file objects; the standard output file can be referenced as sys.stdout. See the Library Reference for more information on this.)\n\nOften you’ll want more control over the formatting of your output than simply printing space-separated values. There are several ways to format output.\n\nTo use formatted string literals, begin a string with f or F before the opening quotation mark or triple quotation mark. Inside this string, you can write a Python expression between { and } characters that can refer to variables or literal values.\n\n>",
+      "rank": 1,
+      "score": 24.737475013056116,
+      "components": null
+    },
+    {
+      "chunk_id": "library/re#regular-expression-objects:160-32:156-293",
+      "document_title": "re — Regular expression operations",
+      "section_title": "Regular Expression Objects",
+      "source_url": "https://docs.python.org/release/3.12.8/library/re.html#regular-expression-objects",
+      "text": "pattern character matches at the real beginning of the string and at positions just after a newline, but not necessarily at the index where the search is to start.\n\nThe optional parameter endpos limits how far the string will be searched; it will be as if the string is endpos characters long, so only the characters from pos to endpos - 1 will be searched for a match. If endpos is less than pos, no match will be found; otherwise, if rx is a compiled regular expression object, rx.search(string, 0, 50) is equivalent to rx.search(string[:50], 0).\n\n",
+      "rank": 2,
+      "score": 22.131815263697728,
+      "components": null
+    },
+    {
+      "chunk_id": "tutorial/inputoutput#fancier-output-formatting:160-32:112-250",
+      "document_title": "7. Input and Output",
+      "section_title": "7.1. Fancier Output Formatting",
+      "source_url": "https://docs.python.org/release/3.12.8/tutorial/inputoutput.html#fancier-output-formatting",
+      "text": "mark or triple quotation mark. Inside this string, you can write a Python expression between { and } characters that can refer to variables or literal values.\n\n>>> year = 2016\n>>> event = 'Referendum'\n>>> f'Results of the {year} {event}'\n'Results of the 2016 Referendum'\n\nThe str.format() method of strings requires more manual effort. You’ll still use { and } to mark where a variable will be substituted and can provide detailed formatting directives, but you’ll also need to provide the information to be formatted. In the following code block there are two examples of how to format variables:\n\n>",
+      "rank": 3,
+      "score": 21.973641951772137,
+      "components": null
+    }
+  ],
+  "latency_seconds": 47.858972541000185,
+  "attempts": [
+    {
+      "payload": {
+        "question": "On a regulation association football pitch, how far is the penalty mark from the goal line?",
+        "evidence": [
+          {
+            "chunk_id": "tutorial/inputoutput#fancier-output-formatting:160-32:0-144",
+            "document_title": "7. Input and Output",
+            "section_title": "7.1. Fancier Output Formatting",
+            "source_url": "https://docs.python.org/release/3.12.8/tutorial/inputoutput.html#fancier-output-formatting",
+            "text": "So far we’ve encountered two ways of writing values: expression statements and the print() function. (A third way is using the write() method of file objects; the standard output file can be referenced as sys.stdout. See the Library Reference for more information on this.)\n\nOften you’ll want more control over the formatting of your output than simply printing space-separated values. There are several ways to format output.\n\nTo use formatted string literals, begin a string with f or F before the opening quotation mark or triple quotation mark. Inside this string, you can write a Python expression between { and } characters that can refer to variables or literal values.\n\n>"
+          },
+          {
+            "chunk_id": "library/re#regular-expression-objects:160-32:156-293",
+            "document_title": "re — Regular expression operations",
+            "section_title": "Regular Expression Objects",
+            "source_url": "https://docs.python.org/release/3.12.8/library/re.html#regular-expression-objects",
+            "text": "pattern character matches at the real beginning of the string and at positions just after a newline, but not necessarily at the index where the search is to start.\n\nThe optional parameter endpos limits how far the string will be searched; it will be as if the string is endpos characters long, so only the characters from pos to endpos - 1 will be searched for a match. If endpos is less than pos, no match will be found; otherwise, if rx is a compiled regular expression object, rx.search(string, 0, 50) is equivalent to rx.search(string[:50], 0).\n\n"
+          },
+          {
+            "chunk_id": "tutorial/inputoutput#fancier-output-formatting:160-32:112-250",
+            "document_title": "7. Input and Output",
+            "section_title": "7.1. Fancier Output Formatting",
+            "source_url": "https://docs.python.org/release/3.12.8/tutorial/inputoutput.html#fancier-output-formatting",
+            "text": "mark or triple quotation mark. Inside this string, you can write a Python expression between { and } characters that can refer to variables or literal values.\n\n>>> year = 2016\n>>> event = 'Referendum'\n>>> f'Results of the {year} {event}'\n'Results of the 2016 Referendum'\n\nThe str.format() method of strings requires more manual effort. You’ll still use { and } to mark where a variable will be substituted and can provide detailed formatting directives, but you’ll also need to provide the information to be formatted. In the following code block there are two examples of how to format variables:\n\n>"
+          }
+        ]
+      },
+      "raw": "{\"status\": \"abstained\", \"answer\": \"\", \"claims\": [\n  {\"text\": \"\", \"citation_ids\": []}\n], \"abstention_reason\": \"Missing essential part: The question is about the distance from the penalty mark to the goal line on a regulation association football pitch, but the provided evidence does not contain any relevant information.\"}",
+      "returned_model": "llama3.2:3b"
+    },
+    {
+      "payload": {
+        "question": "On a regulation association football pitch, how far is the penalty mark from the goal line?",
+        "evidence": [
+          {
+            "chunk_id": "tutorial/inputoutput#fancier-output-formatting:160-32:0-144",
+            "document_title": "7. Input and Output",
+            "section_title": "7.1. Fancier Output Formatting",
+            "source_url": "https://docs.python.org/release/3.12.8/tutorial/inputoutput.html#fancier-output-formatting",
+            "text": "So far we’ve encountered two ways of writing values: expression statements and the print() function. (A third way is using the write() method of file objects; the standard output file can be referenced as sys.stdout. See the Library Reference for more information on this.)\n\nOften you’ll want more control over the formatting of your output than simply printing space-separated values. There are several ways to format output.\n\nTo use formatted string literals, begin a string with f or F before the opening quotation mark or triple quotation mark. Inside this string, you can write a Python expression between { and } characters that can refer to variables or literal values.\n\n>"
+          },
+          {
+            "chunk_id": "library/re#regular-expression-objects:160-32:156-293",
+            "document_title": "re — Regular expression operations",
+            "section_title": "Regular Expression Objects",
+            "source_url": "https://docs.python.org/release/3.12.8/library/re.html#regular-expression-objects",
+            "text": "pattern character matches at the real beginning of the string and at positions just after a newline, but not necessarily at the index where the search is to start.\n\nThe optional parameter endpos limits how far the string will be searched; it will be as if the string is endpos characters long, so only the characters from pos to endpos - 1 will be searched for a match. If endpos is less than pos, no match will be found; otherwise, if rx is a compiled regular expression object, rx.search(string, 0, 50) is equivalent to rx.search(string[:50], 0).\n\n"
+          },
+          {
+            "chunk_id": "tutorial/inputoutput#fancier-output-formatting:160-32:112-250",
+            "document_title": "7. Input and Output",
+            "section_title": "7.1. Fancier Output Formatting",
+            "source_url": "https://docs.python.org/release/3.12.8/tutorial/inputoutput.html#fancier-output-formatting",
+            "text": "mark or triple quotation mark. Inside this string, you can write a Python expression between { and } characters that can refer to variables or literal values.\n\n>>> year = 2016\n>>> event = 'Referendum'\n>>> f'Results of the {year} {event}'\n'Results of the 2016 Referendum'\n\nThe str.format() method of strings requires more manual effort. You’ll still use { and } to mark where a variable will be substituted and can provide detailed formatting directives, but you’ll also need to provide the information to be formatted. In the following code block there are two examples of how to format variables:\n\n>"
+          }
+        ],
+        "correction": "Invalid abstention"
+      },
+      "raw": "{\"status\": \"abstained\", \"answer\": \"\", \"claims\": [{\"text\": \"So far we\\u2019ve encountered two ways of writing values: expression statements and the print() function.\", \"citation_ids\": []}, {\"text\": \"The str.format() method of strings requires more manual effort.\", \"citation_ids\": []}], \"abstention_reason\": \"Missing information on distance from penalty mark to goal line\"}",
+      "returned_model": "llama3.2:3b"
+    }
+  ],
+  "cited_chunk_ids": [],
+  "citation_validation": "schema_or_citation_rejected"
+}

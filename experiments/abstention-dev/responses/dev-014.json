@@ -1,0 +1,50 @@
+{
+  "question_id": "dev-014",
+  "max_cosine": 0.6214644312858582,
+  "question": "For CPython 3.12.8, exactly how many random characters does tempfile put between a supplied prefix and suffix when it creates a named temporary file?",
+  "status": "abstained",
+  "answer": "The available documents do not contain sufficient information to answer this question.",
+  "claims": [],
+  "abstention_reason": "The available documents do not contain sufficient information to answer this question. Missing information: exactly how many random characters does tempfile put between a supplied prefix and suffix when it creates a named temporary file?",
+  "generation": {
+    "provider": "ollama",
+    "requested_model": "llama3.2:3b",
+    "returned_model": "llama3.2:3b",
+    "temperature": 0,
+    "seed": 42,
+    "timeout_seconds": 60,
+    "attempts": 2
+  },
+  "sources": [
+    {
+      "chunk_id": "library/tempfile#module-tempfile:160-32:2206-2290",
+      "document_title": "tempfile — Generate temporary files and directories",
+      "section_title": "tempfile — Generate temporary files and directories",
+      "source_url": "https://docs.python.org/release/3.12.8/library/tempfile.html#module-tempfile",
+      "text": ". mkstemp() does not put a dot between the file name and the suffix; if you need one, put it at the beginning of suffix.\n\nIf prefix is not None, the file name will begin with that prefix; otherwise, a default prefix is used. The default is the return value of gettempprefix() or gettempprefixb(), as appropriate.\n\n",
+      "rank": 1,
+      "score": 52.60826018848685,
+      "components": null
+    },
+    {
+      "chunk_id": "library/tempfile#module-tempfile:160-32:2124-2238",
+      "document_title": "tempfile — Generate temporary files and directories",
+      "section_title": "tempfile — Generate temporary files and directories",
+      "source_url": "https://docs.python.org/release/3.12.8/library/tempfile.html#module-tempfile",
+      "text": "to indicate whether a file is executable, the file is executable by no one. The file descriptor is not inherited by child processes.\n\nUnlike TemporaryFile(), the user of mkstemp() is responsible for deleting the temporary file when done with it.\n\nIf suffix is not None, the file name will end with that suffix, otherwise there will be no suffix. mkstemp() does not put a dot between the file name and the suffix; if you need one, put it at the beginning of suffix.\n\n",
+      "rank": 2,
+      "score": 49.46116065028899,
+      "components": null
+    },
+    {
+      "chunk_id": "library/tempfile#module-tempfile:160-32:2667-2810",
+      "document_title": "tempfile — Generate temporary files and directories",
+      "section_title": "tempfile — Generate temporary files and directories",
+      "source_url": "https://docs.python.org/release/3.12.8/library/tempfile.html#module-tempfile",
+      "text": "by the creating user ID.\n\nThe user of mkdtemp() is responsible for deleting the temporary directory and its contents when done with it.\n\nThe prefix, suffix, and dir arguments are the same as for mkstemp().\n\nmkdtemp() returns the absolute pathname of the new directory.\n\nRaises an auditing event tempfile.mkdtemp with argument fullpath.\n\nChanged in version 3.5: suffix, prefix, and dir may now be supplied in bytes in order to obtain a bytes return value. Prior to this, only str was allowed. suffix and prefix now accept and default to None to cause an appropriate default value to be used.\n\n",
+      "rank": 3,
+      "score": 41.814454124229876,
+      "components": null
+    }
+  ]
+}

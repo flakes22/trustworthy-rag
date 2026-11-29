@@ -1,0 +1,54 @@
+{
+  "question": "How is math.isqrt(n) defined for a nonnegative integer?",
+  "status": "invalid_response",
+  "error": "Response failed schema or citation checks",
+  "generation": {
+    "provider": "ollama",
+    "requested_model": "llama3.2:3b",
+    "returned_model": "llama3.2:3b",
+    "temperature": 0,
+    "seed": 42,
+    "timeout_seconds": 60,
+    "attempts": 2
+  },
+  "sources": [
+    {
+      "chunk_id": "library/math#number-theoretic-and-representation-functions:160-32:1266-1384",
+      "document_title": "math — Mathematical functions",
+      "section_title": "Number-theoretic and representation functions",
+      "source_url": "https://docs.python.org/release/3.12.8/library/math.html#number-theoretic-and-representation-functions",
+      "text": "NaN, and False otherwise. (Note that 0.0 is considered finite.)\n\nAdded in version 3.2.\n\nmath.isinf(x)\n\nReturn True if x is a positive or negative infinity, and False otherwise.\n\nmath.isnan(x)\n\nReturn True if x is a NaN (not a number), and False otherwise.\n\nmath.isqrt(n)\n\nReturn the integer square root of the nonnegative integer n. This is the floor of the exact square root of n, or equivalently the greatest integer a such that a² ≤ n.\n\n",
+      "rank": 1,
+      "score": 46.63788163024992,
+      "components": null
+    },
+    {
+      "chunk_id": "library/math#number-theoretic-and-representation-functions:160-32:1352-1457",
+      "document_title": "math — Mathematical functions",
+      "section_title": "Number-theoretic and representation functions",
+      "source_url": "https://docs.python.org/release/3.12.8/library/math.html#number-theoretic-and-representation-functions",
+      "text": "nonnegative integer n. This is the floor of the exact square root of n, or equivalently the greatest integer a such that a² ≤ n.\n\nFor some applications, it may be more convenient to have the least integer a such that n ≤ a², or in other words the ceiling of the exact square root of n. For positive n, this can be computed using a = 1 + isqrt(n - 1).\n\nAdded in version 3.8.\n\nmath.lcm(*integers)\n\n",
+      "rank": 2,
+      "score": 46.12052922776104,
+      "components": null
+    },
+    {
+      "chunk_id": "library/math#number-theoretic-and-representation-functions:160-32:1425-1564",
+      "document_title": "math — Mathematical functions",
+      "section_title": "Number-theoretic and representation functions",
+      "source_url": "https://docs.python.org/release/3.12.8/library/math.html#number-theoretic-and-representation-functions",
+      "text": "can be computed using a = 1 + isqrt(n - 1).\n\nAdded in version 3.8.\n\nmath.lcm(*integers)\n\nReturn the least common multiple of the specified integer arguments. If all arguments are nonzero, then the returned value is the smallest positive integer that is a multiple of all arguments. If any of the arguments is zero, then the returned value is 0. lcm() without arguments returns 1.\n\nAdded in version 3.9.\n\nmath.ldexp(x, i)\n\nReturn x * (2**i). This is essentially the inverse of function frexp().\n\nmath.modf(x)\n\n",
+      "rank": 3,
+      "score": 33.931749857892754,
+      "components": null
+    }
+  ],
+  "retrieval": {
+    "mode": "bm25",
+    "chunk_size": 160,
+    "overlap": 32,
+    "candidate_depth": null,
+    "rrf_c": null,
+    "top_k": 3
+  }
+}

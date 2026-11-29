@@ -1,0 +1,142 @@
+{
+  "question_id": "eval-007",
+  "question": "Which exception may Path.samefile raise if one of the paths cannot be accessed?",
+  "question_type": "direct_factual",
+  "answerable": true,
+  "expected_answer": "It may raise OSError.",
+  "required_evidence_groups": [
+    {
+      "group_id": "g1",
+      "answer_point": "It may raise OSError.",
+      "passages": [
+        {
+          "passage_id": "library/pathlib#querying-file-type-and-status@4182-4257",
+          "doc_id": "library/pathlib",
+          "section_anchor": "querying-file-type-and-status",
+          "char_start": 4182,
+          "char_end": 4257,
+          "text": "An OSError can be raised if either file cannot be accessed for some reason.",
+          "source_url": "https://docs.python.org/release/3.12.8/library/pathlib.html#pathlib.Path.samefile",
+          "matching_chunk_ids": [
+            "library/pathlib#querying-file-type-and-status:160-32:1072-1229"
+          ]
+        }
+      ]
+    }
+  ],
+  "supporting_doc_ids": [
+    "library/pathlib"
+  ],
+  "review_status": "AI-assisted; pending manual verification",
+  "status": "invalid_response",
+  "error": "Response failed schema or citation checks",
+  "generation": {
+    "provider": "ollama",
+    "requested_model": "llama3.2:3b",
+    "returned_model": "llama3.2:3b",
+    "temperature": 0,
+    "seed": 42,
+    "timeout_seconds": 60,
+    "attempts": 2
+  },
+  "gate_threshold": null,
+  "gate_score": null,
+  "sources": [
+    {
+      "chunk_id": "library/pathlib#querying-file-type-and-status:160-32:1072-1229",
+      "document_title": "pathlib — Object-oriented filesystem paths",
+      "section_title": "Querying file type and status",
+      "source_url": "https://docs.python.org/release/3.12.8/library/pathlib.html#querying-file-type-and-status",
+      "text": "exist or is a broken symlink; other errors (such as permission errors) are propagated.\n\nPath.samefile(other_path)\n\nReturn whether this path points to the same file as other_path, which can be either a Path object, or a string. The semantics are similar to os.path.samefile() and os.path.samestat().\n\nAn OSError can be raised if either file cannot be accessed for some reason.\n\n>>> p = Path('spam')\n>>> q = Path('eggs')\n>>> p.samefile(q)\nFalse\n>>> p.samefile('spam')\nTrue\n\nAdded in version 3.5.",
+      "rank": 1,
+      "score": 44.03677848137504,
+      "components": null
+    },
+    {
+      "chunk_id": "library/pathlib#correspondence-to-tools-in-the-os-module:160-32:255-415",
+      "document_title": "pathlib — Object-oriented filesystem paths",
+      "section_title": "Correspondence to tools in the os module",
+      "source_url": "https://docs.python.org/release/3.12.8/library/pathlib.html#correspondence-to-tools-in-the-os-module",
+      "text": ".path.ismount() | Path.is_mount()\nos.path.samefile() | Path.samefile()\nos.getcwd() | Path.cwd()\nos.stat() | Path.stat()\nos.lstat() | Path.lstat()\nos.listdir() | Path.iterdir()\nos.walk() | Path.walk() [4]\nos.mkdir(), os.makedirs() | Path.mkdir()\nos.link() | Path.hardlink_to()\nos.symlink() | Path.symlink_to()\nos.readlink",
+      "rank": 2,
+      "score": 31.933038721099663,
+      "components": null
+    },
+    {
+      "chunk_id": "library/pathlib#correspondence-to-tools-in-the-os-module:160-32:127-287",
+      "document_title": "pathlib — Object-oriented filesystem paths",
+      "section_title": "Correspondence to tools in the os module",
+      "source_url": "https://docs.python.org/release/3.12.8/library/pathlib.html#correspondence-to-tools-in-the-os-module",
+      "text": "expanduser() | Path.expanduser() [2]\nos.path.realpath() | Path.resolve()\nos.path.abspath() | Path.absolute() [3]\nos.path.exists() | Path.exists()\nos.path.isfile() | Path.is_file()\nos.path.isdir() | Path.is_dir()\nos.path.islink() | Path.is_symlink()\nos.path.isjunction() | Path.is_junction()\nos.path.ismount() | Path.is_mount()\nos.path.samefile() | Path.samefile()\n",
+      "rank": 3,
+      "score": 30.965979295988927,
+      "components": null
+    }
+  ],
+  "latency_seconds": 63.105279113000506,
+  "attempts": [
+    {
+      "payload": {
+        "question": "Which exception may Path.samefile raise if one of the paths cannot be accessed?",
+        "evidence": [
+          {
+            "chunk_id": "library/pathlib#querying-file-type-and-status:160-32:1072-1229",
+            "document_title": "pathlib — Object-oriented filesystem paths",
+            "section_title": "Querying file type and status",
+            "source_url": "https://docs.python.org/release/3.12.8/library/pathlib.html#querying-file-type-and-status",
+            "text": "exist or is a broken symlink; other errors (such as permission errors) are propagated.\n\nPath.samefile(other_path)\n\nReturn whether this path points to the same file as other_path, which can be either a Path object, or a string. The semantics are similar to os.path.samefile() and os.path.samestat().\n\nAn OSError can be raised if either file cannot be accessed for some reason.\n\n>>> p = Path('spam')\n>>> q = Path('eggs')\n>>> p.samefile(q)\nFalse\n>>> p.samefile('spam')\nTrue\n\nAdded in version 3.5."
+          },
+          {
+            "chunk_id": "library/pathlib#correspondence-to-tools-in-the-os-module:160-32:255-415",
+            "document_title": "pathlib — Object-oriented filesystem paths",
+            "section_title": "Correspondence to tools in the os module",
+            "source_url": "https://docs.python.org/release/3.12.8/library/pathlib.html#correspondence-to-tools-in-the-os-module",
+            "text": ".path.ismount() | Path.is_mount()\nos.path.samefile() | Path.samefile()\nos.getcwd() | Path.cwd()\nos.stat() | Path.stat()\nos.lstat() | Path.lstat()\nos.listdir() | Path.iterdir()\nos.walk() | Path.walk() [4]\nos.mkdir(), os.makedirs() | Path.mkdir()\nos.link() | Path.hardlink_to()\nos.symlink() | Path.symlink_to()\nos.readlink"
+          },
+          {
+            "chunk_id": "library/pathlib#correspondence-to-tools-in-the-os-module:160-32:127-287",
+            "document_title": "pathlib — Object-oriented filesystem paths",
+            "section_title": "Correspondence to tools in the os module",
+            "source_url": "https://docs.python.org/release/3.12.8/library/pathlib.html#correspondence-to-tools-in-the-os-module",
+            "text": "expanduser() | Path.expanduser() [2]\nos.path.realpath() | Path.resolve()\nos.path.abspath() | Path.absolute() [3]\nos.path.exists() | Path.exists()\nos.path.isfile() | Path.is_file()\nos.path.isdir() | Path.is_dir()\nos.path.islink() | Path.is_symlink()\nos.path.isjunction() | Path.is_junction()\nos.path.ismount() | Path.is_mount()\nos.path.samefile() | Path.samefile()\n"
+          }
+        ]
+      },
+      "raw": "{\"status\": \"answered\", \"answer\": \"An OSError can be raised if either file cannot be accessed for some reason.\", \"claims\": [{\"text\": \"An OSError can be raised if either file cannot be accessed for some reason.\", \"citation_ids\": [\"library/pathlib#querying-file-type-and-status:160-32:1072-1229\"]}], \"abstention_reason\": \"The question about which exception Path.samefile raises if one of the paths cannot be accessed is answered in the provided evidence.\"}",
+      "returned_model": "llama3.2:3b"
+    },
+    {
+      "payload": {
+        "question": "Which exception may Path.samefile raise if one of the paths cannot be accessed?",
+        "evidence": [
+          {
+            "chunk_id": "library/pathlib#querying-file-type-and-status:160-32:1072-1229",
+            "document_title": "pathlib — Object-oriented filesystem paths",
+            "section_title": "Querying file type and status",
+            "source_url": "https://docs.python.org/release/3.12.8/library/pathlib.html#querying-file-type-and-status",
+            "text": "exist or is a broken symlink; other errors (such as permission errors) are propagated.\n\nPath.samefile(other_path)\n\nReturn whether this path points to the same file as other_path, which can be either a Path object, or a string. The semantics are similar to os.path.samefile() and os.path.samestat().\n\nAn OSError can be raised if either file cannot be accessed for some reason.\n\n>>> p = Path('spam')\n>>> q = Path('eggs')\n>>> p.samefile(q)\nFalse\n>>> p.samefile('spam')\nTrue\n\nAdded in version 3.5."
+          },
+          {
+            "chunk_id": "library/pathlib#correspondence-to-tools-in-the-os-module:160-32:255-415",
+            "document_title": "pathlib — Object-oriented filesystem paths",
+            "section_title": "Correspondence to tools in the os module",
+            "source_url": "https://docs.python.org/release/3.12.8/library/pathlib.html#correspondence-to-tools-in-the-os-module",
+            "text": ".path.ismount() | Path.is_mount()\nos.path.samefile() | Path.samefile()\nos.getcwd() | Path.cwd()\nos.stat() | Path.stat()\nos.lstat() | Path.lstat()\nos.listdir() | Path.iterdir()\nos.walk() | Path.walk() [4]\nos.mkdir(), os.makedirs() | Path.mkdir()\nos.link() | Path.hardlink_to()\nos.symlink() | Path.symlink_to()\nos.readlink"
+          },
+          {
+            "chunk_id": "library/pathlib#correspondence-to-tools-in-the-os-module:160-32:127-287",
+            "document_title": "pathlib — Object-oriented filesystem paths",
+            "section_title": "Correspondence to tools in the os module",
+            "source_url": "https://docs.python.org/release/3.12.8/library/pathlib.html#correspondence-to-tools-in-the-os-module",
+            "text": "expanduser() | Path.expanduser() [2]\nos.path.realpath() | Path.resolve()\nos.path.abspath() | Path.absolute() [3]\nos.path.exists() | Path.exists()\nos.path.isfile() | Path.is_file()\nos.path.isdir() | Path.is_dir()\nos.path.islink() | Path.is_symlink()\nos.path.isjunction() | Path.is_junction()\nos.path.ismount() | Path.is_mount()\nos.path.samefile() | Path.samefile()\n"
+          }
+        ],
+        "correction": "Missing claims or conflicting status"
+      },
+      "raw": "{\"status\": \"abstained\", \"answer\": \"\", \"claims\": [{\"text\": \"An OSError can be raised if either file cannot be accessed for some reason.\", \"citation_ids\": []}], \"abstention_reason\": \"The question is asking about the exception that may be raised by Path.samefile, but the provided evidence only mentions that other errors (such as permission errors) are propagated and does not explicitly state what exception is raised in this case.\"}",
+      "returned_model": "llama3.2:3b"
+    }
+  ],
+  "cited_chunk_ids": [],
+  "citation_validation": "schema_or_citation_rejected"
+}

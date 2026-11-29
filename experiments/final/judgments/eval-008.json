@@ -1,0 +1,20 @@
+{
+  "response_sha256": "0c0e050315c274f7f94259175ad5cd355f3fc2db8fff6a8bdef71014c89adf03",
+  "reviewer": "AI-assisted Codex review; human verification pending",
+  "correct": false,
+  "correctness_reason": "It identifies ValueError but presents the example's specific member names as the general error details.",
+  "claims": [
+    [
+      {
+        "assertion": "unique raises ValueError with alias details.",
+        "label": "supported",
+        "reason": "The passage says aliases cause ValueError with details."
+      },
+      {
+        "assertion": "The specific Mistake/FOUR/THREE message applies generally.",
+        "label": "unsupported",
+        "reason": "FOUR -> THREE is the output for the illustrated Mistake enum. The source does not give it as universal error text."
+      }
+    ]
+  ]
+}

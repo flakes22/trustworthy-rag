@@ -1,0 +1,122 @@
+{
+  "question_id": "eval-025",
+  "question": "I am pairing unequal-length streams and retaining leftover positions. One input could continue forever. How does the itertools documentation suggest bounding consumption of zip_longest?",
+  "question_type": "paraphrased",
+  "answerable": true,
+  "expected_answer": "Wrap it in something that limits calls, such as islice() or takewhile().",
+  "required_evidence_groups": [
+    {
+      "group_id": "g1",
+      "answer_point": "Wrap it in something that limits calls, such as islice() or takewhile().",
+      "passages": [
+        {
+          "passage_id": "library/itertools#itertool-functions@19818-20002",
+          "doc_id": "library/itertools",
+          "section_anchor": "itertool-functions",
+          "char_start": 19818,
+          "char_end": 20002,
+          "text": "If one of the iterables is potentially infinite, then the zip_longest() function should be wrapped with something that limits the number of calls (for example islice() or takewhile()).",
+          "source_url": "https://docs.python.org/release/3.12.8/library/itertools.html#itertools.zip_longest",
+          "matching_chunk_ids": [
+            "library/itertools#itertool-functions:160-32:5290-5405"
+          ]
+        }
+      ]
+    }
+  ],
+  "supporting_doc_ids": [
+    "library/itertools"
+  ],
+  "review_status": "AI-assisted; pending manual verification",
+  "status": "answered",
+  "answer": "Iteration continues until the longest iterable is exhausted.",
+  "claims": [
+    {
+      "text": "Iteration continues until the longest iterable is exhausted.",
+      "citation_ids": [
+        "library/itertools#itertool-functions:160-32:5098-5195"
+      ]
+    }
+  ],
+  "abstention_reason": null,
+  "generation": {
+    "provider": "ollama",
+    "requested_model": "llama3.2:3b",
+    "returned_model": "llama3.2:3b",
+    "temperature": 0,
+    "seed": 42,
+    "timeout_seconds": 60,
+    "attempts": 1
+  },
+  "gate_threshold": null,
+  "gate_score": null,
+  "sources": [
+    {
+      "chunk_id": "library/itertools#itertool-functions:160-32:5098-5195",
+      "document_title": "itertools — Functions creating iterators for efficient looping",
+      "section_title": "Itertool Functions",
+      "source_url": "https://docs.python.org/release/3.12.8/library/itertools.html#itertool-functions",
+      "text": "faster to use list() instead of tee().\n\nitertools.zip_longest(*iterables, fillvalue=None)\n\nMake an iterator that aggregates elements from each of the iterables.\n\nIf the iterables are of uneven length, missing values are filled-in with fillvalue. If not specified, fillvalue defaults to None.\n\nIteration continues until the longest iterable is exhausted.\n\nRoughly equivalent to:\n\n",
+      "rank": 1,
+      "score": 41.89544073753708,
+      "components": null
+    },
+    {
+      "chunk_id": "library/itertools#itertool-functions:160-32:5290-5405",
+      "document_title": "itertools — Functions creating iterators for efficient looping",
+      "section_title": "Itertool Functions",
+      "source_url": "https://docs.python.org/release/3.12.8/library/itertools.html#itertool-functions",
+      "text": "in enumerate(iterators):\n            try:\n                value = next(iterator)\n            except StopIteration:\n                num_active -= 1\n                if not num_active:\n                    return\n                iterators[i] = repeat(fillvalue)\n                value = fillvalue\n            values.append(value)\n        yield tuple(values)\n\nIf one of the iterables is potentially infinite, then the zip_longest() function should be wrapped with something that limits the number of calls (for example islice() or takewhile()).",
+      "rank": 2,
+      "score": 39.87521837718438,
+      "components": null
+    },
+    {
+      "chunk_id": "library/itertools#itertool-functions:160-32:4975-5130",
+      "document_title": "itertools — Functions creating iterators for efficient looping",
+      "section_title": "Itertool Functions",
+      "source_url": "https://docs.python.org/release/3.12.8/library/itertools.html#itertool-functions",
+      "text": "            link[0] = next(self.iterator)\n            link[1] = [None, None]\n        value, self.link = link\n        return value\n\ntee iterators are not threadsafe. A RuntimeError may be raised when simultaneously using iterators returned by the same tee() call, even if the original iterable is threadsafe.\n\nThis itertool may require significant auxiliary storage (depending on how much temporary data needs to be stored). In general, if one iterator uses most or all of the data before another iterator starts, it is faster to use list() instead of tee().\n\nitertools.zip_longest(*iterables, fillvalue=None)\n\n",
+      "rank": 3,
+      "score": 37.56511040590067,
+      "components": null
+    }
+  ],
+  "latency_seconds": 27.14265426899874,
+  "attempts": [
+    {
+      "payload": {
+        "question": "I am pairing unequal-length streams and retaining leftover positions. One input could continue forever. How does the itertools documentation suggest bounding consumption of zip_longest?",
+        "evidence": [
+          {
+            "chunk_id": "library/itertools#itertool-functions:160-32:5098-5195",
+            "document_title": "itertools — Functions creating iterators for efficient looping",
+            "section_title": "Itertool Functions",
+            "source_url": "https://docs.python.org/release/3.12.8/library/itertools.html#itertool-functions",
+            "text": "faster to use list() instead of tee().\n\nitertools.zip_longest(*iterables, fillvalue=None)\n\nMake an iterator that aggregates elements from each of the iterables.\n\nIf the iterables are of uneven length, missing values are filled-in with fillvalue. If not specified, fillvalue defaults to None.\n\nIteration continues until the longest iterable is exhausted.\n\nRoughly equivalent to:\n\n"
+          },
+          {
+            "chunk_id": "library/itertools#itertool-functions:160-32:5290-5405",
+            "document_title": "itertools — Functions creating iterators for efficient looping",
+            "section_title": "Itertool Functions",
+            "source_url": "https://docs.python.org/release/3.12.8/library/itertools.html#itertool-functions",
+            "text": "in enumerate(iterators):\n            try:\n                value = next(iterator)\n            except StopIteration:\n                num_active -= 1\n                if not num_active:\n                    return\n                iterators[i] = repeat(fillvalue)\n                value = fillvalue\n            values.append(value)\n        yield tuple(values)\n\nIf one of the iterables is potentially infinite, then the zip_longest() function should be wrapped with something that limits the number of calls (for example islice() or takewhile())."
+          },
+          {
+            "chunk_id": "library/itertools#itertool-functions:160-32:4975-5130",
+            "document_title": "itertools — Functions creating iterators for efficient looping",
+            "section_title": "Itertool Functions",
+            "source_url": "https://docs.python.org/release/3.12.8/library/itertools.html#itertool-functions",
+            "text": "            link[0] = next(self.iterator)\n            link[1] = [None, None]\n        value, self.link = link\n        return value\n\ntee iterators are not threadsafe. A RuntimeError may be raised when simultaneously using iterators returned by the same tee() call, even if the original iterable is threadsafe.\n\nThis itertool may require significant auxiliary storage (depending on how much temporary data needs to be stored). In general, if one iterator uses most or all of the data before another iterator starts, it is faster to use list() instead of tee().\n\nitertools.zip_longest(*iterables, fillvalue=None)\n\n"
+          }
+        ]
+      },
+      "raw": "{\"status\": \"answered\", \"answer\": \"Iteration continues until the longest iterable is exhausted.\", \"claims\": [{\"text\": \"Iteration continues until the longest iterable is exhausted.\", \"citation_ids\": [\"library/itertools#itertool-functions:160-32:5098-5195\"]}]}\n\n",
+      "returned_model": "llama3.2:3b"
+    }
+  ],
+  "cited_chunk_ids": [
+    "library/itertools#itertool-functions:160-32:5098-5195"
+  ],
+  "citation_validation": "passed"
+}

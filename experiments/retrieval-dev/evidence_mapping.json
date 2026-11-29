@@ -1,0 +1,189 @@
+{
+  "200-40": {
+    "dev-001": {
+      "g1": [
+        [
+          "library/math#number-theoretic-and-representation-functions:200-40:1198-1384"
+        ],
+        [
+          "library/math#number-theoretic-and-representation-functions:200-40:1344-1534"
+        ]
+      ]
+    },
+    "dev-002": {
+      "g1": [
+        [
+          "library/zipfile#zipfile-objects:200-40:2383-2492"
+        ]
+      ]
+    },
+    "dev-003": {
+      "g1": [
+        [
+          "library/threading#barrier-objects:200-40:160-345"
+        ],
+        [
+          "library/threading#barrier-objects:200-40:305-480"
+        ]
+      ]
+    },
+    "dev-004": {
+      "g1": [
+        [
+          "library/dataclasses#module-contents:200-40:3861-4047"
+        ]
+      ]
+    },
+    "dev-005": {
+      "g1": [
+        [
+          "library/functions#built-in-functions:200-40:9331-9525"
+        ]
+      ]
+    },
+    "dev-006": {
+      "g1": [
+        [
+          "library/datetime#time-objects:200-40:290-464"
+        ]
+      ]
+    },
+    "dev-007": {
+      "g1": [
+        [
+          "library/itertools#itertool-functions:200-40:5012-5201"
+        ]
+      ]
+    },
+    "dev-008": {
+      "g1": [
+        [
+          "library/stdtypes#lists:200-40:446-602"
+        ]
+      ]
+    },
+    "dev-009": {
+      "g1": [
+        [
+          "library/pathlib#module-pathlib:200-40:0-168"
+        ]
+      ]
+    },
+    "dev-010": {
+      "g1": [
+        [
+          "library/pathlib#creating-files-and-directories:200-40:145-335"
+        ]
+      ],
+      "g2": [
+        [
+          "library/tempfile#module-tempfile:200-40:2551-2734"
+        ]
+      ]
+    },
+    "dev-011": {
+      "g1": [
+        [
+          "library/functools#module-functools:200-40:543-712"
+        ]
+      ],
+      "g2": [
+        [
+          "library/threading#rlock-objects:200-40:603-767"
+        ]
+      ]
+    }
+  },
+  "160-32": {
+    "dev-001": {
+      "g1": [
+        [
+          "library/math#number-theoretic-and-representation-functions:160-32:1266-1384"
+        ]
+      ]
+    },
+    "dev-002": {
+      "g1": [
+        [
+          "library/zipfile#zipfile-objects:160-32:2333-2492"
+        ]
+      ]
+    },
+    "dev-003": {
+      "g1": [
+        [
+          "library/threading#barrier-objects:160-32:273-428"
+        ]
+      ]
+    },
+    "dev-004": {
+      "g1": [
+        [
+          "library/dataclasses#module-contents:160-32:3971-4128"
+        ]
+      ]
+    },
+    "dev-005": {
+      "g1": [
+        [
+          "library/functions#built-in-functions:160-32:9339-9471"
+        ]
+      ]
+    },
+    "dev-006": {
+      "g1": [
+        [
+          "library/datetime#time-objects:160-32:301-442"
+        ]
+      ]
+    },
+    "dev-007": {
+      "g1": [
+        [
+          "library/itertools#itertool-functions:160-32:4975-5130"
+        ]
+      ]
+    },
+    "dev-008": {
+      "g1": [
+        [
+          "library/stdtypes#lists:160-32:429-588"
+        ]
+      ]
+    },
+    "dev-009": {
+      "g1": [
+        [
+          "library/pathlib#module-pathlib:160-32:0-129"
+        ]
+      ]
+    },
+    "dev-010": {
+      "g1": [
+        [
+          "library/pathlib#creating-files-and-directories:160-32:105-229"
+        ]
+      ],
+      "g2": [
+        [
+          "library/tempfile#module-tempfile:160-32:2559-2699"
+        ],
+        [
+          "library/tempfile#module-tempfile:160-32:2667-2810"
+        ]
+      ]
+    },
+    "dev-011": {
+      "g1": [
+        [
+          "library/functools#module-functools:160-32:551-678"
+        ]
+      ],
+      "g2": [
+        [
+          "library/threading#rlock-objects:160-32:594-730"
+        ]
+      ]
+    }
+  }
+}

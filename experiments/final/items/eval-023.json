@@ -1,0 +1,142 @@
+{
+  "question_id": "eval-023",
+  "question": "I configured a dictionary to manufacture missing values. Why does asking it for an absent key with get() still give me None?",
+  "question_type": "paraphrased",
+  "answerable": true,
+  "expected_answer": "On a defaultdict, get() does not invoke __missing__ or the default factory. Without an explicit fallback it returns None.",
+  "required_evidence_groups": [
+    {
+      "group_id": "g1",
+      "answer_point": "On a defaultdict, get() does not invoke __missing__ or the default factory. Without an explicit fallback it returns None.",
+      "passages": [
+        {
+          "passage_id": "library/collections#defaultdict-objects@1197-1390",
+          "doc_id": "library/collections",
+          "section_anchor": "defaultdict-objects",
+          "char_start": 1197,
+          "char_end": 1390,
+          "text": "Note that __missing__() is not called for any operations besides __getitem__(). This means that get() will, like normal dictionaries, return None as a default rather than using default_factory.",
+          "source_url": "https://docs.python.org/release/3.12.8/library/collections.html#collections.defaultdict.__missing__",
+          "matching_chunk_ids": [
+            "library/collections#defaultdict-objects:160-32:236-396"
+          ]
+        }
+      ]
+    }
+  ],
+  "supporting_doc_ids": [
+    "library/collections"
+  ],
+  "review_status": "AI-assisted; pending manual verification",
+  "status": "invalid_response",
+  "error": "Response failed schema or citation checks",
+  "generation": {
+    "provider": "ollama",
+    "requested_model": "llama3.2:3b",
+    "returned_model": "llama3.2:3b",
+    "temperature": 0,
+    "seed": 42,
+    "timeout_seconds": 60,
+    "attempts": 2
+  },
+  "gate_threshold": null,
+  "gate_score": null,
+  "sources": [
+    {
+      "chunk_id": "library/stdtypes#mapping-types-dict:160-32:1161-1321",
+      "document_title": "Built-in Types",
+      "section_title": "Mapping Types — dict",
+      "source_url": "https://docs.python.org/release/3.12.8/library/stdtypes.html#mapping-types-dict",
+      "text": "the dictionary.\n\ncopy()\n\nReturn a shallow copy of the dictionary.\n\nclassmethod fromkeys(iterable, value=None, /)\n\nCreate a new dictionary with keys from iterable and values set to value.\n\nfromkeys() is a class method that returns a new dictionary. value defaults to None. All of the values refer to just a single instance, so it generally doesn’t make sense for value to be a mutable object such as an empty list. To get distinct values, use a dict comprehension instead.\n\nget(key, default=None)\n\nReturn the value for key if key is in the dictionary, else default. If default is not given, it defaults to None, so that this method never raises a KeyError.\n\n",
+      "rank": 1,
+      "score": 30.941820617923582,
+      "components": null
+    },
+    {
+      "chunk_id": "library/collections#defaultdict-objects:160-32:236-396",
+      "document_title": "collections — Container datatypes",
+      "section_title": "defaultdict objects",
+      "source_url": "https://docs.python.org/release/3.12.8/library/collections.html#defaultdict-objects",
+      "text": "dict class when the requested key is not found; whatever it returns or raises is then returned or raised by __getitem__().\n\nNote that __missing__() is not called for any operations besides __getitem__(). This means that get() will, like normal dictionaries, return None as a default rather than using default_factory.\n\ndefaultdict objects support the following instance variable:\n\ndefault_factory\n\nThis attribute is used by the __missing__() method; it is initialized from the first argument to the constructor, if present, or to None, if absent.\n\nChanged in version 3.9: Added merge (|) and update (|=) operators, specified in PEP 584.",
+      "rank": 2,
+      "score": 25.809266733136642,
+      "components": null
+    },
+    {
+      "chunk_id": "library/stdtypes#mapping-types-dict:160-32:1042-1193",
+      "document_title": "Built-in Types",
+      "section_title": "Mapping Types — dict",
+      "source_url": "https://docs.python.org/release/3.12.8/library/stdtypes.html#mapping-types-dict",
+      "text": "_missing__ method is used by collections.defaultdict.\n\nd[key] = value\n\nSet d[key] to value.\n\ndel d[key]\n\nRemove d[key] from d. Raises a KeyError if key is not in the map.\n\nkey in d\n\nReturn True if d has a key key, else False.\n\nkey not in d\n\nEquivalent to not key in d.\n\niter(d)\n\nReturn an iterator over the keys of the dictionary. This is a shortcut for iter(d.keys()).\n\nclear()\n\nRemove all items from the dictionary.\n\ncopy()\n\nReturn a shallow copy of the dictionary.\n\nclassmethod fromkeys(iterable, value=None, /)\n\n",
+      "rank": 3,
+      "score": 23.829028764918675,
+      "components": null
+    }
+  ],
+  "latency_seconds": 62.62409700900025,
+  "attempts": [
+    {
+      "payload": {
+        "question": "I configured a dictionary to manufacture missing values. Why does asking it for an absent key with get() still give me None?",
+        "evidence": [
+          {
+            "chunk_id": "library/stdtypes#mapping-types-dict:160-32:1161-1321",
+            "document_title": "Built-in Types",
+            "section_title": "Mapping Types — dict",
+            "source_url": "https://docs.python.org/release/3.12.8/library/stdtypes.html#mapping-types-dict",
+            "text": "the dictionary.\n\ncopy()\n\nReturn a shallow copy of the dictionary.\n\nclassmethod fromkeys(iterable, value=None, /)\n\nCreate a new dictionary with keys from iterable and values set to value.\n\nfromkeys() is a class method that returns a new dictionary. value defaults to None. All of the values refer to just a single instance, so it generally doesn’t make sense for value to be a mutable object such as an empty list. To get distinct values, use a dict comprehension instead.\n\nget(key, default=None)\n\nReturn the value for key if key is in the dictionary, else default. If default is not given, it defaults to None, so that this method never raises a KeyError.\n\n"
+          },
+          {
+            "chunk_id": "library/collections#defaultdict-objects:160-32:236-396",
+            "document_title": "collections — Container datatypes",
+            "section_title": "defaultdict objects",
+            "source_url": "https://docs.python.org/release/3.12.8/library/collections.html#defaultdict-objects",
+            "text": "dict class when the requested key is not found; whatever it returns or raises is then returned or raised by __getitem__().\n\nNote that __missing__() is not called for any operations besides __getitem__(). This means that get() will, like normal dictionaries, return None as a default rather than using default_factory.\n\ndefaultdict objects support the following instance variable:\n\ndefault_factory\n\nThis attribute is used by the __missing__() method; it is initialized from the first argument to the constructor, if present, or to None, if absent.\n\nChanged in version 3.9: Added merge (|) and update (|=) operators, specified in PEP 584."
+          },
+          {
+            "chunk_id": "library/stdtypes#mapping-types-dict:160-32:1042-1193",
+            "document_title": "Built-in Types",
+            "section_title": "Mapping Types — dict",
+            "source_url": "https://docs.python.org/release/3.12.8/library/stdtypes.html#mapping-types-dict",
+            "text": "_missing__ method is used by collections.defaultdict.\n\nd[key] = value\n\nSet d[key] to value.\n\ndel d[key]\n\nRemove d[key] from d. Raises a KeyError if key is not in the map.\n\nkey in d\n\nReturn True if d has a key key, else False.\n\nkey not in d\n\nEquivalent to not key in d.\n\niter(d)\n\nReturn an iterator over the keys of the dictionary. This is a shortcut for iter(d.keys()).\n\nclear()\n\nRemove all items from the dictionary.\n\ncopy()\n\nReturn a shallow copy of the dictionary.\n\nclassmethod fromkeys(iterable, value=None, /)\n\n"
+          }
+        ]
+      },
+      "raw": "{\"status\": \"answered\", \"answer\": \"get() still gives you None because it returns the value for key if key is in the dictionary, else default. If default is not given, it defaults to None, so that this method never raises a KeyError.\", \"claims\": [{\"text\": \"get() returns the value for key if key is in the dictionary, else default.\", \"citation_ids\": [\"library/collections#defaultdict-objects:160-32:236-396\"]}]}\n\n",
+      "returned_model": "llama3.2:3b"
+    },
+    {
+      "payload": {
+        "question": "I configured a dictionary to manufacture missing values. Why does asking it for an absent key with get() still give me None?",
+        "evidence": [
+          {
+            "chunk_id": "library/stdtypes#mapping-types-dict:160-32:1161-1321",
+            "document_title": "Built-in Types",
+            "section_title": "Mapping Types — dict",
+            "source_url": "https://docs.python.org/release/3.12.8/library/stdtypes.html#mapping-types-dict",
+            "text": "the dictionary.\n\ncopy()\n\nReturn a shallow copy of the dictionary.\n\nclassmethod fromkeys(iterable, value=None, /)\n\nCreate a new dictionary with keys from iterable and values set to value.\n\nfromkeys() is a class method that returns a new dictionary. value defaults to None. All of the values refer to just a single instance, so it generally doesn’t make sense for value to be a mutable object such as an empty list. To get distinct values, use a dict comprehension instead.\n\nget(key, default=None)\n\nReturn the value for key if key is in the dictionary, else default. If default is not given, it defaults to None, so that this method never raises a KeyError.\n\n"
+          },
+          {
+            "chunk_id": "library/collections#defaultdict-objects:160-32:236-396",
+            "document_title": "collections — Container datatypes",
+            "section_title": "defaultdict objects",
+            "source_url": "https://docs.python.org/release/3.12.8/library/collections.html#defaultdict-objects",
+            "text": "dict class when the requested key is not found; whatever it returns or raises is then returned or raised by __getitem__().\n\nNote that __missing__() is not called for any operations besides __getitem__(). This means that get() will, like normal dictionaries, return None as a default rather than using default_factory.\n\ndefaultdict objects support the following instance variable:\n\ndefault_factory\n\nThis attribute is used by the __missing__() method; it is initialized from the first argument to the constructor, if present, or to None, if absent.\n\nChanged in version 3.9: Added merge (|) and update (|=) operators, specified in PEP 584."
+          },
+          {
+            "chunk_id": "library/stdtypes#mapping-types-dict:160-32:1042-1193",
+            "document_title": "Built-in Types",
+            "section_title": "Mapping Types — dict",
+            "source_url": "https://docs.python.org/release/3.12.8/library/stdtypes.html#mapping-types-dict",
+            "text": "_missing__ method is used by collections.defaultdict.\n\nd[key] = value\n\nSet d[key] to value.\n\ndel d[key]\n\nRemove d[key] from d. Raises a KeyError if key is not in the map.\n\nkey in d\n\nReturn True if d has a key key, else False.\n\nkey not in d\n\nEquivalent to not key in d.\n\niter(d)\n\nReturn an iterator over the keys of the dictionary. This is a shortcut for iter(d.keys()).\n\nclear()\n\nRemove all items from the dictionary.\n\ncopy()\n\nReturn a shallow copy of the dictionary.\n\nclassmethod fromkeys(iterable, value=None, /)\n\n"
+          }
+        ],
+        "correction": "Answer must consist of complete cited sentences"
+      },
+      "raw": "{\"status\": \"abstained\", \"answer\": \"\", \"claims\": [{\"text\": \"The get() method of a dictionary returns None if the key is not found.\", \"citation_ids\": []}], \"abstention_reason\": \"Missing information on why get() still returns None even after configuring a dictionary to manufacture missing values.\"}",
+      "returned_model": "llama3.2:3b"
+    }
+  ],
+  "cited_chunk_ids": [],
+  "citation_validation": "schema_or_citation_rejected"
+}

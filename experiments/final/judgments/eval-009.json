@@ -1,0 +1,15 @@
+{
+  "response_sha256": "e5c08c4cd59464753ab6091b02e56371ef570466332f1d12d3c060fcce271835",
+  "reviewer": "AI-assisted Codex review; human verification pending",
+  "correct": true,
+  "correctness_reason": "It states the requested arity is zero.",
+  "claims": [
+    [
+      {
+        "assertion": "If a field() specifies a default_factory, it is called with zero arguments when a default value for the field is needed.",
+        "label": "supported",
+        "reason": "The first sentence specifies both when the factory is used and its zero-argument invocation."
+      }
+    ]
+  ]
+}

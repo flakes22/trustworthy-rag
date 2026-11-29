@@ -1,0 +1,127 @@
+{
+  "question_id": "eval-042",
+  "question": "Which painter produced the Water Lilies series?",
+  "question_type": "unanswerable",
+  "answerable": false,
+  "expected_answer": null,
+  "required_evidence_groups": [],
+  "supporting_doc_ids": [],
+  "review_status": "AI-assisted; pending manual verification",
+  "unanswerable_kind": "out_of_domain",
+  "unanswerable_reason": "No selected page identifies the artist of that series.",
+  "absence_search_terms": [
+    "water lilies",
+    "nymphéas"
+  ],
+  "status": "invalid_response",
+  "error": "Response failed schema or citation checks",
+  "generation": {
+    "provider": "ollama",
+    "requested_model": "llama3.2:3b",
+    "returned_model": "llama3.2:3b",
+    "temperature": 0,
+    "seed": 42,
+    "timeout_seconds": 60,
+    "attempts": 2
+  },
+  "gate_threshold": null,
+  "gate_score": null,
+  "sources": [
+    {
+      "chunk_id": "library/argparse#nargs:160-32:150-297",
+      "document_title": "argparse — Parser for command-line options, arguments and subcommands",
+      "section_title": "nargs",
+      "source_url": "https://docs.python.org/release/3.12.8/library/argparse.html#nargs",
+      "text": "foo a b'.split())\nNamespace(bar=['c'], foo=['a', 'b'])\n\nNote that nargs=1 produces a list of one item. This is different from the default, in which the item is produced by itself.\n\n'?'. One argument will be consumed from the command line if possible, and produced as a single item. If no command-line argument is present, the value from default will be produced. Note that for optional arguments, there is an additional case - the option string is present but not followed by a command-line argument. In this case the value from const will be produced. Some examples to illustrate this:\n\n",
+      "rank": 1,
+      "score": 12.653517797181724,
+      "components": null
+    },
+    {
+      "chunk_id": "tutorial/controlflow#defining-functions:160-32:747-905",
+      "document_title": "4. More Control Flow Tools",
+      "section_title": "4.8. Defining Functions",
+      "source_url": "https://docs.python.org/release/3.12.8/tutorial/controlflow.html#defining-functions",
+      "text": "series, instead of printing it:\n\n>>> def fib2(n):  # return Fibonacci series up to n\n...     \"\"\"Return a list containing the Fibonacci series up to n.\"\"\"\n...     result = []\n...     a, b = 0, 1\n...     while a < n:\n...         result.append(a)    # see below\n...         a, b = b, a+b\n...     return result\n...\n>>> f100 = fib2(100)    # call it\n>>> f100                # write the result\n[0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89]\n\n",
+      "rank": 2,
+      "score": 11.749039029651383,
+      "components": null
+    },
+    {
+      "chunk_id": "tutorial/controlflow#defining-functions:160-32:0-150",
+      "document_title": "4. More Control Flow Tools",
+      "section_title": "4.8. Defining Functions",
+      "source_url": "https://docs.python.org/release/3.12.8/tutorial/controlflow.html#defining-functions",
+      "text": "We can create a function that writes the Fibonacci series to an arbitrary boundary:\n\n>>> def fib(n):    # write Fibonacci series less than n\n...     \"\"\"Print a Fibonacci series less than n.\"\"\"\n...     a, b = 0, 1\n...     while a < n:\n...         print(a, end=' ')\n...         a, b = b, a+b\n...     print()\n...\n>>> # Now call the function we just defined:\n>>> fib(2000)\n0 1 1 2 3 5 8 13 21 34 55 89 144 233 377 610 987 1597\n\n",
+      "rank": 3,
+      "score": 11.508175155479377,
+      "components": null
+    }
+  ],
+  "latency_seconds": 44.04176186699988,
+  "attempts": [
+    {
+      "payload": {
+        "question": "Which painter produced the Water Lilies series?",
+        "evidence": [
+          {
+            "chunk_id": "library/argparse#nargs:160-32:150-297",
+            "document_title": "argparse — Parser for command-line options, arguments and subcommands",
+            "section_title": "nargs",
+            "source_url": "https://docs.python.org/release/3.12.8/library/argparse.html#nargs",
+            "text": "foo a b'.split())\nNamespace(bar=['c'], foo=['a', 'b'])\n\nNote that nargs=1 produces a list of one item. This is different from the default, in which the item is produced by itself.\n\n'?'. One argument will be consumed from the command line if possible, and produced as a single item. If no command-line argument is present, the value from default will be produced. Note that for optional arguments, there is an additional case - the option string is present but not followed by a command-line argument. In this case the value from const will be produced. Some examples to illustrate this:\n\n"
+          },
+          {
+            "chunk_id": "tutorial/controlflow#defining-functions:160-32:747-905",
+            "document_title": "4. More Control Flow Tools",
+            "section_title": "4.8. Defining Functions",
+            "source_url": "https://docs.python.org/release/3.12.8/tutorial/controlflow.html#defining-functions",
+            "text": "series, instead of printing it:\n\n>>> def fib2(n):  # return Fibonacci series up to n\n...     \"\"\"Return a list containing the Fibonacci series up to n.\"\"\"\n...     result = []\n...     a, b = 0, 1\n...     while a < n:\n...         result.append(a)    # see below\n...         a, b = b, a+b\n...     return result\n...\n>>> f100 = fib2(100)    # call it\n>>> f100                # write the result\n[0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89]\n\n"
+          },
+          {
+            "chunk_id": "tutorial/controlflow#defining-functions:160-32:0-150",
+            "document_title": "4. More Control Flow Tools",
+            "section_title": "4.8. Defining Functions",
+            "source_url": "https://docs.python.org/release/3.12.8/tutorial/controlflow.html#defining-functions",
+            "text": "We can create a function that writes the Fibonacci series to an arbitrary boundary:\n\n>>> def fib(n):    # write Fibonacci series less than n\n...     \"\"\"Print a Fibonacci series less than n.\"\"\"\n...     a, b = 0, 1\n...     while a < n:\n...         print(a, end=' ')\n...         a, b = b, a+b\n...     print()\n...\n>>> # Now call the function we just defined:\n>>> fib(2000)\n0 1 1 2 3 5 8 13 21 34 55 89 144 233 377 610 987 1597\n\n"
+          }
+        ]
+      },
+      "raw": "{\"status\": \"abstained\", \"answer\": \"\", \"claims\": [{\"text\": \"\", \"citation_ids\": []}], \"abstention_reason\": \"Missing essential part: 'painter' or 'artist'\"}",
+      "returned_model": "llama3.2:3b"
+    },
+    {
+      "payload": {
+        "question": "Which painter produced the Water Lilies series?",
+        "evidence": [
+          {
+            "chunk_id": "library/argparse#nargs:160-32:150-297",
+            "document_title": "argparse — Parser for command-line options, arguments and subcommands",
+            "section_title": "nargs",
+            "source_url": "https://docs.python.org/release/3.12.8/library/argparse.html#nargs",
+            "text": "foo a b'.split())\nNamespace(bar=['c'], foo=['a', 'b'])\n\nNote that nargs=1 produces a list of one item. This is different from the default, in which the item is produced by itself.\n\n'?'. One argument will be consumed from the command line if possible, and produced as a single item. If no command-line argument is present, the value from default will be produced. Note that for optional arguments, there is an additional case - the option string is present but not followed by a command-line argument. In this case the value from const will be produced. Some examples to illustrate this:\n\n"
+          },
+          {
+            "chunk_id": "tutorial/controlflow#defining-functions:160-32:747-905",
+            "document_title": "4. More Control Flow Tools",
+            "section_title": "4.8. Defining Functions",
+            "source_url": "https://docs.python.org/release/3.12.8/tutorial/controlflow.html#defining-functions",
+            "text": "series, instead of printing it:\n\n>>> def fib2(n):  # return Fibonacci series up to n\n...     \"\"\"Return a list containing the Fibonacci series up to n.\"\"\"\n...     result = []\n...     a, b = 0, 1\n...     while a < n:\n...         result.append(a)    # see below\n...         a, b = b, a+b\n...     return result\n...\n>>> f100 = fib2(100)    # call it\n>>> f100                # write the result\n[0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89]\n\n"
+          },
+          {
+            "chunk_id": "tutorial/controlflow#defining-functions:160-32:0-150",
+            "document_title": "4. More Control Flow Tools",
+            "section_title": "4.8. Defining Functions",
+            "source_url": "https://docs.python.org/release/3.12.8/tutorial/controlflow.html#defining-functions",
+            "text": "We can create a function that writes the Fibonacci series to an arbitrary boundary:\n\n>>> def fib(n):    # write Fibonacci series less than n\n...     \"\"\"Print a Fibonacci series less than n.\"\"\"\n...     a, b = 0, 1\n...     while a < n:\n...         print(a, end=' ')\n...         a, b = b, a+b\n...     print()\n...\n>>> # Now call the function we just defined:\n>>> fib(2000)\n0 1 1 2 3 5 8 13 21 34 55 89 144 233 377 610 987 1597\n\n"
+          }
+        ],
+        "correction": "Invalid abstention"
+      },
+      "raw": "{\"status\": \"abstained\", \"answer\": \"\", \"claims\": [{\"text\": \"\", \"citation_ids\": []}], \"abstention_reason\": \"Missing essential part: 'painter' or 'artist'\"}",
+      "returned_model": "llama3.2:3b"
+    }
+  ],
+  "cited_chunk_ids": [],
+  "citation_validation": "schema_or_citation_rejected"
+}

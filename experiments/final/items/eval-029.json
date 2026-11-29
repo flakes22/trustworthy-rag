@@ -1,0 +1,160 @@
+{
+  "question_id": "eval-029",
+  "question": "For pattern cat and input bobcat, how do re.search and re.fullmatch differ?",
+  "question_type": "technical_comparison",
+  "answerable": true,
+  "expected_answer": "search finds cat inside bobcat and returns a Match. fullmatch requires the whole string to match and returns None.",
+  "required_evidence_groups": [
+    {
+      "group_id": "g1",
+      "answer_point": "search looks for the first matching location.",
+      "passages": [
+        {
+          "passage_id": "library/re#functions@933-1224",
+          "doc_id": "library/re",
+          "section_anchor": "functions",
+          "char_start": 933,
+          "char_end": 1224,
+          "text": "Scan through string looking for the first location where the regular expression pattern produces a match, and return a corresponding Match. Return None if no position in the string matches the pattern; note that this is different from finding a zero-length match at some point in the string.",
+          "source_url": "https://docs.python.org/release/3.12.8/library/re.html#re.search",
+          "matching_chunk_ids": [
+            "library/re#functions:160-32:117-264"
+          ]
+        }
+      ]
+    },
+    {
+      "group_id": "g2",
+      "answer_point": "fullmatch requires a whole-string match.",
+      "passages": [
+        {
+          "passage_id": "library/re#functions@2088-2285",
+          "doc_id": "library/re",
+          "section_anchor": "functions",
+          "char_start": 2088,
+          "char_end": 2285,
+          "text": "If the whole string matches the regular expression pattern, return a corresponding Match. Return None if the string does not match the pattern; note that this is different from a zero-length match.",
+          "source_url": "https://docs.python.org/release/3.12.8/library/re.html#re.fullmatch",
+          "matching_chunk_ids": [
+            "library/re#functions:160-32:354-502"
+          ]
+        }
+      ]
+    }
+  ],
+  "supporting_doc_ids": [
+    "library/re"
+  ],
+  "review_status": "AI-assisted; pending manual verification",
+  "status": "invalid_response",
+  "error": "Response failed schema or citation checks",
+  "generation": {
+    "provider": "ollama",
+    "requested_model": "llama3.2:3b",
+    "returned_model": "llama3.2:3b",
+    "temperature": 0,
+    "seed": 42,
+    "timeout_seconds": 60,
+    "attempts": 2
+  },
+  "gate_threshold": null,
+  "gate_score": null,
+  "sources": [
+    {
+      "chunk_id": "library/re#search-vs-match:160-32:35-191",
+      "document_title": "re — Regular expression operations",
+      "section_title": "search() vs. match()",
+      "source_url": "https://docs.python.org/release/3.12.8/library/re.html#search-vs-match",
+      "text": "anywhere in the string (this is what Perl does by default)\n\nre.fullmatch() checks for entire string to be a match\n\nFor example:\n\n>>> re.match(\"c\", \"abcdef\")    # No match\n>>> re.search(\"c\", \"abcdef\")   # Match\n<re.Match object; span=(2, 3), match='c'>\n>>> re.fullmatch(\"p.*n\", \"python\") # Match\n<re.Match object; span=(0, 6), match='python'>\n>>> re.fullmatch(\"r.*n\", \"python\") # No match\n\n",
+      "rank": 1,
+      "score": 48.75199261836386,
+      "components": null
+    },
+    {
+      "chunk_id": "library/re#search-vs-match:160-32:159-297",
+      "document_title": "re — Regular expression operations",
+      "section_title": "search() vs. match()",
+      "source_url": "https://docs.python.org/release/3.12.8/library/re.html#search-vs-match",
+      "text": "6), match='python'>\n>>> re.fullmatch(\"r.*n\", \"python\") # No match\n\nRegular expressions beginning with '^' can be used with search() to restrict the match at the beginning of the string:\n\n>>> re.match(\"c\", \"abcdef\")    # No match\n>>> re.search(\"^c\", \"abcdef\")  # No match\n>>> re.search(\"^a\", \"abcdef\")  # Match\n<re.Match object; span=(0, 1), match='a'>\n\n",
+      "rank": 2,
+      "score": 42.70657597120141,
+      "components": null
+    },
+    {
+      "chunk_id": "library/re#search-vs-match:160-32:0-67",
+      "document_title": "re — Regular expression operations",
+      "section_title": "search() vs. match()",
+      "source_url": "https://docs.python.org/release/3.12.8/library/re.html#search-vs-match",
+      "text": "Python offers different primitive operations based on regular expressions:\n\nre.match() checks for a match only at the beginning of the string\n\nre.search() checks for a match anywhere in the string (this is what Perl does by default)\n\nre.fullmatch() checks for entire string to be a match\n\nFor example:\n\n",
+      "rank": 3,
+      "score": 42.240159919356216,
+      "components": null
+    }
+  ],
+  "latency_seconds": 79.9570569410007,
+  "attempts": [
+    {
+      "payload": {
+        "question": "For pattern cat and input bobcat, how do re.search and re.fullmatch differ?",
+        "evidence": [
+          {
+            "chunk_id": "library/re#search-vs-match:160-32:35-191",
+            "document_title": "re — Regular expression operations",
+            "section_title": "search() vs. match()",
+            "source_url": "https://docs.python.org/release/3.12.8/library/re.html#search-vs-match",
+            "text": "anywhere in the string (this is what Perl does by default)\n\nre.fullmatch() checks for entire string to be a match\n\nFor example:\n\n>>> re.match(\"c\", \"abcdef\")    # No match\n>>> re.search(\"c\", \"abcdef\")   # Match\n<re.Match object; span=(2, 3), match='c'>\n>>> re.fullmatch(\"p.*n\", \"python\") # Match\n<re.Match object; span=(0, 6), match='python'>\n>>> re.fullmatch(\"r.*n\", \"python\") # No match\n\n"
+          },
+          {
+            "chunk_id": "library/re#search-vs-match:160-32:159-297",
+            "document_title": "re — Regular expression operations",
+            "section_title": "search() vs. match()",
+            "source_url": "https://docs.python.org/release/3.12.8/library/re.html#search-vs-match",
+            "text": "6), match='python'>\n>>> re.fullmatch(\"r.*n\", \"python\") # No match\n\nRegular expressions beginning with '^' can be used with search() to restrict the match at the beginning of the string:\n\n>>> re.match(\"c\", \"abcdef\")    # No match\n>>> re.search(\"^c\", \"abcdef\")  # No match\n>>> re.search(\"^a\", \"abcdef\")  # Match\n<re.Match object; span=(0, 1), match='a'>\n\n"
+          },
+          {
+            "chunk_id": "library/re#search-vs-match:160-32:0-67",
+            "document_title": "re — Regular expression operations",
+            "section_title": "search() vs. match()",
+            "source_url": "https://docs.python.org/release/3.12.8/library/re.html#search-vs-match",
+            "text": "Python offers different primitive operations based on regular expressions:\n\nre.match() checks for a match only at the beginning of the string\n\nre.search() checks for a match anywhere in the string (this is what Perl does by default)\n\nre.fullmatch() checks for entire string to be a match\n\nFor example:\n\n"
+          }
+        ]
+      },
+      "raw": "{\"status\": \"answered\", \"answer\": \"re.search finds anywhere in the string, while re.fullmatch finds the whole string.\", \"claims\": [\n  {\"text\": \"re.search finds anywhere in the string, while re.fullmatch finds the whole string.\", \"citation_ids\": [\"library/re#search-vs-match:160-32:35-191\"]},\n  {\"text\": \"\", \"citation_ids\": []}\n], \"abstention_reason\": \"Missing part: How do re.match and re.search differ?\"}",
+      "returned_model": "llama3.2:3b"
+    },
+    {
+      "payload": {
+        "question": "For pattern cat and input bobcat, how do re.search and re.fullmatch differ?",
+        "evidence": [
+          {
+            "chunk_id": "library/re#search-vs-match:160-32:35-191",
+            "document_title": "re — Regular expression operations",
+            "section_title": "search() vs. match()",
+            "source_url": "https://docs.python.org/release/3.12.8/library/re.html#search-vs-match",
+            "text": "anywhere in the string (this is what Perl does by default)\n\nre.fullmatch() checks for entire string to be a match\n\nFor example:\n\n>>> re.match(\"c\", \"abcdef\")    # No match\n>>> re.search(\"c\", \"abcdef\")   # Match\n<re.Match object; span=(2, 3), match='c'>\n>>> re.fullmatch(\"p.*n\", \"python\") # Match\n<re.Match object; span=(0, 6), match='python'>\n>>> re.fullmatch(\"r.*n\", \"python\") # No match\n\n"
+          },
+          {
+            "chunk_id": "library/re#search-vs-match:160-32:159-297",
+            "document_title": "re — Regular expression operations",
+            "section_title": "search() vs. match()",
+            "source_url": "https://docs.python.org/release/3.12.8/library/re.html#search-vs-match",
+            "text": "6), match='python'>\n>>> re.fullmatch(\"r.*n\", \"python\") # No match\n\nRegular expressions beginning with '^' can be used with search() to restrict the match at the beginning of the string:\n\n>>> re.match(\"c\", \"abcdef\")    # No match\n>>> re.search(\"^c\", \"abcdef\")  # No match\n>>> re.search(\"^a\", \"abcdef\")  # Match\n<re.Match object; span=(0, 1), match='a'>\n\n"
+          },
+          {
+            "chunk_id": "library/re#search-vs-match:160-32:0-67",
+            "document_title": "re — Regular expression operations",
+            "section_title": "search() vs. match()",
+            "source_url": "https://docs.python.org/release/3.12.8/library/re.html#search-vs-match",
+            "text": "Python offers different primitive operations based on regular expressions:\n\nre.match() checks for a match only at the beginning of the string\n\nre.search() checks for a match anywhere in the string (this is what Perl does by default)\n\nre.fullmatch() checks for entire string to be a match\n\nFor example:\n\n"
+          }
+        ],
+        "correction": "Missing claims or conflicting status"
+      },
+      "raw": "{\"status\": \"answered\", \"answer\": \"re.search finds anywhere in the string (this is what Perl does by default), while re.fullmatch finds an entire string to be a match.\", \"claims\": [{\"text\": \"re.search() checks for a match anywhere in the string (this is what Perl does by default)\", \"citation_ids\": [\"library/re#search-vs-match:160-32:35-191\"]}, {\"text\": \"re.fullmatch() checks for entire string to be a match\", \"citation_ids\": [\"library/re#search-vs-match:160-32:35-191\"]}]}",
+      "returned_model": "llama3.2:3b"
+    }
+  ],
+  "cited_chunk_ids": [],
+  "citation_validation": "schema_or_citation_rejected"
+}

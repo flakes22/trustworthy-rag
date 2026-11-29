@@ -1,0 +1,160 @@
+{
+  "question_id": "eval-028",
+  "question": "For a list of ordinary mutable lists, how do shallow copying and deep copying treat the inner lists?",
+  "question_type": "technical_comparison",
+  "answerable": true,
+  "expected_answer": "Both construct a new outer list. A shallow copy refers to the original inner lists; a deep copy recursively copies them.",
+  "required_evidence_groups": [
+    {
+      "group_id": "g1",
+      "answer_point": "Shallow copy keeps references.",
+      "passages": [
+        {
+          "passage_id": "library/copy#module-copy@684-830",
+          "doc_id": "library/copy",
+          "section_anchor": "module-copy",
+          "char_start": 684,
+          "char_end": 830,
+          "text": "A shallow copy constructs a new compound object and then (to the extent possible) inserts references into it to the objects found in the original.",
+          "source_url": "https://docs.python.org/release/3.12.8/library/copy.html#module-copy",
+          "matching_chunk_ids": [
+            "library/copy#module-copy:160-32:112-271"
+          ]
+        }
+      ]
+    },
+    {
+      "group_id": "g2",
+      "answer_point": "Deep copy recursively copies contents.",
+      "passages": [
+        {
+          "passage_id": "library/copy#module-copy@832-960",
+          "doc_id": "library/copy",
+          "section_anchor": "module-copy",
+          "char_start": 832,
+          "char_end": 960,
+          "text": "A deep copy constructs a new compound object and then, recursively, inserts copies into it of the objects found in the original.",
+          "source_url": "https://docs.python.org/release/3.12.8/library/copy.html#module-copy",
+          "matching_chunk_ids": [
+            "library/copy#module-copy:160-32:112-271"
+          ]
+        }
+      ]
+    }
+  ],
+  "supporting_doc_ids": [
+    "library/copy"
+  ],
+  "review_status": "AI-assisted; pending manual verification",
+  "status": "invalid_response",
+  "error": "Response failed schema or citation checks",
+  "generation": {
+    "provider": "ollama",
+    "requested_model": "llama3.2:3b",
+    "returned_model": "llama3.2:3b",
+    "temperature": 0,
+    "seed": 42,
+    "timeout_seconds": 60,
+    "attempts": 2
+  },
+  "gate_threshold": null,
+  "gate_score": null,
+  "sources": [
+    {
+      "chunk_id": "library/copy#module-copy:160-32:0-144",
+      "document_title": "copy — Shallow and deep copy operations",
+      "section_title": "copy — Shallow and deep copy operations",
+      "source_url": "https://docs.python.org/release/3.12.8/library/copy.html#module-copy",
+      "text": "Source code: Lib/copy.py\n\nAssignment statements in Python do not copy objects, they create bindings between a target and an object. For collections that are mutable or contain mutable items, a copy is sometimes needed so one can change one copy without changing the other. This module provides generic shallow and deep copy operations (explained below).\n\nInterface summary:\n\ncopy.copy(x)\n\nReturn a shallow copy of x.\n\ncopy.deepcopy(x[, memo])\n\nReturn a deep copy of x.\n\nexception copy.Error\n\nRaised for module specific errors.\n\nThe difference between shallow and deep copying is only relevant for compound objects (objects that contain other objects, like lists or class instances):\n\n",
+      "rank": 1,
+      "score": 55.92059802305364,
+      "components": null
+    },
+    {
+      "chunk_id": "library/copy#module-copy:160-32:347-472",
+      "document_title": "copy — Shallow and deep copy operations",
+      "section_title": "copy — Shallow and deep copy operations",
+      "source_url": "https://docs.python.org/release/3.12.8/library/copy.html#module-copy",
+      "text": "” functions and classes (shallow and deeply), by returning the original object unchanged; this is compatible with the way these are treated by the pickle module.\n\nShallow copies of dictionaries can be made using dict.copy(), and of lists by assigning a slice of the entire list, for example, copied_list = original_list[:].\n\nClasses can use the same interfaces to control copying that they use to control pickling. See the description of module pickle for information on these methods. In fact, the copy module uses the registered pickle functions from the copyreg module.\n\n",
+      "rank": 2,
+      "score": 49.25847347866356,
+      "components": null
+    },
+    {
+      "chunk_id": "library/copy#module-copy:160-32:112-271",
+      "document_title": "copy — Shallow and deep copy operations",
+      "section_title": "copy — Shallow and deep copy operations",
+      "source_url": "https://docs.python.org/release/3.12.8/library/copy.html#module-copy",
+      "text": "for module specific errors.\n\nThe difference between shallow and deep copying is only relevant for compound objects (objects that contain other objects, like lists or class instances):\n\nA shallow copy constructs a new compound object and then (to the extent possible) inserts references into it to the objects found in the original.\n\nA deep copy constructs a new compound object and then, recursively, inserts copies into it of the objects found in the original.\n\nTwo problems often exist with deep copy operations that don’t exist with shallow copy operations:\n\nRecursive objects (compound objects that, directly or indirectly, contain a reference to themselves) may cause a recursive loop.\n\nBecause deep copy copies everything it may copy too much, such as data which is intended to be shared between copies.\n\n",
+      "rank": 3,
+      "score": 47.67297543638563,
+      "components": null
+    }
+  ],
+  "latency_seconds": 78.96859300700089,
+  "attempts": [
+    {
+      "payload": {
+        "question": "For a list of ordinary mutable lists, how do shallow copying and deep copying treat the inner lists?",
+        "evidence": [
+          {
+            "chunk_id": "library/copy#module-copy:160-32:0-144",
+            "document_title": "copy — Shallow and deep copy operations",
+            "section_title": "copy — Shallow and deep copy operations",
+            "source_url": "https://docs.python.org/release/3.12.8/library/copy.html#module-copy",
+            "text": "Source code: Lib/copy.py\n\nAssignment statements in Python do not copy objects, they create bindings between a target and an object. For collections that are mutable or contain mutable items, a copy is sometimes needed so one can change one copy without changing the other. This module provides generic shallow and deep copy operations (explained below).\n\nInterface summary:\n\ncopy.copy(x)\n\nReturn a shallow copy of x.\n\ncopy.deepcopy(x[, memo])\n\nReturn a deep copy of x.\n\nexception copy.Error\n\nRaised for module specific errors.\n\nThe difference between shallow and deep copying is only relevant for compound objects (objects that contain other objects, like lists or class instances):\n\n"
+          },
+          {
+            "chunk_id": "library/copy#module-copy:160-32:347-472",
+            "document_title": "copy — Shallow and deep copy operations",
+            "section_title": "copy — Shallow and deep copy operations",
+            "source_url": "https://docs.python.org/release/3.12.8/library/copy.html#module-copy",
+            "text": "” functions and classes (shallow and deeply), by returning the original object unchanged; this is compatible with the way these are treated by the pickle module.\n\nShallow copies of dictionaries can be made using dict.copy(), and of lists by assigning a slice of the entire list, for example, copied_list = original_list[:].\n\nClasses can use the same interfaces to control copying that they use to control pickling. See the description of module pickle for information on these methods. In fact, the copy module uses the registered pickle functions from the copyreg module.\n\n"
+          },
+          {
+            "chunk_id": "library/copy#module-copy:160-32:112-271",
+            "document_title": "copy — Shallow and deep copy operations",
+            "section_title": "copy — Shallow and deep copy operations",
+            "source_url": "https://docs.python.org/release/3.12.8/library/copy.html#module-copy",
+            "text": "for module specific errors.\n\nThe difference between shallow and deep copying is only relevant for compound objects (objects that contain other objects, like lists or class instances):\n\nA shallow copy constructs a new compound object and then (to the extent possible) inserts references into it to the objects found in the original.\n\nA deep copy constructs a new compound object and then, recursively, inserts copies into it of the objects found in the original.\n\nTwo problems often exist with deep copy operations that don’t exist with shallow copy operations:\n\nRecursive objects (compound objects that, directly or indirectly, contain a reference to themselves) may cause a recursive loop.\n\nBecause deep copy copies everything it may copy too much, such as data which is intended to be shared between copies.\n\n"
+          }
+        ]
+      },
+      "raw": "{\"status\": \"answered\", \"answer\": \"A shallow copy constructs a new compound object and then (to the extent possible) inserts references into it to the objects found in the original. A deep copy constructs a new compound object and then, recursively, inserts copies into it of the objects found in the original.\", \"claims\": [{\"text\": \"The difference between shallow and deep copying is only relevant for compound objects (objects that contain other objects, like lists or class instances):\", \"citation_ids\": [\"library/copy#module-copy:160-32:112-271\"]}, {\"text\": \"A shallow copy constructs a new compound object and then (to the extent possible) inserts references into it to the objects found in the original.\", \"citation_ids\": [\"library/copy#module-copy:160-32:112-271\"]}, {\"text\": \"A deep copy constructs a new compound object and then, recursively, inserts copies into it of the objects found in the original.\", \"citation_ids\": [\"library/copy#module-copy:160-32:112-271\"]}]}",
+      "returned_model": "llama3.2:3b"
+    },
+    {
+      "payload": {
+        "question": "For a list of ordinary mutable lists, how do shallow copying and deep copying treat the inner lists?",
+        "evidence": [
+          {
+            "chunk_id": "library/copy#module-copy:160-32:0-144",
+            "document_title": "copy — Shallow and deep copy operations",
+            "section_title": "copy — Shallow and deep copy operations",
+            "source_url": "https://docs.python.org/release/3.12.8/library/copy.html#module-copy",
+            "text": "Source code: Lib/copy.py\n\nAssignment statements in Python do not copy objects, they create bindings between a target and an object. For collections that are mutable or contain mutable items, a copy is sometimes needed so one can change one copy without changing the other. This module provides generic shallow and deep copy operations (explained below).\n\nInterface summary:\n\ncopy.copy(x)\n\nReturn a shallow copy of x.\n\ncopy.deepcopy(x[, memo])\n\nReturn a deep copy of x.\n\nexception copy.Error\n\nRaised for module specific errors.\n\nThe difference between shallow and deep copying is only relevant for compound objects (objects that contain other objects, like lists or class instances):\n\n"
+          },
+          {
+            "chunk_id": "library/copy#module-copy:160-32:347-472",
+            "document_title": "copy — Shallow and deep copy operations",
+            "section_title": "copy — Shallow and deep copy operations",
+            "source_url": "https://docs.python.org/release/3.12.8/library/copy.html#module-copy",
+            "text": "” functions and classes (shallow and deeply), by returning the original object unchanged; this is compatible with the way these are treated by the pickle module.\n\nShallow copies of dictionaries can be made using dict.copy(), and of lists by assigning a slice of the entire list, for example, copied_list = original_list[:].\n\nClasses can use the same interfaces to control copying that they use to control pickling. See the description of module pickle for information on these methods. In fact, the copy module uses the registered pickle functions from the copyreg module.\n\n"
+          },
+          {
+            "chunk_id": "library/copy#module-copy:160-32:112-271",
+            "document_title": "copy — Shallow and deep copy operations",
+            "section_title": "copy — Shallow and deep copy operations",
+            "source_url": "https://docs.python.org/release/3.12.8/library/copy.html#module-copy",
+            "text": "for module specific errors.\n\nThe difference between shallow and deep copying is only relevant for compound objects (objects that contain other objects, like lists or class instances):\n\nA shallow copy constructs a new compound object and then (to the extent possible) inserts references into it to the objects found in the original.\n\nA deep copy constructs a new compound object and then, recursively, inserts copies into it of the objects found in the original.\n\nTwo problems often exist with deep copy operations that don’t exist with shallow copy operations:\n\nRecursive objects (compound objects that, directly or indirectly, contain a reference to themselves) may cause a recursive loop.\n\nBecause deep copy copies everything it may copy too much, such as data which is intended to be shared between copies.\n\n"
+          }
+        ],
+        "correction": "Answer must consist of complete cited sentences"
+      },
+      "raw": "{\"status\": \"abstained\", \"answer\": \"\", \"claims\": [{\"text\": \"\", \"citation_ids\": []}], \"abstention_reason\": \"Missing essential part: How do shallow copying and deep copying treat the inner lists? The provided evidence does not explicitly state this.\"}",
+      "returned_model": "llama3.2:3b"
+    }
+  ],
+  "cited_chunk_ids": [],
+  "citation_validation": "schema_or_citation_rejected"
+}

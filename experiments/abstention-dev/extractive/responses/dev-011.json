@@ -1,0 +1,50 @@
+{
+  "question_id": "dev-011",
+  "max_cosine": 0.6898569464683533,
+  "question": "Two threads read the same cached_property on a fresh instance. Could its getter execute twice, and if a thread acquires the same RLock twice around initialization, when is that lock available to another thread?",
+  "status": "invalid_response",
+  "error": "Response failed schema or citation checks",
+  "generation": {
+    "provider": "ollama",
+    "requested_model": "llama3.2:3b",
+    "returned_model": "llama3.2:3b",
+    "temperature": 0,
+    "seed": 42,
+    "timeout_seconds": 60,
+    "attempts": 2
+  },
+  "gate_threshold": null,
+  "gate_score": null,
+  "sources": [
+    {
+      "chunk_id": "library/functools#module-functools:160-32:551-678",
+      "document_title": "functools — Higher-order functions and operations on callable objects",
+      "section_title": "functools — Higher-order functions and operations on callable objects",
+      "source_url": "https://docs.python.org/release/3.12.8/library/functools.html#module-functools",
+      "text": "works like a normal attribute.\n\nThe cached value can be cleared by deleting the attribute. This allows the cached_property method to run again.\n\nThe cached_property does not prevent a possible race condition in multi-threaded usage. The getter function could run more than once on the same instance, with the latest run setting the cached value. If the cached property is idempotent or otherwise not harmful to run more than once on an instance, this is fine. If synchronization is needed, implement the necessary locking inside the decorated getter function or around the cached property access.\n\n",
+      "rank": 1,
+      "score": 70.48955048045346,
+      "components": null
+    },
+    {
+      "chunk_id": "library/functools#module-functools:160-32:458-583",
+      "document_title": "functools — Higher-order functions and operations on callable objects",
+      "section_title": "functools — Higher-order functions and operations on callable objects",
+      "source_url": "https://docs.python.org/release/3.12.8/library/functools.html#module-functools",
+      "text": "are somewhat different from property(). A regular property blocks attribute writes unless a setter is defined. In contrast, a cached_property allows writes.\n\nThe cached_property decorator only runs on lookups and only when an attribute of the same name doesn’t exist. When it does run, the cached_property writes to the attribute with the same name. Subsequent attribute reads and writes take precedence over the cached_property method and it works like a normal attribute.\n\nThe cached value can be cleared by deleting the attribute. This allows the cached_property method to run again.\n\n",
+      "rank": 2,
+      "score": 58.779876935374475,
+      "components": null
+    },
+    {
+      "chunk_id": "library/functools#module-functools:160-32:248-391",
+      "document_title": "functools — Higher-order functions and operations on callable objects",
+      "section_title": "functools — Higher-order functions and operations on callable objects",
+      "source_url": "https://docs.python.org/release/3.12.8/library/functools.html#module-functools",
+      "text": "The cache is threadsafe so that the wrapped function can be used in multiple threads. This means that the underlying data structure will remain coherent during concurrent updates.\n\nIt is possible for the wrapped function to be called more than once if another thread makes an additional call before the initial call has been completed and cached.\n\nAdded in version 3.9.\n\n@functools.cached_property(func)\n\nTransform a method of a class into a property whose value is computed once and then cached as a normal attribute for the life of the instance. Similar to property(), with the addition of caching. Useful for expensive computed properties of instances that are otherwise effectively immutable.\n\nExample:\n\n",
+      "rank": 3,
+      "score": 58.09236237002912,
+      "components": null
+    }
+  ]
+}

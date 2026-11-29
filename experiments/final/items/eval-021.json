@@ -1,0 +1,142 @@
+{
+  "question_id": "eval-021",
+  "question": "When I run a script, an import finds a same-named module beside the script instead of the standard-library copy. What ordering explains that?",
+  "question_type": "paraphrased",
+  "answerable": true,
+  "expected_answer": "The script directory is at the beginning of the module search path, ahead of the standard-library path.",
+  "required_evidence_groups": [
+    {
+      "group_id": "g1",
+      "answer_point": "The script directory is at the beginning of the module search path, ahead of the standard-library path.",
+      "passages": [
+        {
+          "passage_id": "tutorial/modules#the-module-search-path@991-1238",
+          "doc_id": "tutorial/modules",
+          "section_anchor": "the-module-search-path",
+          "char_start": 991,
+          "char_end": 1238,
+          "text": "The directory containing the script being run is placed at the beginning of the search path, ahead of the standard library path. This means that scripts in that directory will be loaded instead of modules of the same name in the library directory.",
+          "source_url": "https://docs.python.org/release/3.12.8/tutorial/modules.html#the-module-search-path",
+          "matching_chunk_ids": [
+            "tutorial/modules#the-module-search-path:160-32:127-281"
+          ]
+        }
+      ]
+    }
+  ],
+  "supporting_doc_ids": [
+    "tutorial/modules"
+  ],
+  "review_status": "AI-assisted; pending manual verification",
+  "status": "invalid_response",
+  "error": "Response failed schema or citation checks",
+  "generation": {
+    "provider": "ollama",
+    "requested_model": "llama3.2:3b",
+    "returned_model": "llama3.2:3b",
+    "temperature": 0,
+    "seed": 42,
+    "timeout_seconds": 60,
+    "attempts": 2
+  },
+  "gate_threshold": null,
+  "gate_score": null,
+  "sources": [
+    {
+      "chunk_id": "tutorial/modules#the-module-search-path:160-32:127-281",
+      "document_title": "6. Modules",
+      "section_title": "6.1.2. The Module Search Path",
+      "source_url": "https://docs.python.org/release/3.12.8/tutorial/modules.html#the-module-search-path",
+      "text": "including a site-packages directory, handled by the site module).\n\nMore details are at The initialization of the sys.path module search path.\n\nNote\n\nOn file systems which support symlinks, the directory containing the input script is calculated after the symlink is followed. In other words the directory containing the symlink is not added to the module search path.\n\nAfter initialization, Python programs can modify sys.path. The directory containing the script being run is placed at the beginning of the search path, ahead of the standard library path. This means that scripts in that directory will be loaded instead of modules of the same name in the library directory. This is an error unless the replacement is intended. See section Standard Modules for more information.",
+      "rank": 1,
+      "score": 47.43161241482469,
+      "components": null
+    },
+    {
+      "chunk_id": "tutorial/modules#more-on-modules:160-32:117-242",
+      "document_title": "6. Modules",
+      "section_title": "6.1. More on Modules",
+      "source_url": "https://docs.python.org/release/3.12.8/tutorial/modules.html#more-on-modules",
+      "text": "you know what you are doing you can touch a module’s global variables with the same notation used to refer to its functions, modname.itemname.\n\nModules can import other modules. It is customary but not required to place all import statements at the beginning of a module (or script, for that matter). The imported module names, if placed at the top level of a module (outside any functions or classes), are added to the module’s global namespace.\n\nThere is a variant of the import statement that imports names from a module directly into the importing module’s namespace. For example:\n\n",
+      "rank": 2,
+      "score": 39.95155529883659,
+      "components": null
+    },
+    {
+      "chunk_id": "tutorial/modules#more-on-modules:160-32:0-149",
+      "document_title": "6. Modules",
+      "section_title": "6.1. More on Modules",
+      "source_url": "https://docs.python.org/release/3.12.8/tutorial/modules.html#more-on-modules",
+      "text": "A module can contain executable statements as well as function definitions. These statements are intended to initialize the module. They are executed only the first time the module name is encountered in an import statement. [1] (They are also run if the file is executed as a script.)\n\nEach module has its own private namespace, which is used as the global namespace by all functions defined in the module. Thus, the author of a module can use global variables in the module without worrying about accidental clashes with a user’s global variables. On the other hand, if you know what you are doing you can touch a module’s global variables with the same notation used to refer to its functions, modname.itemname.\n\n",
+      "rank": 3,
+      "score": 38.54816735525563,
+      "components": null
+    }
+  ],
+  "latency_seconds": 49.36764225099978,
+  "attempts": [
+    {
+      "payload": {
+        "question": "When I run a script, an import finds a same-named module beside the script instead of the standard-library copy. What ordering explains that?",
+        "evidence": [
+          {
+            "chunk_id": "tutorial/modules#the-module-search-path:160-32:127-281",
+            "document_title": "6. Modules",
+            "section_title": "6.1.2. The Module Search Path",
+            "source_url": "https://docs.python.org/release/3.12.8/tutorial/modules.html#the-module-search-path",
+            "text": "including a site-packages directory, handled by the site module).\n\nMore details are at The initialization of the sys.path module search path.\n\nNote\n\nOn file systems which support symlinks, the directory containing the input script is calculated after the symlink is followed. In other words the directory containing the symlink is not added to the module search path.\n\nAfter initialization, Python programs can modify sys.path. The directory containing the script being run is placed at the beginning of the search path, ahead of the standard library path. This means that scripts in that directory will be loaded instead of modules of the same name in the library directory. This is an error unless the replacement is intended. See section Standard Modules for more information."
+          },
+          {
+            "chunk_id": "tutorial/modules#more-on-modules:160-32:117-242",
+            "document_title": "6. Modules",
+            "section_title": "6.1. More on Modules",
+            "source_url": "https://docs.python.org/release/3.12.8/tutorial/modules.html#more-on-modules",
+            "text": "you know what you are doing you can touch a module’s global variables with the same notation used to refer to its functions, modname.itemname.\n\nModules can import other modules. It is customary but not required to place all import statements at the beginning of a module (or script, for that matter). The imported module names, if placed at the top level of a module (outside any functions or classes), are added to the module’s global namespace.\n\nThere is a variant of the import statement that imports names from a module directly into the importing module’s namespace. For example:\n\n"
+          },
+          {
+            "chunk_id": "tutorial/modules#more-on-modules:160-32:0-149",
+            "document_title": "6. Modules",
+            "section_title": "6.1. More on Modules",
+            "source_url": "https://docs.python.org/release/3.12.8/tutorial/modules.html#more-on-modules",
+            "text": "A module can contain executable statements as well as function definitions. These statements are intended to initialize the module. They are executed only the first time the module name is encountered in an import statement. [1] (They are also run if the file is executed as a script.)\n\nEach module has its own private namespace, which is used as the global namespace by all functions defined in the module. Thus, the author of a module can use global variables in the module without worrying about accidental clashes with a user’s global variables. On the other hand, if you know what you are doing you can touch a module’s global variables with the same notation used to refer to its functions, modname.itemname.\n\n"
+          }
+        ]
+      },
+      "raw": "{\"status\": \"answered\", \"answer\": \"After initialization, Python programs can modify sys.path. The directory containing the script being run is placed at the beginning of the search path, ahead of the standard library path.\", \"claims\": [{\"text\": \"The directory containing the script being run is placed at the beginning of the search path, ahead of the standard library path.\", \"citation_ids\": [\"tutorial/modules#the-module-search-path:160-32:127-281\"]}]}\n\n",
+      "returned_model": "llama3.2:3b"
+    },
+    {
+      "payload": {
+        "question": "When I run a script, an import finds a same-named module beside the script instead of the standard-library copy. What ordering explains that?",
+        "evidence": [
+          {
+            "chunk_id": "tutorial/modules#the-module-search-path:160-32:127-281",
+            "document_title": "6. Modules",
+            "section_title": "6.1.2. The Module Search Path",
+            "source_url": "https://docs.python.org/release/3.12.8/tutorial/modules.html#the-module-search-path",
+            "text": "including a site-packages directory, handled by the site module).\n\nMore details are at The initialization of the sys.path module search path.\n\nNote\n\nOn file systems which support symlinks, the directory containing the input script is calculated after the symlink is followed. In other words the directory containing the symlink is not added to the module search path.\n\nAfter initialization, Python programs can modify sys.path. The directory containing the script being run is placed at the beginning of the search path, ahead of the standard library path. This means that scripts in that directory will be loaded instead of modules of the same name in the library directory. This is an error unless the replacement is intended. See section Standard Modules for more information."
+          },
+          {
+            "chunk_id": "tutorial/modules#more-on-modules:160-32:117-242",
+            "document_title": "6. Modules",
+            "section_title": "6.1. More on Modules",
+            "source_url": "https://docs.python.org/release/3.12.8/tutorial/modules.html#more-on-modules",
+            "text": "you know what you are doing you can touch a module’s global variables with the same notation used to refer to its functions, modname.itemname.\n\nModules can import other modules. It is customary but not required to place all import statements at the beginning of a module (or script, for that matter). The imported module names, if placed at the top level of a module (outside any functions or classes), are added to the module’s global namespace.\n\nThere is a variant of the import statement that imports names from a module directly into the importing module’s namespace. For example:\n\n"
+          },
+          {
+            "chunk_id": "tutorial/modules#more-on-modules:160-32:0-149",
+            "document_title": "6. Modules",
+            "section_title": "6.1. More on Modules",
+            "source_url": "https://docs.python.org/release/3.12.8/tutorial/modules.html#more-on-modules",
+            "text": "A module can contain executable statements as well as function definitions. These statements are intended to initialize the module. They are executed only the first time the module name is encountered in an import statement. [1] (They are also run if the file is executed as a script.)\n\nEach module has its own private namespace, which is used as the global namespace by all functions defined in the module. Thus, the author of a module can use global variables in the module without worrying about accidental clashes with a user’s global variables. On the other hand, if you know what you are doing you can touch a module’s global variables with the same notation used to refer to its functions, modname.itemname.\n\n"
+          }
+        ],
+        "correction": "Answer must consist of complete cited sentences"
+      },
+      "raw": "{\"status\": \"abstained\", \"answer\": \"\", \"claims\": [{\"text\": \"\", \"citation_ids\": []}], \"abstention_reason\": \"Missing essential part: The specific reason why the script finds a same-named module beside the script instead of the standard-library copy.\"}",
+      "returned_model": "llama3.2:3b"
+    }
+  ],
+  "cited_chunk_ids": [],
+  "citation_validation": "schema_or_citation_rejected"
+}

@@ -1,0 +1,68 @@
+{
+  "diagnostic": "oracle context; excluded from held-out metrics",
+  "question_id": "eval-019",
+  "question": "A function yielding records saved local state before handing me the first one. Where does execution pick up when I request the next record?",
+  "expected_answer": "The generator resumes where it left off, retaining its data values and execution position.",
+  "final_response_sha256": "ef19ca51b2211882cd103c32395f4c3c6b14ad3d65eb64d94a2d0388063ccef0",
+  "model": "llama3.2:3b",
+  "seed": 42,
+  "temperature": 0,
+  "oracle_evidence": [
+    {
+      "chunk_id": "oracle:tutorial/classes#generators@169-316",
+      "document_title": "tutorial/classes",
+      "section_title": "generators",
+      "source_url": "https://docs.python.org/release/3.12.8/tutorial/classes.html#generators",
+      "text": "Each time next() is called on it, the generator resumes where it left off (it remembers all the data values and which statement was last executed)."
+    }
+  ],
+  "result": {
+    "status": "invalid_response",
+    "error": "Response failed schema or citation checks",
+    "generation": {
+      "provider": "ollama",
+      "requested_model": "llama3.2:3b",
+      "returned_model": "llama3.2:3b",
+      "temperature": 0,
+      "seed": 42,
+      "timeout_seconds": 60,
+      "attempts": 2
+    }
+  },
+  "attempts": [
+    {
+      "payload": {
+        "question": "A function yielding records saved local state before handing me the first one. Where does execution pick up when I request the next record?",
+        "evidence": [
+          {
+            "chunk_id": "oracle:tutorial/classes#generators@169-316",
+            "document_title": "tutorial/classes",
+            "section_title": "generators",
+            "source_url": "https://docs.python.org/release/3.12.8/tutorial/classes.html#generators",
+            "text": "Each time next() is called on it, the generator resumes where it left off (it remembers all the data values and which statement was last executed)."
+          }
+        ]
+      },
+      "raw": "{\"status\": \"answered\", \"answer\": \"Execution picks up where the generator left off.\", \"claims\": [{\"text\": \"Each time next() is called on it, the generator resumes where it left off (it remembers all the data values and which statement was last executed).\", \"citation_ids\": [\"oracle:tutorial/classes#generators@169-316\"]}]}",
+      "returned_model": "llama3.2:3b"
+    },
+    {
+      "payload": {
+        "question": "A function yielding records saved local state before handing me the first one. Where does execution pick up when I request the next record?",
+        "evidence": [
+          {
+            "chunk_id": "oracle:tutorial/classes#generators@169-316",
+            "document_title": "tutorial/classes",
+            "section_title": "generators",
+            "source_url": "https://docs.python.org/release/3.12.8/tutorial/classes.html#generators",
+            "text": "Each time next() is called on it, the generator resumes where it left off (it remembers all the data values and which statement was last executed)."
+          }
+        ],
+        "correction": "Answer must consist of complete cited sentences"
+      },
+      "raw": "{\"status\": \"answered\", \"answer\": \"execution pick up when I request the next record\", \"claims\": [{\"text\": \"Each time next() is called on it, the generator resumes where it left off (it remembers all the data values and which statement was last executed).\", \"citation_ids\": [\"oracle:tutorial/classes#generators@169-316\"]}]}",
+      "returned_model": "llama3.2:3b"
+    }
+  ],
+  "latency_seconds": 44.948884598001314
+}

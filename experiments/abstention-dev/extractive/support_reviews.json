@@ -1,0 +1,14 @@
+{
+  "dev-001": {
+    "supported": true,
+    "evidence_check": "The cited math.isqrt entry explicitly gives both the floor definition and the equivalent integer inequality.",
+    "reviewer": "AI-assisted; pending human verification",
+    "response_sha256": "e8997432bf6ed64bc463e14f37a69110daeacf785d68d901f800d0d91358089d"
+  },
+  "dev-008": {
+    "supported": false,
+    "evidence_check": "The first citation supports in-place sorting and the new list. The second claim cites only a truncated continuation starting with change the relative order; that chunk omits the stability guarantee and its negation. The full definition is in the other chunk, which was not cited for this claim.",
+    "reviewer": "AI-assisted; pending human verification",
+    "response_sha256": "6b7aba895d7092fb25e3e1bf31acf87a52e315f37b6108074793e122117fdc86"
+  }
+}

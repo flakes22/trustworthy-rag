@@ -1,0 +1,50 @@
+{
+  "question_id": "dev-009",
+  "max_cosine": 0.816094696521759,
+  "question": "Which pathlib family can perform filesystem I/O: pure paths or concrete paths? What operations remain available on pure paths?",
+  "status": "abstained",
+  "answer": "The available documents do not contain sufficient information to answer this question.",
+  "claims": [],
+  "abstention_reason": "The available documents do not contain sufficient information to answer the question about which operations remain available on pure paths.",
+  "generation": {
+    "provider": "ollama",
+    "requested_model": "llama3.2:3b",
+    "returned_model": "llama3.2:3b",
+    "temperature": 0,
+    "seed": 42,
+    "timeout_seconds": 60,
+    "attempts": 1
+  },
+  "sources": [
+    {
+      "chunk_id": "library/pathlib#module-pathlib:160-32:0-129",
+      "document_title": "pathlib — Object-oriented filesystem paths",
+      "section_title": "pathlib — Object-oriented filesystem paths",
+      "source_url": "https://docs.python.org/release/3.12.8/library/pathlib.html#module-pathlib",
+      "text": "Added in version 3.4.\n\nSource code: Lib/pathlib.py\n\nThis module offers classes representing filesystem paths with semantics appropriate for different operating systems. Path classes are divided between pure paths, which provide purely computational operations without I/O, and concrete paths, which inherit from pure paths but also provide I/O operations.\n\nIf you’ve never used this module before or just aren’t sure which class is right for your task, Path is most likely what you need. It instantiates a concrete path for the platform the code is running on.\n\nPure paths are useful in some special cases; for example:\n\n",
+      "rank": 1,
+      "score": 70.9930494353751,
+      "components": null
+    },
+    {
+      "chunk_id": "library/pathlib#module-pathlib:160-32:97-255",
+      "document_title": "pathlib — Object-oriented filesystem paths",
+      "section_title": "pathlib — Object-oriented filesystem paths",
+      "source_url": "https://docs.python.org/release/3.12.8/library/pathlib.html#module-pathlib",
+      "text": "what you need. It instantiates a concrete path for the platform the code is running on.\n\nPure paths are useful in some special cases; for example:\n\nIf you want to manipulate Windows paths on a Unix machine (or vice versa). You cannot instantiate a WindowsPath when running on Unix, but you can instantiate PureWindowsPath.\n\nYou want to make sure that your code only manipulates paths without actually accessing the OS. In this case, instantiating one of the pure classes may be useful since those simply don’t have any OS-accessing operations.\n\nSee also\n\nPEP 428: The pathlib module – object-oriented filesystem paths.\n\nSee also\n\nFor low-level path manipulation on strings, you can also use the os.path module.",
+      "rank": 2,
+      "score": 54.09571084536507,
+      "components": null
+    },
+    {
+      "chunk_id": "library/pathlib#concrete-paths:160-32:0-138",
+      "document_title": "pathlib — Object-oriented filesystem paths",
+      "section_title": "Concrete paths",
+      "source_url": "https://docs.python.org/release/3.12.8/library/pathlib.html#concrete-paths",
+      "text": "Concrete paths are subclasses of the pure path classes. In addition to operations provided by the latter, they also provide methods to do system calls on path objects. There are three ways to instantiate concrete paths:\n\nclass pathlib.Path(*pathsegments)\n\nA subclass of PurePath, this class represents concrete paths of the system’s path flavour (instantiating it creates either a PosixPath or a WindowsPath):\n\n>>> Path('setup.py')\nPosixPath('setup.py')\n\npathsegments is specified similarly to PurePath.\n\nclass pathlib.PosixPath(*pathsegments)\n\n",
+      "rank": 3,
+      "score": 51.471023978083934,
+      "components": null
+    }
+  ]
+}

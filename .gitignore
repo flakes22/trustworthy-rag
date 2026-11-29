@@ -1,0 +1,34 @@
+# Local configuration and credential files
+.env
+.env.*
+!.env.example
+.envrc
+secrets/
+api_key.txt
+api_keys.*
+credentials*.json
+*service-account*.json
+*.pem
+*.key
+
+# Python and local tools
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# Regenerable downloads, model weights and indexes
+/data/raw/*
+!/data/raw/.gitkeep
+/.cache/
+/models/
+/data/processed/indexes/
+/data/processed/**/*.npy
+/data/processed/**/*.npz
+*.safetensors
+*.pt
+*.pth

@@ -1,0 +1,27 @@
+{
+  "question_id": "eval-001",
+  "response_sha256": "33f2e4787d96a08f52924a5f549d2bfba2531ac14d2db315ed3dfdb56163c862",
+  "faithfulness_prompts": [
+    {
+      "instruction": "Split the quoted claim into individual factual assertions if needed. Using ONLY the attached cited passages, mark each supported, unsupported (insufficient evidence), or contradicted (explicit conflict). Give a brief justification. Do not use a reference answer or world knowledge.",
+      "claim": "math.gcd() without arguments returns 0.",
+      "cited_passages": {
+        "library/math#number-theoretic-and-representation-functions:160-32:749-908": "For further discussion and two alternative approaches, see the ASPN cookbook recipes for accurate floating-point summation.\n\nmath.gcd(*integers)\n\nReturn the greatest common divisor of the specified integer arguments. If any of the arguments is nonzero, then the returned value is the largest positive integer that is a divisor of all arguments. If all arguments are zero, then the returned value is 0. gcd() without arguments returns 0.\n\nAdded in version 3.5.\n\nChanged in version 3.9: Added support for an arbitrary number of arguments. Formerly, only two arguments were supported.\n\nmath.isclose(a, b, *, rel_tol=1e-09, abs_tol=0.0)\n\n"
+      }
+    },
+    {
+      "instruction": "Split the quoted claim into individual factual assertions if needed. Using ONLY the attached cited passages, mark each supported, unsupported (insufficient evidence), or contradicted (explicit conflict). Give a brief justification. Do not use a reference answer or world knowledge.",
+      "claim": "If all arguments are zero, then the returned value is 0.",
+      "cited_passages": {
+        "library/math#number-theoretic-and-representation-functions:160-32:749-908": "For further discussion and two alternative approaches, see the ASPN cookbook recipes for accurate floating-point summation.\n\nmath.gcd(*integers)\n\nReturn the greatest common divisor of the specified integer arguments. If any of the arguments is nonzero, then the returned value is the largest positive integer that is a divisor of all arguments. If all arguments are zero, then the returned value is 0. gcd() without arguments returns 0.\n\nAdded in version 3.5.\n\nChanged in version 3.9: Added support for an arbitrary number of arguments. Formerly, only two arguments were supported.\n\nmath.isclose(a, b, *, rel_tol=1e-09, abs_tol=0.0)\n\n"
+      }
+    }
+  ],
+  "correctness_prompt": {
+    "instruction": "Compare the displayed answer with the question and reference answer. Mark correct only if it answers all essential parts without a material error. Assess correctness independently of citations.",
+    "question": "What does math.gcd return with no arguments, and what does it return when all its arguments are zero?",
+    "answer": "math.gcd() without arguments returns 0.",
+    "reference": "Both calls return 0.",
+    "answerable": true
+  }
+}

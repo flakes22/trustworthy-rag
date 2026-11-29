@@ -1,0 +1,50 @@
+{
+  "question_id": "dev-005",
+  "max_cosine": 0.4771086573600769,
+  "question": "My reader is a zero-argument callable. How can I make iteration stop as soon as it returns my chosen marker, without yielding that marker?",
+  "status": "invalid_response",
+  "error": "Response failed schema or citation checks",
+  "generation": {
+    "provider": "ollama",
+    "requested_model": "llama3.2:3b",
+    "returned_model": "llama3.2:3b",
+    "temperature": 0,
+    "seed": 42,
+    "timeout_seconds": 60,
+    "attempts": 2
+  },
+  "gate_threshold": null,
+  "gate_score": null,
+  "sources": [
+    {
+      "chunk_id": "tutorial/inputoutput#formatted-string-literals:160-32:211-365",
+      "document_title": "7. Input and Output",
+      "section_title": "7.1.1. Formatted String Literals",
+      "source_url": "https://docs.python.org/release/3.12.8/tutorial/inputoutput.html#formatted-string-literals",
+      "text": "10d}')\n...\nSjoerd     ==>       4127\nJack       ==>       4098\nDcab       ==>       7678\n\nOther modifiers can be used to convert the value before it is formatted. '!a' applies ascii(), '!s' applies str(), and '!r' applies repr():\n\n>>> animals = 'eels'\n>>> print(f'My hovercraft is full of {animals}.')\nMy hovercraft is full of eels.\n>>> print(f'My hovercraft is full of {animals!r}.')\nMy hovercraft is full of 'eels'.\n\n",
+      "rank": 1,
+      "score": 27.22406969952,
+      "components": null
+    },
+    {
+      "chunk_id": "library/pathlib#methods-and-properties:160-32:1109-1235",
+      "document_title": "pathlib — Object-oriented filesystem paths",
+      "section_title": "Methods and properties",
+      "source_url": "https://docs.python.org/release/3.12.8/library/pathlib.html#methods-and-properties",
+      "text": ">> PurePosixPath('my/library').suffixes\n[]\n\nPurePath.stem\n\nThe final path component, without its suffix:\n\n>>> PurePosixPath('my/library.tar.gz').stem\n'library.tar'\n>>> PurePosixPath('my/library.tar').stem\n'library'\n>>> PurePosixPath('my/library').stem\n'library'\n\nPurePath.as_posix()\n\nReturn a string representation of the path with forward slashes (/):\n\n",
+      "rank": 2,
+      "score": 26.310763859845924,
+      "components": null
+    },
+    {
+      "chunk_id": "library/pathlib#methods-and-properties:160-32:1006-1141",
+      "document_title": "pathlib — Object-oriented filesystem paths",
+      "section_title": "Methods and properties",
+      "source_url": "https://docs.python.org/release/3.12.8/library/pathlib.html#methods-and-properties",
+      "text": "> PurePosixPath('my/library').suffix\n''\n\nPurePath.suffixes\n\nA list of the path’s file extensions:\n\n>>> PurePosixPath('my/library.tar.gar').suffixes\n['.tar', '.gar']\n>>> PurePosixPath('my/library.tar.gz').suffixes\n['.tar', '.gz']\n>>> PurePosixPath('my/library').suffixes\n[]\n\nPurePath.stem\n\nThe final path component, without its suffix:\n\n",
+      "rank": 3,
+      "score": 25.283318426004854,
+      "components": null
+    }
+  ]
+}

@@ -1,0 +1,320 @@
+{
+  "settings": {
+    "model": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "documents_sha256": "7ffb4f234efa8541eab42d2e0300956f5fb9c7b39d1d57a2bbf2758751f0cd71",
+    "chunks_sha256": "ad2ade7dbd8a6b017cff08bd8f66c6ad8938bf2ba8be5a75a512e1830b9ebd41",
+    "chunk_size": 200,
+    "overlap": 40,
+    "num_chunks": 3228,
+    "dimensions": 384,
+    "max_sequence_length": 256,
+    "device": "cpu",
+    "dtype": "float32",
+    "normalization": "l2",
+    "passage_format": "leaf-heading, blank line, passage (v1)",
+    "batch_size": 32,
+    "seed": 42,
+    "versions": {
+      "sentence-transformers": "5.1.2",
+      "transformers": "4.57.1",
+      "tokenizers": "0.22.1",
+      "torch": "2.9.0",
+      "numpy": "2.2.6"
+    }
+  },
+  "generation": {
+    "validation_and_encoding_seconds": 120.10074409800018,
+    "chunks_per_second": 26.87743547505423,
+    "batches": 101,
+    "max_input_tokens": 227,
+    "inputs_verified": 3228,
+    "matrix_bytes": 4958208,
+    "min_vector_norm": 0.9999998807907104,
+    "max_vector_norm": 1.0000001192092896
+  },
+  "cache_hit": false,
+  "top_k": 3,
+  "queries": [
+    {
+      "query": "My reader is a zero-argument callable. How can I make iteration stop as soon as it returns my chosen marker, without yielding that marker?",
+      "results": [
+        {
+          "chunk_id": "reference/datamodel#asynchronous-iterators:200-40:98-295",
+          "doc_id": "reference/datamodel",
+          "document_title": "3. Data model",
+          "documentation_version": "3.12.8",
+          "source_url": "https://docs.python.org/release/3.12.8/reference/datamodel.html",
+          "heading_path": [
+            "3. Data model",
+            "3.4. Coroutines",
+            "3.4.3. Asynchronous Iterators"
+          ],
+          "section_title": "3.4.3. Asynchronous Iterators",
+          "section_anchor": "asynchronous-iterators",
+          "section_index": 79,
+          "block_start": 6,
+          "block_end": 12,
+          "source_anchors": [
+            "object.__anext__",
+            "asynchronous-iterators"
+          ],
+          "char_start": 317,
+          "char_end": 1022,
+          "token_start": 98,
+          "token_end": 295,
+          "text": "resulting in a next value of the iterator. Should raise a StopAsyncIteration error when the iteration is over.\n\nAn example of an asynchronous iterable object:\n\nclass Reader:\n    async def readline(self):\n        ...\n\n    def __aiter__(self):\n        return self\n\n    async def __anext__(self):\n        val = await self.readline()\n        if val == b'':\n            raise StopAsyncIteration\n        return val\n\nAdded in version 3.5.\n\nChanged in version 3.7: Prior to Python 3.7, __aiter__() could return an awaitable that would resolve to an asynchronous iterator.\n\nStarting with Python 3.7, __aiter__() must return an asynchronous iterator object. Returning anything else will result in a TypeError error.",
+          "token_count": 197,
+          "embedding_token_count": 213,
+          "rank": 1,
+          "score": 0.4486846923828125
+        },
+        {
+          "chunk_id": "library/functions#built-in-functions:200-40:576-709",
+          "doc_id": "library/functions",
+          "document_title": "Built-in Functions",
+          "documentation_version": "3.12.8",
+          "source_url": "https://docs.python.org/release/3.12.8/library/functions.html",
+          "heading_path": [
+            "Built-in Functions"
+          ],
+          "section_title": "Built-in Functions",
+          "section_anchor": "built-in-functions",
+          "section_index": 0,
+          "block_start": 14,
+          "block_end": 21,
+          "source_anchors": [
+            "built-in-functions",
+            "any",
+            "ascii"
+          ],
+          "char_start": 1713,
+          "char_end": 2226,
+          "token_start": 576,
+          "token_end": 709,
+          "text": ".\n\nThis calls the __anext__() method of async_iterator, returning an awaitable. Awaiting this returns the next value of the iterator. If default is given, it is returned if the iterator is exhausted, otherwise StopAsyncIteration is raised.\n\nAdded in version 3.10.\n\nany(iterable)\n\nReturn True if any element of the iterable is true. If the iterable is empty, return False. Equivalent to:\n\ndef any(iterable):\n    for element in iterable:\n        if element:\n            return True\n    return False\n\nascii(object)\n\n",
+          "token_count": 133,
+          "embedding_token_count": 139,
+          "rank": 2,
+          "score": 0.3907763957977295
+        },
+        {
+          "chunk_id": "library/multiprocessing#module-multiprocessing.connection:200-40:1580-1763",
+          "doc_id": "library/multiprocessing",
+          "document_title": "multiprocessing — Process-based parallelism",
+          "documentation_version": "3.12.8",
+          "source_url": "https://docs.python.org/release/3.12.8/library/multiprocessing.html",
+          "heading_path": [
+            "multiprocessing — Process-based parallelism",
+            "Reference",
+            "Listeners and Clients"
+          ],
+          "section_title": "Listeners and Clients",
+          "section_anchor": "module-multiprocessing.connection",
+          "section_index": 22,
+          "block_start": 46,
+          "block_end": 47,
+          "source_anchors": [
+            "module-multiprocessing.connection"
+          ],
+          "char_start": 6631,
+          "char_end": 7352,
+          "token_start": 1580,
+          "token_end": 1763,
+          "text": "process().name))\n    w.close()\n\nif __name__ == '__main__':\n    readers = []\n\n    for i in range(4):\n        r, w = Pipe(duplex=False)\n        readers.append(r)\n        p = Process(target=foo, args=(w,))\n        p.start()\n        # We close the writable end of the pipe now to be sure that\n        # p is the only process which owns a handle for it.  This\n        # ensures that when p closes its handle for the writable end,\n        # wait() will promptly report the readable end as being ready.\n        w.close()\n\n    while readers:\n        for r in wait(readers):\n            try:\n                msg = r.recv()\n            except EOFError:\n                readers.remove(r)\n            else:\n                print(msg)",
+          "token_count": 183,
+          "embedding_token_count": 188,
+          "rank": 3,
+          "score": 0.3890666663646698
+        }
+      ]
+    },
+    {
+      "query": "My clock shows the same local time twice after the clocks move back. For a datetime.time, which fold value identifies the later occurrence?",
+      "results": [
+        {
+          "chunk_id": "library/datetime#datetime-objects:200-40:2636-2764",
+          "doc_id": "library/datetime",
+          "document_title": "datetime — Basic date and time types",
+          "documentation_version": "3.12.8",
+          "source_url": "https://docs.python.org/release/3.12.8/library/datetime.html",
+          "heading_path": [
+            "datetime — Basic date and time types",
+            "datetime Objects"
+          ],
+          "section_title": "datetime Objects",
+          "section_anchor": "datetime-objects",
+          "section_index": 10,
+          "block_start": 100,
+          "block_end": 107,
+          "source_anchors": [
+            "datetime.datetime.microsecond",
+            "datetime.datetime.tzinfo",
+            "datetime.datetime.fold",
+            "datetime-objects"
+          ],
+          "char_start": 9277,
+          "char_end": 9840,
+          "token_start": 2636,
+          "token_end": 2764,
+          "text": "range(1000000).\n\ndatetime.tzinfo\n\nThe object passed as the tzinfo argument to the datetime constructor, or None if none was passed.\n\ndatetime.fold\n\nIn [0, 1]. Used to disambiguate wall times during a repeated interval. (A repeated interval occurs when clocks are rolled back at the end of daylight saving time or when the UTC offset for the current zone is decreased for political reasons.) The values 0 and 1 represent, respectively, the earlier and later of the two moments with the same wall time representation.\n\nAdded in version 3.6.\n\nSupported operations:\n\n",
+          "token_count": 128,
+          "embedding_token_count": 133,
+          "rank": 1,
+          "score": 0.6439107656478882
+        },
+        {
+          "chunk_id": "library/datetime#tzinfo-objects:200-40:4181-4283",
+          "doc_id": "library/datetime",
+          "document_title": "datetime — Basic date and time types",
+          "documentation_version": "3.12.8",
+          "source_url": "https://docs.python.org/release/3.12.8/library/datetime.html",
+          "heading_path": [
+            "datetime — Basic date and time types",
+            "tzinfo Objects"
+          ],
+          "section_title": "tzinfo Objects",
+          "section_anchor": "tzinfo-objects",
+          "section_index": 14,
+          "block_start": 43,
+          "block_end": 44,
+          "source_anchors": [
+            "tzinfo-objects"
+          ],
+          "char_start": 15145,
+          "char_end": 15562,
+          "token_start": 4181,
+          "token_end": 4283,
+          "text": ") again. Local times of the form 1:MM are ambiguous. astimezone() mimics the local clock’s behavior by mapping two adjacent UTC hours into the same local hour then. In the Eastern example, UTC times of the form 5:MM and 6:MM both map to 1:MM when converted to Eastern, but earlier times have the fold attribute set to 0 and the later times have it set to 1. For example, at the Fall back transition of 2016, we get:\n\n",
+          "token_count": 102,
+          "embedding_token_count": 108,
+          "rank": 2,
+          "score": 0.6211819052696228
+        },
+        {
+          "chunk_id": "library/datetime#datetime-objects:200-40:3552-3735",
+          "doc_id": "library/datetime",
+          "document_title": "datetime — Basic date and time types",
+          "documentation_version": "3.12.8",
+          "source_url": "https://docs.python.org/release/3.12.8/library/datetime.html",
+          "heading_path": [
+            "datetime — Basic date and time types",
+            "datetime Objects"
+          ],
+          "section_title": "datetime Objects",
+          "section_anchor": "datetime-objects",
+          "section_index": 10,
+          "block_start": 122,
+          "block_end": 130,
+          "source_anchors": [
+            "datetime.datetime.date",
+            "datetime.datetime.time",
+            "datetime.datetime.timetz",
+            "datetime.datetime.replace"
+          ],
+          "char_start": 13018,
+          "char_end": 13635,
+          "token_start": 3552,
+          "token_end": 3735,
+          "text": "day.\n\ndatetime.time()\n\nReturn time object with same hour, minute, second, microsecond and fold. tzinfo is None. See also method timetz().\n\nChanged in version 3.6: The fold value is copied to the returned time object.\n\ndatetime.timetz()\n\nReturn time object with same hour, minute, second, microsecond, fold, and tzinfo attributes. See also method time().\n\nChanged in version 3.6: The fold value is copied to the returned time object.\n\ndatetime.replace(year=self.year, month=self.month, day=self.day, hour=self.hour, minute=self.minute, second=self.second, microsecond=self.microsecond, tzinfo=self.tzinfo, *, fold=0)\n\n",
+          "token_count": 183,
+          "embedding_token_count": 188,
+          "rank": 3,
+          "score": 0.61118483543396
+        }
+      ]
+    },
+    {
+      "query": "What does ZipFile.testzip return if it finds a bad archive member, and what if all checks pass?",
+      "results": [
+        {
+          "chunk_id": "library/zipfile#zipfile-objects:200-40:2383-2492",
+          "doc_id": "library/zipfile",
+          "document_title": "zipfile — Work with ZIP archives",
+          "documentation_version": "3.12.8",
+          "source_url": "https://docs.python.org/release/3.12.8/library/zipfile.html",
+          "heading_path": [
+            "zipfile — Work with ZIP archives",
+            "ZipFile Objects"
+          ],
+          "section_title": "ZipFile Objects",
+          "section_anchor": "zipfile-objects",
+          "section_index": 1,
+          "block_start": 62,
+          "block_end": 66,
+          "source_anchors": [
+            "zipfile.ZipFile.read",
+            "zipfile.ZipFile.testzip"
+          ],
+          "char_start": 9039,
+          "char_end": 9425,
+          "token_start": 2383,
+          "token_end": 2492,
+          "text": "3.6: Calling read() on a closed ZipFile will raise a ValueError. Previously, a RuntimeError was raised.\n\nZipFile.testzip()\n\nRead all the files in the archive and check their CRC’s and file headers. Return the name of the first bad file, or else return None.\n\nChanged in version 3.6: Calling testzip() on a closed ZipFile will raise a ValueError. Previously, a RuntimeError was raised.\n\n",
+          "token_count": 109,
+          "embedding_token_count": 115,
+          "rank": 1,
+          "score": 0.726101279258728
+        },
+        {
+          "chunk_id": "library/zipfile#zipfile-objects:200-40:1660-1788",
+          "doc_id": "library/zipfile",
+          "document_title": "zipfile — Work with ZIP archives",
+          "documentation_version": "3.12.8",
+          "source_url": "https://docs.python.org/release/3.12.8/library/zipfile.html",
+          "heading_path": [
+            "zipfile — Work with ZIP archives",
+            "ZipFile Objects"
+          ],
+          "section_title": "ZipFile Objects",
+          "section_anchor": "zipfile-objects",
+          "section_index": 1,
+          "block_start": 42,
+          "block_end": 46,
+          "source_anchors": [
+            "zipfile.ZipFile.open",
+            "zipfile.ZipFile.extract"
+          ],
+          "char_start": 6329,
+          "char_end": 6866,
+          "token_start": 1660,
+          "token_end": 1788,
+          "text": "on a closed ZipFile will raise a ValueError. Previously, a RuntimeError was raised.\n\nZipFile.extract(member, path=None, pwd=None)\n\nExtract a member from the archive to the current working directory; member must be its full name or a ZipInfo object. Its file information is extracted as accurately as possible. path specifies a different directory to extract to. member can be a filename or a ZipInfo object. pwd is the password used for encrypted files as a bytes object.\n\nReturns the normalized path created (a directory or new file).\n\n",
+          "token_count": 128,
+          "embedding_token_count": 134,
+          "rank": 2,
+          "score": 0.6625572443008423
+        },
+        {
+          "chunk_id": "library/zipfile#zipfile-objects:200-40:2277-2423",
+          "doc_id": "library/zipfile",
+          "document_title": "zipfile — Work with ZIP archives",
+          "documentation_version": "3.12.8",
+          "source_url": "https://docs.python.org/release/3.12.8/library/zipfile.html",
+          "heading_path": [
+            "zipfile — Work with ZIP archives",
+            "ZipFile Objects"
+          ],
+          "section_title": "ZipFile Objects",
+          "section_anchor": "zipfile-objects",
+          "section_index": 1,
+          "block_start": 61,
+          "block_end": 64,
+          "source_anchors": [
+            "zipfile.ZipFile.read",
+            "zipfile.ZipFile.testzip"
+          ],
+          "char_start": 8627,
+          "char_end": 9163,
+          "token_start": 2277,
+          "token_end": 2423,
+          "text": "read or append. pwd is the password used for encrypted files as a bytes object and, if specified, overrides the default password set with setpassword(). Calling read() on a ZipFile that uses a compression method other than ZIP_STORED, ZIP_DEFLATED, ZIP_BZIP2 or ZIP_LZMA will raise a NotImplementedError. An error will also be raised if the corresponding compression module is not available.\n\nChanged in version 3.6: Calling read() on a closed ZipFile will raise a ValueError. Previously, a RuntimeError was raised.\n\nZipFile.testzip()\n\n",
+          "token_count": 146,
+          "embedding_token_count": 152,
+          "rank": 3,
+          "score": 0.6237144470214844
+        }
+      ]
+    }
+  ]
+}

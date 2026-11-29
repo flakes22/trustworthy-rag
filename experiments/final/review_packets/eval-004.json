@@ -1,0 +1,27 @@
+{
+  "question_id": "eval-004",
+  "response_sha256": "e62baa6f0f9cf0db46cc986c5b3ec36462791ebb664f8a14ca8957ca65d0808a",
+  "faithfulness_prompts": [
+    {
+      "instruction": "Split the quoted claim into individual factual assertions if needed. Using ONLY the attached cited passages, mark each supported, unsupported (insufficient evidence), or contradicted (explicit conflict). Give a brief justification. Do not use a reference answer or world knowledge.",
+      "claim": "Excluded time components are truncated, not rounded.",
+      "cited_passages": {
+        "library/datetime#datetime-objects:160-32:6126-6284": ":SS.ffffff format.\n\nNote\n\nExcluded time components are truncated, not rounded.\n\nValueError will be raised on an invalid timespec argument:\n\n>>> from datetime import datetime\n>>> datetime.now().isoformat(timespec='minutes')   \n'2002-12-25T00:00'\n>>> dt = datetime(2015, 1, 1, 12, 30, 59, 0)\n>>> dt.isoformat(timespec='microseconds')\n'2015-01-01T12:30:59.000000'\n\nChanged in version 3.6: Added the timespec parameter.\n\ndatetime.__str__()\n\n"
+      }
+    },
+    {
+      "instruction": "Split the quoted claim into individual factual assertions if needed. Using ONLY the attached cited passages, mark each supported, unsupported (insufficient evidence), or contradicted (explicit conflict). Give a brief justification. Do not use a reference answer or world knowledge.",
+      "claim": "Excluded time components are truncated, not rounded.",
+      "cited_passages": {
+        "library/datetime#time-objects:160-32:1508-1667": "Note\n\nExcluded time components are truncated, not rounded.\n\nValueError will be raised on an invalid timespec argument.\n\nExample:\n\n>>> from datetime import time\n>>> time(hour=12, minute=34, second=56, microsecond=123456).isoformat(timespec='minutes')\n'12:34'\n>>> dt = time(hour=12, minute=34, second=56, microsecond=0)\n>>> dt.isoformat(timespec='microseconds')\n'12:34:56.000000'\n>>> dt.isoformat(timespec='auto')\n'12:34:56'\n\n"
+      }
+    }
+  ],
+  "correctness_prompt": {
+    "instruction": "Compare the displayed answer with the question and reference answer. Mark correct only if it answers all essential parts without a material error. Assess correctness independently of citations.",
+    "question": "When datetime.isoformat omits lower-order time components via timespec, are those components rounded or truncated?",
+    "answer": "Excluded time components are truncated, not rounded.",
+    "reference": "They are truncated.",
+    "answerable": true
+  }
+}

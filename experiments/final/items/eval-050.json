@@ -1,0 +1,128 @@
+{
+  "question_id": "eval-050",
+  "question": "In CPython 3.12.8, how many element slots does a single internal block of collections.deque contain?",
+  "question_type": "unanswerable",
+  "answerable": false,
+  "expected_answer": null,
+  "required_evidence_groups": [],
+  "supporting_doc_ids": [],
+  "review_status": "AI-assisted; pending manual verification",
+  "unanswerable_kind": "in_domain_missing",
+  "unanswerable_reason": "The collections page describes the cost of appending and popping at each end. It gives no number of slots per internal block; the implementation is outside the selected pages.",
+  "absence_search_terms": [
+    "deque",
+    "block length",
+    "BLOCKLEN"
+  ],
+  "status": "invalid_response",
+  "error": "Response failed schema or citation checks",
+  "generation": {
+    "provider": "ollama",
+    "requested_model": "llama3.2:3b",
+    "returned_model": "llama3.2:3b",
+    "temperature": 0,
+    "seed": 42,
+    "timeout_seconds": 60,
+    "attempts": 2
+  },
+  "gate_threshold": null,
+  "gate_score": null,
+  "sources": [
+    {
+      "chunk_id": "library/collections#deque-objects:160-32:0-124",
+      "document_title": "collections — Container datatypes",
+      "section_title": "deque objects",
+      "source_url": "https://docs.python.org/release/3.12.8/library/collections.html#deque-objects",
+      "text": "class collections.deque([iterable[, maxlen]])\n\nReturns a new deque object initialized left-to-right (using append()) with data from iterable. If iterable is not specified, the new deque is empty.\n\nDeques are a generalization of stacks and queues (the name is pronounced “deck” and is short for “double-ended queue”). Deques support thread-safe, memory efficient appends and pops from either side of the deque with approximately the same O(1) performance in either direction.\n\n",
+      "rank": 1,
+      "score": 29.969091493964342,
+      "components": null
+    },
+    {
+      "chunk_id": "library/collections#deque-objects:160-32:713-859",
+      "document_title": "collections — Container datatypes",
+      "section_title": "deque objects",
+      "source_url": "https://docs.python.org/release/3.12.8/library/collections.html#deque-objects",
+      "text": "the left is equivalent to d.append(d.popleft()).\n\nDeque objects also provide one read-only attribute:\n\nmaxlen\n\nMaximum size of a deque or None if unbounded.\n\nAdded in version 3.1.\n\nIn addition to the above, deques support iteration, pickling, len(d), reversed(d), copy.copy(d), copy.deepcopy(d), membership testing with the in operator, and subscript references such as d[0] to access the first element. Indexed access is O(1) at both ends but slows to O(n) in the middle. For fast random access, use lists instead.\n\n",
+      "rank": 2,
+      "score": 29.597476981698648,
+      "components": null
+    },
+    {
+      "chunk_id": "library/collections#deque-objects:160-32:272-405",
+      "document_title": "collections — Container datatypes",
+      "section_title": "deque objects",
+      "source_url": "https://docs.python.org/release/3.12.8/library/collections.html#deque-objects",
+      "text": ".\n\nDeque objects support the following methods:\n\nappend(x)\n\nAdd x to the right side of the deque.\n\nappendleft(x)\n\nAdd x to the left side of the deque.\n\nclear()\n\nRemove all elements from the deque leaving it with length 0.\n\ncopy()\n\nCreate a shallow copy of the deque.\n\nAdded in version 3.5.\n\ncount(x)\n\nCount the number of deque elements equal to x.\n\nAdded in version 3.2.\n\nextend(iterable)\n\nExtend the right side of the deque by appending elements from the iterable argument.\n\nextendleft(iterable)\n\n",
+      "rank": 3,
+      "score": 28.8903821411416,
+      "components": null
+    }
+  ],
+  "latency_seconds": 46.778311445001236,
+  "attempts": [
+    {
+      "payload": {
+        "question": "In CPython 3.12.8, how many element slots does a single internal block of collections.deque contain?",
+        "evidence": [
+          {
+            "chunk_id": "library/collections#deque-objects:160-32:0-124",
+            "document_title": "collections — Container datatypes",
+            "section_title": "deque objects",
+            "source_url": "https://docs.python.org/release/3.12.8/library/collections.html#deque-objects",
+            "text": "class collections.deque([iterable[, maxlen]])\n\nReturns a new deque object initialized left-to-right (using append()) with data from iterable. If iterable is not specified, the new deque is empty.\n\nDeques are a generalization of stacks and queues (the name is pronounced “deck” and is short for “double-ended queue”). Deques support thread-safe, memory efficient appends and pops from either side of the deque with approximately the same O(1) performance in either direction.\n\n"
+          },
+          {
+            "chunk_id": "library/collections#deque-objects:160-32:713-859",
+            "document_title": "collections — Container datatypes",
+            "section_title": "deque objects",
+            "source_url": "https://docs.python.org/release/3.12.8/library/collections.html#deque-objects",
+            "text": "the left is equivalent to d.append(d.popleft()).\n\nDeque objects also provide one read-only attribute:\n\nmaxlen\n\nMaximum size of a deque or None if unbounded.\n\nAdded in version 3.1.\n\nIn addition to the above, deques support iteration, pickling, len(d), reversed(d), copy.copy(d), copy.deepcopy(d), membership testing with the in operator, and subscript references such as d[0] to access the first element. Indexed access is O(1) at both ends but slows to O(n) in the middle. For fast random access, use lists instead.\n\n"
+          },
+          {
+            "chunk_id": "library/collections#deque-objects:160-32:272-405",
+            "document_title": "collections — Container datatypes",
+            "section_title": "deque objects",
+            "source_url": "https://docs.python.org/release/3.12.8/library/collections.html#deque-objects",
+            "text": ".\n\nDeque objects support the following methods:\n\nappend(x)\n\nAdd x to the right side of the deque.\n\nappendleft(x)\n\nAdd x to the left side of the deque.\n\nclear()\n\nRemove all elements from the deque leaving it with length 0.\n\ncopy()\n\nCreate a shallow copy of the deque.\n\nAdded in version 3.5.\n\ncount(x)\n\nCount the number of deque elements equal to x.\n\nAdded in version 3.2.\n\nextend(iterable)\n\nExtend the right side of the deque by appending elements from the iterable argument.\n\nextendleft(iterable)\n\n"
+          }
+        ]
+      },
+      "raw": "{\"status\": \"abstained\", \"answer\": \"\", \"claims\": [{\"text\": \"the left is equivalent to d.append(d.popleft())\", \"citation_ids\": [\"library/collections#deque-objects:160-32:713-859\"]}], \"abstention_reason\": \"Missing information about the internal block structure of collections.deque\"}",
+      "returned_model": "llama3.2:3b"
+    },
+    {
+      "payload": {
+        "question": "In CPython 3.12.8, how many element slots does a single internal block of collections.deque contain?",
+        "evidence": [
+          {
+            "chunk_id": "library/collections#deque-objects:160-32:0-124",
+            "document_title": "collections — Container datatypes",
+            "section_title": "deque objects",
+            "source_url": "https://docs.python.org/release/3.12.8/library/collections.html#deque-objects",
+            "text": "class collections.deque([iterable[, maxlen]])\n\nReturns a new deque object initialized left-to-right (using append()) with data from iterable. If iterable is not specified, the new deque is empty.\n\nDeques are a generalization of stacks and queues (the name is pronounced “deck” and is short for “double-ended queue”). Deques support thread-safe, memory efficient appends and pops from either side of the deque with approximately the same O(1) performance in either direction.\n\n"
+          },
+          {
+            "chunk_id": "library/collections#deque-objects:160-32:713-859",
+            "document_title": "collections — Container datatypes",
+            "section_title": "deque objects",
+            "source_url": "https://docs.python.org/release/3.12.8/library/collections.html#deque-objects",
+            "text": "the left is equivalent to d.append(d.popleft()).\n\nDeque objects also provide one read-only attribute:\n\nmaxlen\n\nMaximum size of a deque or None if unbounded.\n\nAdded in version 3.1.\n\nIn addition to the above, deques support iteration, pickling, len(d), reversed(d), copy.copy(d), copy.deepcopy(d), membership testing with the in operator, and subscript references such as d[0] to access the first element. Indexed access is O(1) at both ends but slows to O(n) in the middle. For fast random access, use lists instead.\n\n"
+          },
+          {
+            "chunk_id": "library/collections#deque-objects:160-32:272-405",
+            "document_title": "collections — Container datatypes",
+            "section_title": "deque objects",
+            "source_url": "https://docs.python.org/release/3.12.8/library/collections.html#deque-objects",
+            "text": ".\n\nDeque objects support the following methods:\n\nappend(x)\n\nAdd x to the right side of the deque.\n\nappendleft(x)\n\nAdd x to the left side of the deque.\n\nclear()\n\nRemove all elements from the deque leaving it with length 0.\n\ncopy()\n\nCreate a shallow copy of the deque.\n\nAdded in version 3.5.\n\ncount(x)\n\nCount the number of deque elements equal to x.\n\nAdded in version 3.2.\n\nextend(iterable)\n\nExtend the right side of the deque by appending elements from the iterable argument.\n\nextendleft(iterable)\n\n"
+          }
+        ],
+        "correction": "Invalid abstention"
+      },
+      "raw": "{\"status\": \"abstained\", \"answer\": \"\", \"claims\": [{\"text\": \"a single internal block of collections.deque contains 2 element slots.\", \"citation_ids\": [\"library/collections#deque-objects:160-32:0-124\"]}], \"abstention_reason\": \"Missing information on the exact number of element slots in a single internal block of collections.deque.\"}",
+      "returned_model": "llama3.2:3b"
+    }
+  ],
+  "cited_chunk_ids": [],
+  "citation_validation": "schema_or_citation_rejected"
+}

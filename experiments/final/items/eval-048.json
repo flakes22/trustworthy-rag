@@ -1,0 +1,128 @@
+{
+  "question_id": "eval-048",
+  "question": "What does zoneinfo.reset_tzpath() use as its search path when invoked with no arguments in Python 3.12.8?",
+  "question_type": "unanswerable",
+  "answerable": false,
+  "expected_answer": null,
+  "required_evidence_groups": [],
+  "supporting_doc_ids": [],
+  "review_status": "AI-assisted; pending manual verification",
+  "unanswerable_kind": "in_domain_missing",
+  "unanswerable_reason": "The datetime material refers to zoneinfo, but does not document the path reset operation or its default.",
+  "absence_search_terms": [
+    "zoneinfo",
+    "reset_tzpath",
+    "TZPATH"
+  ],
+  "status": "invalid_response",
+  "error": "Response failed schema or citation checks",
+  "generation": {
+    "provider": "ollama",
+    "requested_model": "llama3.2:3b",
+    "returned_model": "llama3.2:3b",
+    "temperature": 0,
+    "seed": 42,
+    "timeout_seconds": 60,
+    "attempts": 2
+  },
+  "gate_threshold": null,
+  "gate_score": null,
+  "sources": [
+    {
+      "chunk_id": "library/re#search-vs-match:160-32:35-191",
+      "document_title": "re — Regular expression operations",
+      "section_title": "search() vs. match()",
+      "source_url": "https://docs.python.org/release/3.12.8/library/re.html#search-vs-match",
+      "text": "anywhere in the string (this is what Perl does by default)\n\nre.fullmatch() checks for entire string to be a match\n\nFor example:\n\n>>> re.match(\"c\", \"abcdef\")    # No match\n>>> re.search(\"c\", \"abcdef\")   # Match\n<re.Match object; span=(2, 3), match='c'>\n>>> re.fullmatch(\"p.*n\", \"python\") # Match\n<re.Match object; span=(0, 6), match='python'>\n>>> re.fullmatch(\"r.*n\", \"python\") # No match\n\n",
+      "rank": 1,
+      "score": 22.19115807154386,
+      "components": null
+    },
+    {
+      "chunk_id": "library/re#search-vs-match:160-32:0-67",
+      "document_title": "re — Regular expression operations",
+      "section_title": "search() vs. match()",
+      "source_url": "https://docs.python.org/release/3.12.8/library/re.html#search-vs-match",
+      "text": "Python offers different primitive operations based on regular expressions:\n\nre.match() checks for a match only at the beginning of the string\n\nre.search() checks for a match anywhere in the string (this is what Perl does by default)\n\nre.fullmatch() checks for entire string to be a match\n\nFor example:\n\n",
+      "rank": 2,
+      "score": 18.57810941334618,
+      "components": null
+    },
+    {
+      "chunk_id": "library/pathlib#methods-and-properties:160-32:2861-3019",
+      "document_title": "pathlib — Object-oriented filesystem paths",
+      "section_title": "Methods and properties",
+      "source_url": "https://docs.python.org/release/3.12.8/library/pathlib.html#methods-and-properties",
+      "text": "ValueError: '/etc/passwd' is not on the same drive as 'foo' OR one path is relative and the other is absolute.\n\nWarning\n\nThis function is part of PurePath and works with strings. It does not check or access the underlying file structure. This can impact the walk_up option as it assumes that no symlinks are present in the path; call resolve() first if necessary to resolve symlinks.\n\nChanged in version 3.12: The walk_up parameter was added (old behavior is the same as walk_up=False).\n\nDeprecated since version 3.12, will be removed in version 3.14: Passing additional positional arguments is deprecated; if supplied, they are joined with other.\n\n",
+      "rank": 3,
+      "score": 17.95241526336499,
+      "components": null
+    }
+  ],
+  "latency_seconds": 43.02301303499917,
+  "attempts": [
+    {
+      "payload": {
+        "question": "What does zoneinfo.reset_tzpath() use as its search path when invoked with no arguments in Python 3.12.8?",
+        "evidence": [
+          {
+            "chunk_id": "library/re#search-vs-match:160-32:35-191",
+            "document_title": "re — Regular expression operations",
+            "section_title": "search() vs. match()",
+            "source_url": "https://docs.python.org/release/3.12.8/library/re.html#search-vs-match",
+            "text": "anywhere in the string (this is what Perl does by default)\n\nre.fullmatch() checks for entire string to be a match\n\nFor example:\n\n>>> re.match(\"c\", \"abcdef\")    # No match\n>>> re.search(\"c\", \"abcdef\")   # Match\n<re.Match object; span=(2, 3), match='c'>\n>>> re.fullmatch(\"p.*n\", \"python\") # Match\n<re.Match object; span=(0, 6), match='python'>\n>>> re.fullmatch(\"r.*n\", \"python\") # No match\n\n"
+          },
+          {
+            "chunk_id": "library/re#search-vs-match:160-32:0-67",
+            "document_title": "re — Regular expression operations",
+            "section_title": "search() vs. match()",
+            "source_url": "https://docs.python.org/release/3.12.8/library/re.html#search-vs-match",
+            "text": "Python offers different primitive operations based on regular expressions:\n\nre.match() checks for a match only at the beginning of the string\n\nre.search() checks for a match anywhere in the string (this is what Perl does by default)\n\nre.fullmatch() checks for entire string to be a match\n\nFor example:\n\n"
+          },
+          {
+            "chunk_id": "library/pathlib#methods-and-properties:160-32:2861-3019",
+            "document_title": "pathlib — Object-oriented filesystem paths",
+            "section_title": "Methods and properties",
+            "source_url": "https://docs.python.org/release/3.12.8/library/pathlib.html#methods-and-properties",
+            "text": "ValueError: '/etc/passwd' is not on the same drive as 'foo' OR one path is relative and the other is absolute.\n\nWarning\n\nThis function is part of PurePath and works with strings. It does not check or access the underlying file structure. This can impact the walk_up option as it assumes that no symlinks are present in the path; call resolve() first if necessary to resolve symlinks.\n\nChanged in version 3.12: The walk_up parameter was added (old behavior is the same as walk_up=False).\n\nDeprecated since version 3.12, will be removed in version 3.14: Passing additional positional arguments is deprecated; if supplied, they are joined with other.\n\n"
+          }
+        ]
+      },
+      "raw": "{\"status\": \"abstained\", \"answer\": \"\", \"claims\": [{\"text\": \"No information found about zoneinfo.reset_tzpath() search path.\", \"citation_ids\": []}], \"abstention_reason\": \"Missing essential part: What does zoneinfo.reset_tzpath() use as its search path when invoked with no arguments?\"}",
+      "returned_model": "llama3.2:3b"
+    },
+    {
+      "payload": {
+        "question": "What does zoneinfo.reset_tzpath() use as its search path when invoked with no arguments in Python 3.12.8?",
+        "evidence": [
+          {
+            "chunk_id": "library/re#search-vs-match:160-32:35-191",
+            "document_title": "re — Regular expression operations",
+            "section_title": "search() vs. match()",
+            "source_url": "https://docs.python.org/release/3.12.8/library/re.html#search-vs-match",
+            "text": "anywhere in the string (this is what Perl does by default)\n\nre.fullmatch() checks for entire string to be a match\n\nFor example:\n\n>>> re.match(\"c\", \"abcdef\")    # No match\n>>> re.search(\"c\", \"abcdef\")   # Match\n<re.Match object; span=(2, 3), match='c'>\n>>> re.fullmatch(\"p.*n\", \"python\") # Match\n<re.Match object; span=(0, 6), match='python'>\n>>> re.fullmatch(\"r.*n\", \"python\") # No match\n\n"
+          },
+          {
+            "chunk_id": "library/re#search-vs-match:160-32:0-67",
+            "document_title": "re — Regular expression operations",
+            "section_title": "search() vs. match()",
+            "source_url": "https://docs.python.org/release/3.12.8/library/re.html#search-vs-match",
+            "text": "Python offers different primitive operations based on regular expressions:\n\nre.match() checks for a match only at the beginning of the string\n\nre.search() checks for a match anywhere in the string (this is what Perl does by default)\n\nre.fullmatch() checks for entire string to be a match\n\nFor example:\n\n"
+          },
+          {
+            "chunk_id": "library/pathlib#methods-and-properties:160-32:2861-3019",
+            "document_title": "pathlib — Object-oriented filesystem paths",
+            "section_title": "Methods and properties",
+            "source_url": "https://docs.python.org/release/3.12.8/library/pathlib.html#methods-and-properties",
+            "text": "ValueError: '/etc/passwd' is not on the same drive as 'foo' OR one path is relative and the other is absolute.\n\nWarning\n\nThis function is part of PurePath and works with strings. It does not check or access the underlying file structure. This can impact the walk_up option as it assumes that no symlinks are present in the path; call resolve() first if necessary to resolve symlinks.\n\nChanged in version 3.12: The walk_up parameter was added (old behavior is the same as walk_up=False).\n\nDeprecated since version 3.12, will be removed in version 3.14: Passing additional positional arguments is deprecated; if supplied, they are joined with other.\n\n"
+          }
+        ],
+        "correction": "Invalid abstention"
+      },
+      "raw": "{\"status\": \"abstained\", \"answer\": \"\", \"claims\": [{\"text\": \"The search path used by zoneinfo.reset_tzpath() when invoked with no arguments is not explicitly stated in the provided documentation.\", \"citation_ids\": []}], \"abstention_reason\": \"Missing information on zoneinfo.reset_tzpath() search path\"}",
+      "returned_model": "llama3.2:3b"
+    }
+  ],
+  "cited_chunk_ids": [],
+  "citation_validation": "schema_or_citation_rejected"
+}

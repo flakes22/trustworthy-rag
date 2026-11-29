@@ -1,0 +1,145 @@
+{
+  "question_id": "eval-014",
+  "question": "Can a cleanup registered with ExitStack.callback suppress an exception? Why?",
+  "question_type": "direct_factual",
+  "answerable": true,
+  "expected_answer": "No. A callback registered this way is not passed the exception details.",
+  "required_evidence_groups": [
+    {
+      "group_id": "g1",
+      "answer_point": "No. A callback registered this way is not passed the exception details.",
+      "passages": [
+        {
+          "passage_id": "library/contextlib#utilities@16808-16935",
+          "doc_id": "library/contextlib",
+          "section_anchor": "utilities",
+          "char_start": 16808,
+          "char_end": 16935,
+          "text": "Unlike the other methods, callbacks added this way cannot suppress exceptions (as they are never passed the exception details).",
+          "source_url": "https://docs.python.org/release/3.12.8/library/contextlib.html#contextlib.ExitStack.callback",
+          "matching_chunk_ids": [
+            "library/contextlib#utilities:160-32:3956-4096"
+          ]
+        }
+      ]
+    }
+  ],
+  "supporting_doc_ids": [
+    "library/contextlib"
+  ],
+  "review_status": "AI-assisted; pending manual verification",
+  "status": "abstained",
+  "answer": "The available documents do not contain sufficient information to answer this question.",
+  "claims": [],
+  "abstention_reason": "Missing information on whether a cleanup registered with ExitStack.callback can suppress an exception.",
+  "generation": {
+    "provider": "ollama",
+    "requested_model": "llama3.2:3b",
+    "returned_model": "llama3.2:3b",
+    "temperature": 0,
+    "seed": 42,
+    "timeout_seconds": 60,
+    "attempts": 2
+  },
+  "abstention_origin": "model",
+  "gate_threshold": null,
+  "gate_score": null,
+  "sources": [
+    {
+      "chunk_id": "library/contextlib#utilities:160-32:3956-4096",
+      "document_title": "contextlib — Utilities for with-statement contexts",
+      "section_title": "Utilities",
+      "source_url": "https://docs.python.org/release/3.12.8/library/contextlib.html#utilities",
+      "text": "to the callback stack.\n\nBy returning true values, these callbacks can suppress exceptions the same way context manager __exit__() methods can.\n\nThe passed in object is returned from the function, allowing this method to be used as a function decorator.\n\ncallback(callback, /, *args, **kwds)\n\nAccepts an arbitrary callback function and arguments and adds it to the callback stack.\n\nUnlike the other methods, callbacks added this way cannot suppress exceptions (as they are never passed the exception details).\n\nThe passed in callback is returned from the function, allowing this method to be used as a function decorator.\n\npop_all()\n\n",
+      "rank": 1,
+      "score": 36.604657991756454,
+      "components": null
+    },
+    {
+      "chunk_id": "library/contextlib#replacing-any-use-of-try-finally-and-flag-variables:160-32:330-489",
+      "document_title": "contextlib — Utilities for with-statement contexts",
+      "section_title": "Replacing any use of try-finally and flag variables",
+      "source_url": "https://docs.python.org/release/3.12.8/library/contextlib.html#replacing-any-use-of-try-finally-and-flag-variables",
+      "text": ".pop_all()\n\nwith Callback(cleanup_resources) as cb:\n    result = perform_operation()\n    if result:\n        cb.cancel()\n\nIf the resource cleanup isn’t already neatly bundled into a standalone function, then it is still possible to use the decorator form of ExitStack.callback() to declare the resource cleanup in advance:\n\nfrom contextlib import ExitStack\n\nwith ExitStack() as stack:\n    @stack.callback\n    def cleanup_resources():\n        ...\n    result = perform_operation()\n    if result:\n        stack.pop_all()\n\nDue to the way the decorator protocol works, a callback function declared this way cannot take any parameters. Instead, any resources to be released must be accessed as closure variables.",
+      "rank": 2,
+      "score": 34.01858837561761,
+      "components": null
+    },
+    {
+      "chunk_id": "library/contextlib#utilities:160-32:4064-4170",
+      "document_title": "contextlib — Utilities for with-statement contexts",
+      "section_title": "Utilities",
+      "source_url": "https://docs.python.org/release/3.12.8/library/contextlib.html#utilities",
+      "text": "exception details).\n\nThe passed in callback is returned from the function, allowing this method to be used as a function decorator.\n\npop_all()\n\nTransfers the callback stack to a fresh ExitStack instance and returns it. No callbacks are invoked by this operation - instead, they will now be invoked when the new stack is closed (either explicitly or implicitly at the end of a with statement).\n\nFor example, a group of files can be opened as an “all or nothing” operation as follows:\n\n",
+      "rank": 3,
+      "score": 30.56101234330348,
+      "components": null
+    }
+  ],
+  "latency_seconds": 57.00123501900089,
+  "attempts": [
+    {
+      "payload": {
+        "question": "Can a cleanup registered with ExitStack.callback suppress an exception? Why?",
+        "evidence": [
+          {
+            "chunk_id": "library/contextlib#utilities:160-32:3956-4096",
+            "document_title": "contextlib — Utilities for with-statement contexts",
+            "section_title": "Utilities",
+            "source_url": "https://docs.python.org/release/3.12.8/library/contextlib.html#utilities",
+            "text": "to the callback stack.\n\nBy returning true values, these callbacks can suppress exceptions the same way context manager __exit__() methods can.\n\nThe passed in object is returned from the function, allowing this method to be used as a function decorator.\n\ncallback(callback, /, *args, **kwds)\n\nAccepts an arbitrary callback function and arguments and adds it to the callback stack.\n\nUnlike the other methods, callbacks added this way cannot suppress exceptions (as they are never passed the exception details).\n\nThe passed in callback is returned from the function, allowing this method to be used as a function decorator.\n\npop_all()\n\n"
+          },
+          {
+            "chunk_id": "library/contextlib#replacing-any-use-of-try-finally-and-flag-variables:160-32:330-489",
+            "document_title": "contextlib — Utilities for with-statement contexts",
+            "section_title": "Replacing any use of try-finally and flag variables",
+            "source_url": "https://docs.python.org/release/3.12.8/library/contextlib.html#replacing-any-use-of-try-finally-and-flag-variables",
+            "text": ".pop_all()\n\nwith Callback(cleanup_resources) as cb:\n    result = perform_operation()\n    if result:\n        cb.cancel()\n\nIf the resource cleanup isn’t already neatly bundled into a standalone function, then it is still possible to use the decorator form of ExitStack.callback() to declare the resource cleanup in advance:\n\nfrom contextlib import ExitStack\n\nwith ExitStack() as stack:\n    @stack.callback\n    def cleanup_resources():\n        ...\n    result = perform_operation()\n    if result:\n        stack.pop_all()\n\nDue to the way the decorator protocol works, a callback function declared this way cannot take any parameters. Instead, any resources to be released must be accessed as closure variables."
+          },
+          {
+            "chunk_id": "library/contextlib#utilities:160-32:4064-4170",
+            "document_title": "contextlib — Utilities for with-statement contexts",
+            "section_title": "Utilities",
+            "source_url": "https://docs.python.org/release/3.12.8/library/contextlib.html#utilities",
+            "text": "exception details).\n\nThe passed in callback is returned from the function, allowing this method to be used as a function decorator.\n\npop_all()\n\nTransfers the callback stack to a fresh ExitStack instance and returns it. No callbacks are invoked by this operation - instead, they will now be invoked when the new stack is closed (either explicitly or implicitly at the end of a with statement).\n\nFor example, a group of files can be opened as an “all or nothing” operation as follows:\n\n"
+          }
+        ]
+      },
+      "raw": "{\"status\": \"abstained\", \"answer\": \"\", \"claims\": [\n  {\"text\": \"Unlike the other methods, callbacks added this way cannot suppress exceptions (as they are never passed the exception details).\", \"citation_ids\": []}\n], \"abstention_reason\": \"The question lacks evidence regarding whether a cleanup registered with ExitStack.callback can suppress an exception.\"}",
+      "returned_model": "llama3.2:3b"
+    },
+    {
+      "payload": {
+        "question": "Can a cleanup registered with ExitStack.callback suppress an exception? Why?",
+        "evidence": [
+          {
+            "chunk_id": "library/contextlib#utilities:160-32:3956-4096",
+            "document_title": "contextlib — Utilities for with-statement contexts",
+            "section_title": "Utilities",
+            "source_url": "https://docs.python.org/release/3.12.8/library/contextlib.html#utilities",
+            "text": "to the callback stack.\n\nBy returning true values, these callbacks can suppress exceptions the same way context manager __exit__() methods can.\n\nThe passed in object is returned from the function, allowing this method to be used as a function decorator.\n\ncallback(callback, /, *args, **kwds)\n\nAccepts an arbitrary callback function and arguments and adds it to the callback stack.\n\nUnlike the other methods, callbacks added this way cannot suppress exceptions (as they are never passed the exception details).\n\nThe passed in callback is returned from the function, allowing this method to be used as a function decorator.\n\npop_all()\n\n"
+          },
+          {
+            "chunk_id": "library/contextlib#replacing-any-use-of-try-finally-and-flag-variables:160-32:330-489",
+            "document_title": "contextlib — Utilities for with-statement contexts",
+            "section_title": "Replacing any use of try-finally and flag variables",
+            "source_url": "https://docs.python.org/release/3.12.8/library/contextlib.html#replacing-any-use-of-try-finally-and-flag-variables",
+            "text": ".pop_all()\n\nwith Callback(cleanup_resources) as cb:\n    result = perform_operation()\n    if result:\n        cb.cancel()\n\nIf the resource cleanup isn’t already neatly bundled into a standalone function, then it is still possible to use the decorator form of ExitStack.callback() to declare the resource cleanup in advance:\n\nfrom contextlib import ExitStack\n\nwith ExitStack() as stack:\n    @stack.callback\n    def cleanup_resources():\n        ...\n    result = perform_operation()\n    if result:\n        stack.pop_all()\n\nDue to the way the decorator protocol works, a callback function declared this way cannot take any parameters. Instead, any resources to be released must be accessed as closure variables."
+          },
+          {
+            "chunk_id": "library/contextlib#utilities:160-32:4064-4170",
+            "document_title": "contextlib — Utilities for with-statement contexts",
+            "section_title": "Utilities",
+            "source_url": "https://docs.python.org/release/3.12.8/library/contextlib.html#utilities",
+            "text": "exception details).\n\nThe passed in callback is returned from the function, allowing this method to be used as a function decorator.\n\npop_all()\n\nTransfers the callback stack to a fresh ExitStack instance and returns it. No callbacks are invoked by this operation - instead, they will now be invoked when the new stack is closed (either explicitly or implicitly at the end of a with statement).\n\nFor example, a group of files can be opened as an “all or nothing” operation as follows:\n\n"
+          }
+        ],
+        "correction": "Invalid abstention"
+      },
+      "raw": "{\"status\": \"abstained\", \"answer\": \"\", \"claims\": [], \"abstention_reason\": \"Missing information on whether a cleanup registered with ExitStack.callback can suppress an exception.\"}",
+      "returned_model": "llama3.2:3b"
+    }
+  ],
+  "cited_chunk_ids": [],
+  "citation_validation": "not_applicable"
+}

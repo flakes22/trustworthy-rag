@@ -1,0 +1,22 @@
+{
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "normalization": "l2",
+  "pairs": [
+    {
+      "a": "Python lists are mutable.",
+      "b": "Python lists are not mutable.",
+      "cosine_similarity": 0.9378577470779419
+    },
+    {
+      "a": "Python lists are mutable.",
+      "b": "Python tuples are immutable.",
+      "cosine_similarity": 0.5437504053115845
+    },
+    {
+      "a": "Python lists are mutable.",
+      "b": "A ZIP test returns the first bad filename.",
+      "cosine_similarity": 0.10748929530382156
+    }
+  ]
+}

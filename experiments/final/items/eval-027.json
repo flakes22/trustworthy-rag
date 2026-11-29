@@ -1,0 +1,160 @@
+{
+  "question_id": "eval-027",
+  "question": "A nonempty min-heap has minimum 5. If the incoming item is 2, what does heapreplace return versus heappushpop?",
+  "question_type": "technical_comparison",
+  "answerable": true,
+  "expected_answer": "heapreplace returns the old minimum 5 and installs 2. heappushpop returns 2 and keeps 5.",
+  "required_evidence_groups": [
+    {
+      "group_id": "g1",
+      "answer_point": "heapreplace returns the old smallest item.",
+      "passages": [
+        {
+          "passage_id": "library/heapq#module-heapq@2006-2155",
+          "doc_id": "library/heapq",
+          "section_anchor": "module-heapq",
+          "char_start": 2006,
+          "char_end": 2155,
+          "text": "Pop and return the smallest item from the heap, and also push the new item. The heap size doesn’t change. If the heap is empty, IndexError is raised.",
+          "source_url": "https://docs.python.org/release/3.12.8/library/heapq.html#heapq.heapreplace",
+          "matching_chunk_ids": [
+            "library/heapq#module-heapq:160-32:438-570"
+          ]
+        }
+      ]
+    },
+    {
+      "group_id": "g2",
+      "answer_point": "heappushpop pushes first, then returns the smallest.",
+      "passages": [
+        {
+          "passage_id": "library/heapq#module-heapq@1723-1898",
+          "doc_id": "library/heapq",
+          "section_anchor": "module-heapq",
+          "char_start": 1723,
+          "char_end": 1898,
+          "text": "Push item on the heap, then pop and return the smallest item from the heap. The combined action runs more efficiently than heappush() followed by a separate call to heappop().",
+          "source_url": "https://docs.python.org/release/3.12.8/library/heapq.html#heapq.heappushpop",
+          "matching_chunk_ids": [
+            "library/heapq#module-heapq:160-32:321-470"
+          ]
+        }
+      ]
+    }
+  ],
+  "supporting_doc_ids": [
+    "library/heapq"
+  ],
+  "review_status": "AI-assisted; pending manual verification",
+  "status": "invalid_response",
+  "error": "Response failed schema or citation checks",
+  "generation": {
+    "provider": "ollama",
+    "requested_model": "llama3.2:3b",
+    "returned_model": "llama3.2:3b",
+    "temperature": 0,
+    "seed": 42,
+    "timeout_seconds": 60,
+    "attempts": 2
+  },
+  "gate_threshold": null,
+  "gate_score": null,
+  "sources": [
+    {
+      "chunk_id": "library/heapq#module-heapq:160-32:438-570",
+      "document_title": "heapq — Heap queue algorithm",
+      "section_title": "heapq — Heap queue algorithm",
+      "source_url": "https://docs.python.org/release/3.12.8/library/heapq.html#module-heapq",
+      "text": "a separate call to heappop().\n\nheapq.heapify(x)\n\nTransform list x into a heap, in-place, in linear time.\n\nheapq.heapreplace(heap, item)\n\nPop and return the smallest item from the heap, and also push the new item. The heap size doesn’t change. If the heap is empty, IndexError is raised.\n\nThis one step operation is more efficient than a heappop() followed by heappush() and can be more appropriate when using a fixed-size heap. The pop/push combination always returns an element from the heap and replaces it with item.\n\n",
+      "rank": 1,
+      "score": 43.23159287693983,
+      "components": null
+    },
+    {
+      "chunk_id": "library/heapq#module-heapq:160-32:321-470",
+      "document_title": "heapq — Heap queue algorithm",
+      "section_title": "heapq — Heap queue algorithm",
+      "source_url": "https://docs.python.org/release/3.12.8/library/heapq.html#module-heapq",
+      "text": "heapq.heappush(heap, item)\n\nPush the value item onto the heap, maintaining the heap invariant.\n\nheapq.heappop(heap)\n\nPop and return the smallest item from the heap, maintaining the heap invariant. If the heap is empty, IndexError is raised. To access the smallest item without popping it, use heap[0].\n\nheapq.heappushpop(heap, item)\n\nPush item on the heap, then pop and return the smallest item from the heap. The combined action runs more efficiently than heappush() followed by a separate call to heappop().\n\nheapq.heapify(x)\n\nTransform list x into a heap, in-place, in linear time.\n\n",
+      "rank": 2,
+      "score": 36.59921334931219,
+      "components": null
+    },
+    {
+      "chunk_id": "library/heapq#module-heapq:160-32:538-684",
+      "document_title": "heapq — Heap queue algorithm",
+      "section_title": "heapq — Heap queue algorithm",
+      "source_url": "https://docs.python.org/release/3.12.8/library/heapq.html#module-heapq",
+      "text": ") and can be more appropriate when using a fixed-size heap. The pop/push combination always returns an element from the heap and replaces it with item.\n\nThe value returned may be larger than the item added. If that isn’t desired, consider using heappushpop() instead. Its push/pop combination returns the smaller of the two values, leaving the larger value on the heap.\n\nThe module also offers three general purpose functions based on heaps.\n\nheapq.merge(*iterables, key=None, reverse=False)\n\nMerge multiple sorted inputs into a single sorted output (for example, merge timestamped entries from multiple log files). Returns an iterator over the sorted values.\n\n",
+      "rank": 3,
+      "score": 31.837571003458564,
+      "components": null
+    }
+  ],
+  "latency_seconds": 65.3226133499993,
+  "attempts": [
+    {
+      "payload": {
+        "question": "A nonempty min-heap has minimum 5. If the incoming item is 2, what does heapreplace return versus heappushpop?",
+        "evidence": [
+          {
+            "chunk_id": "library/heapq#module-heapq:160-32:438-570",
+            "document_title": "heapq — Heap queue algorithm",
+            "section_title": "heapq — Heap queue algorithm",
+            "source_url": "https://docs.python.org/release/3.12.8/library/heapq.html#module-heapq",
+            "text": "a separate call to heappop().\n\nheapq.heapify(x)\n\nTransform list x into a heap, in-place, in linear time.\n\nheapq.heapreplace(heap, item)\n\nPop and return the smallest item from the heap, and also push the new item. The heap size doesn’t change. If the heap is empty, IndexError is raised.\n\nThis one step operation is more efficient than a heappop() followed by heappush() and can be more appropriate when using a fixed-size heap. The pop/push combination always returns an element from the heap and replaces it with item.\n\n"
+          },
+          {
+            "chunk_id": "library/heapq#module-heapq:160-32:321-470",
+            "document_title": "heapq — Heap queue algorithm",
+            "section_title": "heapq — Heap queue algorithm",
+            "source_url": "https://docs.python.org/release/3.12.8/library/heapq.html#module-heapq",
+            "text": "heapq.heappush(heap, item)\n\nPush the value item onto the heap, maintaining the heap invariant.\n\nheapq.heappop(heap)\n\nPop and return the smallest item from the heap, maintaining the heap invariant. If the heap is empty, IndexError is raised. To access the smallest item without popping it, use heap[0].\n\nheapq.heappushpop(heap, item)\n\nPush item on the heap, then pop and return the smallest item from the heap. The combined action runs more efficiently than heappush() followed by a separate call to heappop().\n\nheapq.heapify(x)\n\nTransform list x into a heap, in-place, in linear time.\n\n"
+          },
+          {
+            "chunk_id": "library/heapq#module-heapq:160-32:538-684",
+            "document_title": "heapq — Heap queue algorithm",
+            "section_title": "heapq — Heap queue algorithm",
+            "source_url": "https://docs.python.org/release/3.12.8/library/heapq.html#module-heapq",
+            "text": ") and can be more appropriate when using a fixed-size heap. The pop/push combination always returns an element from the heap and replaces it with item.\n\nThe value returned may be larger than the item added. If that isn’t desired, consider using heappushpop() instead. Its push/pop combination returns the smaller of the two values, leaving the larger value on the heap.\n\nThe module also offers three general purpose functions based on heaps.\n\nheapq.merge(*iterables, key=None, reverse=False)\n\nMerge multiple sorted inputs into a single sorted output (for example, merge timestamped entries from multiple log files). Returns an iterator over the sorted values.\n\n"
+          }
+        ]
+      },
+      "raw": "{\"status\": \"answered\", \"answer\": \"heapq.heapreplace(heap, item) pops and returns the smallest item from the heap, then pushes the new item. The combined action runs more efficiently than heappush() followed by a separate call to heappop().\", \"claims\": [{\"text\": \"heapq.heapreplace(heap, item) pops and returns the smallest item from the heap, then pushes the new item.\", \"citation_ids\": [\"library/heapq#module-heapq:160-32:438-570\"]}]}\n\n ",
+      "returned_model": "llama3.2:3b"
+    },
+    {
+      "payload": {
+        "question": "A nonempty min-heap has minimum 5. If the incoming item is 2, what does heapreplace return versus heappushpop?",
+        "evidence": [
+          {
+            "chunk_id": "library/heapq#module-heapq:160-32:438-570",
+            "document_title": "heapq — Heap queue algorithm",
+            "section_title": "heapq — Heap queue algorithm",
+            "source_url": "https://docs.python.org/release/3.12.8/library/heapq.html#module-heapq",
+            "text": "a separate call to heappop().\n\nheapq.heapify(x)\n\nTransform list x into a heap, in-place, in linear time.\n\nheapq.heapreplace(heap, item)\n\nPop and return the smallest item from the heap, and also push the new item. The heap size doesn’t change. If the heap is empty, IndexError is raised.\n\nThis one step operation is more efficient than a heappop() followed by heappush() and can be more appropriate when using a fixed-size heap. The pop/push combination always returns an element from the heap and replaces it with item.\n\n"
+          },
+          {
+            "chunk_id": "library/heapq#module-heapq:160-32:321-470",
+            "document_title": "heapq — Heap queue algorithm",
+            "section_title": "heapq — Heap queue algorithm",
+            "source_url": "https://docs.python.org/release/3.12.8/library/heapq.html#module-heapq",
+            "text": "heapq.heappush(heap, item)\n\nPush the value item onto the heap, maintaining the heap invariant.\n\nheapq.heappop(heap)\n\nPop and return the smallest item from the heap, maintaining the heap invariant. If the heap is empty, IndexError is raised. To access the smallest item without popping it, use heap[0].\n\nheapq.heappushpop(heap, item)\n\nPush item on the heap, then pop and return the smallest item from the heap. The combined action runs more efficiently than heappush() followed by a separate call to heappop().\n\nheapq.heapify(x)\n\nTransform list x into a heap, in-place, in linear time.\n\n"
+          },
+          {
+            "chunk_id": "library/heapq#module-heapq:160-32:538-684",
+            "document_title": "heapq — Heap queue algorithm",
+            "section_title": "heapq — Heap queue algorithm",
+            "source_url": "https://docs.python.org/release/3.12.8/library/heapq.html#module-heapq",
+            "text": ") and can be more appropriate when using a fixed-size heap. The pop/push combination always returns an element from the heap and replaces it with item.\n\nThe value returned may be larger than the item added. If that isn’t desired, consider using heappushpop() instead. Its push/pop combination returns the smaller of the two values, leaving the larger value on the heap.\n\nThe module also offers three general purpose functions based on heaps.\n\nheapq.merge(*iterables, key=None, reverse=False)\n\nMerge multiple sorted inputs into a single sorted output (for example, merge timestamped entries from multiple log files). Returns an iterator over the sorted values.\n\n"
+          }
+        ],
+        "correction": "Answer must consist of complete cited sentences"
+      },
+      "raw": "{\"status\": \"abstained\", \"answer\": \"\", \"claims\": [{\"text\": \"\", \"citation_ids\": []}], \"abstention_reason\": \"Missing information on what heapreplace returns versus heappushpop.\"}",
+      "returned_model": "llama3.2:3b"
+    }
+  ],
+  "cited_chunk_ids": [],
+  "citation_validation": "schema_or_citation_rejected"
+}

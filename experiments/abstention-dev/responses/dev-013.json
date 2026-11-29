@@ -1,0 +1,50 @@
+{
+  "question_id": "dev-013",
+  "max_cosine": 0.277701199054718,
+  "question": "How many players does a regulation indoor volleyball team field on its side during play?",
+  "status": "abstained",
+  "answer": "The available documents do not contain sufficient information to answer this question.",
+  "claims": [],
+  "abstention_reason": "The available documents do not contain sufficient information to answer this question.",
+  "generation": {
+    "provider": "ollama",
+    "requested_model": "llama3.2:3b",
+    "returned_model": "llama3.2:3b",
+    "temperature": 0,
+    "seed": 42,
+    "timeout_seconds": 60,
+    "attempts": 1
+  },
+  "sources": [
+    {
+      "chunk_id": "library/dataclasses#descriptor-typed-fields:160-32:402-473",
+      "document_title": "dataclasses — Data Classes",
+      "section_title": "Descriptor-typed fields",
+      "source_url": "https://docs.python.org/release/3.12.8/library/dataclasses.html#descriptor-typed-fields",
+      "text": "quantity_on_hand = 2.5    # calls __set__ with 2.5\nprint(i.quantity_on_hand)   # 2\n\nNote that if a field is annotated with a descriptor type, but is not assigned a descriptor object as its default value, the field will act like a normal field.",
+      "rank": 1,
+      "score": 15.362862753629624,
+      "components": null
+    },
+    {
+      "chunk_id": "tutorial/datastructures#tuples-and-sequences:160-32:628-739",
+      "document_title": "5. Data Structures",
+      "section_title": "5.3. Tuples and Sequences",
+      "source_url": "https://docs.python.org/release/3.12.8/tutorial/datastructures.html#tuples-and-sequences",
+      "text": "tuple packing: the values 12345, 54321 and 'hello!' are packed together in a tuple. The reverse operation is also possible:\n\n>>> x, y, z = t\n\nThis is called, appropriately enough, sequence unpacking and works for any sequence on the right-hand side. Sequence unpacking requires that there are as many variables on the left side of the equals sign as there are elements in the sequence. Note that multiple assignment is really just a combination of tuple packing and sequence unpacking.",
+      "rank": 2,
+      "score": 15.002629911673601,
+      "components": null
+    },
+    {
+      "chunk_id": "library/decimal#quick-start-tutorial:160-32:560-653",
+      "document_title": "decimal — Decimal fixed-point and floating-point arithmetic",
+      "section_title": "Quick-start Tutorial",
+      "source_url": "https://docs.python.org/release/3.12.8/library/decimal.html#quick-start-tutorial",
+      "text": "FloatOperation: [<class 'decimal.FloatOperation'>]\n>>> Decimal('3.5') == 3.5\nTrue\n\nAdded in version 3.3.\n\nThe significance of a new Decimal is determined solely by the number of digits input. Context precision and rounding only come into play during arithmetic operations.\n\n>>> getcontext().prec = 6\n>>> Decimal('3.0')\nDecimal",
+      "rank": 3,
+      "score": 13.877081231670013,
+      "components": null
+    }
+  ]
+}

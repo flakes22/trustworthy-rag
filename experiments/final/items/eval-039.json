@@ -1,0 +1,178 @@
+{
+  "question_id": "eval-039",
+  "question": "For sorted readings [2, 4, 8, 8, 10], I insert another 4 at the zero-based index returned by bisect_left. What index is that, and what does statistics.median_low return for the six resulting readings?",
+  "question_type": "multi_document",
+  "answerable": true,
+  "expected_answer": "bisect_left selects index 1, before the existing 4. The middle two readings after insertion are 4 and 8; median_low returns 4.",
+  "required_evidence_groups": [
+    {
+      "group_id": "g1",
+      "answer_point": "bisect_left locates the position before existing equal entries.",
+      "passages": [
+        {
+          "passage_id": "library/bisect#module-bisect@1018-1121",
+          "doc_id": "library/bisect",
+          "section_anchor": "module-bisect",
+          "char_start": 1018,
+          "char_end": 1121,
+          "text": "If x is already present in a, the insertion point will be before (to the left of) any existing entries.",
+          "source_url": "https://docs.python.org/release/3.12.8/library/bisect.html#bisect.bisect_left",
+          "matching_chunk_ids": [
+            "library/bisect#module-bisect:160-32:125-275"
+          ]
+        }
+      ]
+    },
+    {
+      "group_id": "g2",
+      "answer_point": "median_low selects the smaller middle observation for even input.",
+      "passages": [
+        {
+          "passage_id": "library/statistics#function-details@5021-5207",
+          "doc_id": "library/statistics",
+          "section_anchor": "function-details",
+          "char_start": 5021,
+          "char_end": 5207,
+          "text": "The low median is always a member of the data set. When the number of data points is odd, the middle value is returned. When it is even, the smaller of the two middle values is returned.",
+          "source_url": "https://docs.python.org/release/3.12.8/library/statistics.html#statistics.median_low",
+          "matching_chunk_ids": [
+            "library/statistics#function-details:160-32:1305-1447"
+          ]
+        }
+      ]
+    }
+  ],
+  "supporting_doc_ids": [
+    "library/bisect",
+    "library/statistics"
+  ],
+  "review_status": "AI-assisted; pending manual verification",
+  "necessity_check": [
+    {
+      "doc_id": "library/bisect",
+      "supplies": "g1",
+      "missing_if_used_alone": "median_low selects the smaller middle observation for even input.",
+      "api_probe": "bisect_left"
+    },
+    {
+      "doc_id": "library/statistics",
+      "supplies": "g2",
+      "missing_if_used_alone": "bisect_left locates the position before existing equal entries.",
+      "api_probe": "median_low"
+    }
+  ],
+  "status": "abstained",
+  "answer": "The available documents do not contain sufficient information to answer this question.",
+  "claims": [],
+  "abstention_reason": "Missing essential part: What is the zero-based index returned by bisect_left for the sorted readings [2, 4, 8, 8, 10]? ",
+  "generation": {
+    "provider": "ollama",
+    "requested_model": "llama3.2:3b",
+    "returned_model": "llama3.2:3b",
+    "temperature": 0,
+    "seed": 42,
+    "timeout_seconds": 60,
+    "attempts": 2
+  },
+  "abstention_origin": "model",
+  "gate_threshold": null,
+  "gate_score": null,
+  "sources": [
+    {
+      "chunk_id": "library/statistics#function-details:160-32:1183-1337",
+      "document_title": "statistics — Mathematical statistics functions",
+      "section_title": "Function details",
+      "source_url": "https://docs.python.org/release/3.12.8/library/statistics.html#function-details",
+      "text": ", 3, 5])\n3\n\nWhen the number of data points is even, the median is interpolated by taking the average of the two middle values:\n\n>>> median([1, 3, 5, 7])\n4.0\n\nThis is suited for when your data is discrete, and you don’t mind that the median may not be an actual data point.\n\nIf the data is ordinal (supports order operations) but not numeric (doesn’t support addition), consider using median_low() or median_high() instead.\n\nstatistics.median_low(data)\n\nReturn the low median of numeric data. If data is empty, StatisticsError is raised. data can be a sequence or iterable.\n\n",
+      "rank": 1,
+      "score": 66.57773092279233,
+      "components": null
+    },
+    {
+      "chunk_id": "library/statistics#function-details:160-32:1305-1447",
+      "document_title": "statistics — Mathematical statistics functions",
+      "section_title": "Function details",
+      "source_url": "https://docs.python.org/release/3.12.8/library/statistics.html#function-details",
+      "text": "data)\n\nReturn the low median of numeric data. If data is empty, StatisticsError is raised. data can be a sequence or iterable.\n\nThe low median is always a member of the data set. When the number of data points is odd, the middle value is returned. When it is even, the smaller of the two middle values is returned.\n\n>>> median_low([1, 3, 5])\n3\n>>> median_low([1, 3, 5, 7])\n3\n\nUse the low median when your data are discrete and you prefer the median to be an actual data point rather than interpolated.\n\nstatistics.median_high(data)\n\n",
+      "rank": 2,
+      "score": 61.532505719897664,
+      "components": null
+    },
+    {
+      "chunk_id": "library/statistics#function-details:160-32:1415-1551",
+      "document_title": "statistics — Mathematical statistics functions",
+      "section_title": "Function details",
+      "source_url": "https://docs.python.org/release/3.12.8/library/statistics.html#function-details",
+      "text": "low median when your data are discrete and you prefer the median to be an actual data point rather than interpolated.\n\nstatistics.median_high(data)\n\nReturn the high median of data. If data is empty, StatisticsError is raised. data can be a sequence or iterable.\n\nThe high median is always a member of the data set. When the number of data points is odd, the middle value is returned. When it is even, the larger of the two middle values is returned.\n\n>>> median_high([1, 3, 5])\n3\n>>> median_high([1, 3, 5, 7])\n5\n\n",
+      "rank": 3,
+      "score": 54.270231301329005,
+      "components": null
+    }
+  ],
+  "latency_seconds": 54.62166356299895,
+  "attempts": [
+    {
+      "payload": {
+        "question": "For sorted readings [2, 4, 8, 8, 10], I insert another 4 at the zero-based index returned by bisect_left. What index is that, and what does statistics.median_low return for the six resulting readings?",
+        "evidence": [
+          {
+            "chunk_id": "library/statistics#function-details:160-32:1183-1337",
+            "document_title": "statistics — Mathematical statistics functions",
+            "section_title": "Function details",
+            "source_url": "https://docs.python.org/release/3.12.8/library/statistics.html#function-details",
+            "text": ", 3, 5])\n3\n\nWhen the number of data points is even, the median is interpolated by taking the average of the two middle values:\n\n>>> median([1, 3, 5, 7])\n4.0\n\nThis is suited for when your data is discrete, and you don’t mind that the median may not be an actual data point.\n\nIf the data is ordinal (supports order operations) but not numeric (doesn’t support addition), consider using median_low() or median_high() instead.\n\nstatistics.median_low(data)\n\nReturn the low median of numeric data. If data is empty, StatisticsError is raised. data can be a sequence or iterable.\n\n"
+          },
+          {
+            "chunk_id": "library/statistics#function-details:160-32:1305-1447",
+            "document_title": "statistics — Mathematical statistics functions",
+            "section_title": "Function details",
+            "source_url": "https://docs.python.org/release/3.12.8/library/statistics.html#function-details",
+            "text": "data)\n\nReturn the low median of numeric data. If data is empty, StatisticsError is raised. data can be a sequence or iterable.\n\nThe low median is always a member of the data set. When the number of data points is odd, the middle value is returned. When it is even, the smaller of the two middle values is returned.\n\n>>> median_low([1, 3, 5])\n3\n>>> median_low([1, 3, 5, 7])\n3\n\nUse the low median when your data are discrete and you prefer the median to be an actual data point rather than interpolated.\n\nstatistics.median_high(data)\n\n"
+          },
+          {
+            "chunk_id": "library/statistics#function-details:160-32:1415-1551",
+            "document_title": "statistics — Mathematical statistics functions",
+            "section_title": "Function details",
+            "source_url": "https://docs.python.org/release/3.12.8/library/statistics.html#function-details",
+            "text": "low median when your data are discrete and you prefer the median to be an actual data point rather than interpolated.\n\nstatistics.median_high(data)\n\nReturn the high median of data. If data is empty, StatisticsError is raised. data can be a sequence or iterable.\n\nThe high median is always a member of the data set. When the number of data points is odd, the middle value is returned. When it is even, the larger of the two middle values is returned.\n\n>>> median_high([1, 3, 5])\n3\n>>> median_high([1, 3, 5, 7])\n5\n\n"
+          }
+        ]
+      },
+      "raw": "{\"status\": \"answered\", \"answer\": \"The index returned by bisect_left for the sorted readings [2, 4, 8, 8, 10] is 0. The statistics.median_low returns 6.0 for the six resulting readings.\", \"claims\": [{\"text\": \"The index returned by bisect_left for the sorted readings [2, 4, 8, 8, 10] is 0.\", \"citation_ids\": [\"library/statistics#function-details:160-32:1183-1337\"]}, {\"text\": \"statistics.median_low returns 6.0 for the six resulting readings.\", \"citation_ids\": [\"library/statistics#function-details:160-32:1305-1447\"]}]}",
+      "returned_model": "llama3.2:3b"
+    },
+    {
+      "payload": {
+        "question": "For sorted readings [2, 4, 8, 8, 10], I insert another 4 at the zero-based index returned by bisect_left. What index is that, and what does statistics.median_low return for the six resulting readings?",
+        "evidence": [
+          {
+            "chunk_id": "library/statistics#function-details:160-32:1183-1337",
+            "document_title": "statistics — Mathematical statistics functions",
+            "section_title": "Function details",
+            "source_url": "https://docs.python.org/release/3.12.8/library/statistics.html#function-details",
+            "text": ", 3, 5])\n3\n\nWhen the number of data points is even, the median is interpolated by taking the average of the two middle values:\n\n>>> median([1, 3, 5, 7])\n4.0\n\nThis is suited for when your data is discrete, and you don’t mind that the median may not be an actual data point.\n\nIf the data is ordinal (supports order operations) but not numeric (doesn’t support addition), consider using median_low() or median_high() instead.\n\nstatistics.median_low(data)\n\nReturn the low median of numeric data. If data is empty, StatisticsError is raised. data can be a sequence or iterable.\n\n"
+          },
+          {
+            "chunk_id": "library/statistics#function-details:160-32:1305-1447",
+            "document_title": "statistics — Mathematical statistics functions",
+            "section_title": "Function details",
+            "source_url": "https://docs.python.org/release/3.12.8/library/statistics.html#function-details",
+            "text": "data)\n\nReturn the low median of numeric data. If data is empty, StatisticsError is raised. data can be a sequence or iterable.\n\nThe low median is always a member of the data set. When the number of data points is odd, the middle value is returned. When it is even, the smaller of the two middle values is returned.\n\n>>> median_low([1, 3, 5])\n3\n>>> median_low([1, 3, 5, 7])\n3\n\nUse the low median when your data are discrete and you prefer the median to be an actual data point rather than interpolated.\n\nstatistics.median_high(data)\n\n"
+          },
+          {
+            "chunk_id": "library/statistics#function-details:160-32:1415-1551",
+            "document_title": "statistics — Mathematical statistics functions",
+            "section_title": "Function details",
+            "source_url": "https://docs.python.org/release/3.12.8/library/statistics.html#function-details",
+            "text": "low median when your data are discrete and you prefer the median to be an actual data point rather than interpolated.\n\nstatistics.median_high(data)\n\nReturn the high median of data. If data is empty, StatisticsError is raised. data can be a sequence or iterable.\n\nThe high median is always a member of the data set. When the number of data points is odd, the middle value is returned. When it is even, the larger of the two middle values is returned.\n\n>>> median_high([1, 3, 5])\n3\n>>> median_high([1, 3, 5, 7])\n5\n\n"
+          }
+        ],
+        "correction": "Answer must consist of complete cited sentences"
+      },
+      "raw": "{\"status\": \"abstained\", \"answer\": \"\", \"claims\": [], \"abstention_reason\": \"Missing essential part: What is the zero-based index returned by bisect_left for the sorted readings [2, 4, 8, 8, 10]? \"}",
+      "returned_model": "llama3.2:3b"
+    }
+  ],
+  "cited_chunk_ids": [],
+  "citation_validation": "not_applicable"
+}

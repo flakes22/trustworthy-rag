@@ -1,0 +1,43 @@
+{
+  "mode": "bm25",
+  "top_k": 3,
+  "chunk_size": 160,
+  "overlap": 32,
+  "candidate_depth": null,
+  "rrf_c": null,
+  "seed": 42,
+  "split": "dev",
+  "dev_sha256": "467c043fb2825ac6fa2b39c2650f2373d0aec5fb5a579e49110d792f64dc30b9",
+  "requirements_sha256": "163573f21883f6ede2c95ae3ff4a58e8e79750b8ccca96815ea61bbcdada280f",
+  "bm25_parameters": {
+    "k1": 1.5,
+    "b": 0.75,
+    "epsilon": 0.25
+  },
+  "processed_dir": ".cache/retrieval-dev/160-32",
+  "settings": {
+    "model": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "documents_sha256": "7ffb4f234efa8541eab42d2e0300956f5fb9c7b39d1d57a2bbf2758751f0cd71",
+    "chunks_sha256": "f80cbe4c2abe00f00c8fe56fa2f71d4cafa1a3edd0e8401d9c90b5e2e1846af6",
+    "chunk_size": 160,
+    "overlap": 32,
+    "num_chunks": 4046,
+    "dimensions": 384,
+    "max_sequence_length": 256,
+    "device": "cpu",
+    "dtype": "float32",
+    "normalization": "l2",
+    "passage_format": "leaf-heading, blank line, passage (v1)",
+    "batch_size": 32,
+    "seed": 42,
+    "versions": {
+      "sentence-transformers": "5.1.2",
+      "transformers": "4.57.1",
+      "tokenizers": "0.22.1",
+      "torch": "2.9.0",
+      "numpy": "2.2.6"
+    }
+  },
+  "max_input_tokens": 187
+}

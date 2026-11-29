@@ -1,0 +1,142 @@
+{
+  "question_id": "eval-022",
+  "question": "I want a caseless match between the German letter ß and the pair ss. What string transformation handles this where lowercasing does not?",
+  "question_type": "paraphrased",
+  "answerable": true,
+  "expected_answer": "Use casefold(): it maps ß to ss. Lowercasing leaves the already lowercase ß unchanged.",
+  "required_evidence_groups": [
+    {
+      "group_id": "g1",
+      "answer_point": "Use casefold(): it maps ß to ss. Lowercasing leaves the already lowercase ß unchanged.",
+      "passages": [
+        {
+          "passage_id": "library/stdtypes#string-methods@1136-1425",
+          "doc_id": "library/stdtypes",
+          "section_anchor": "string-methods",
+          "char_start": 1136,
+          "char_end": 1425,
+          "text": "Casefolding is similar to lowercasing but more aggressive because it is intended to remove all case distinctions in a string. For example, the German lowercase letter 'ß' is equivalent to \"ss\". Since it is already lowercase, lower() would do nothing to 'ß'; casefold() converts it to \"ss\".",
+          "source_url": "https://docs.python.org/release/3.12.8/library/stdtypes.html#str.casefold",
+          "matching_chunk_ids": [
+            "library/stdtypes#string-methods:160-32:199-343"
+          ]
+        }
+      ]
+    }
+  ],
+  "supporting_doc_ids": [
+    "library/stdtypes"
+  ],
+  "review_status": "AI-assisted; pending manual verification",
+  "status": "invalid_response",
+  "error": "Response failed schema or citation checks",
+  "generation": {
+    "provider": "ollama",
+    "requested_model": "llama3.2:3b",
+    "returned_model": "llama3.2:3b",
+    "temperature": 0,
+    "seed": 42,
+    "timeout_seconds": 60,
+    "attempts": 2
+  },
+  "gate_threshold": null,
+  "gate_score": null,
+  "sources": [
+    {
+      "chunk_id": "library/stdtypes#string-methods:160-32:199-343",
+      "document_title": "Built-in Types",
+      "section_title": "String Methods",
+      "source_url": "https://docs.python.org/release/3.12.8/library/stdtypes.html#string-methods",
+      "text": "full character.\n\nstr.casefold()\n\nReturn a casefolded copy of the string. Casefolded strings may be used for caseless matching.\n\nCasefolding is similar to lowercasing but more aggressive because it is intended to remove all case distinctions in a string. For example, the German lowercase letter 'ß' is equivalent to \"ss\". Since it is already lowercase, lower() would do nothing to 'ß'; casefold() converts it to \"ss\".\n\nThe casefolding algorithm is described in section 3.13 ‘Default Case Folding’ of the Unicode Standard.\n\nAdded in version 3.3.\n\nstr.center(width[, fillchar])\n\n",
+      "rank": 1,
+      "score": 56.45606429898235,
+      "components": null
+    },
+    {
+      "chunk_id": "library/datetime#time-objects:160-32:1216-1371",
+      "document_title": "datetime — Basic date and time types",
+      "section_title": "time Objects",
+      "source_url": "https://docs.python.org/release/3.12.8/library/datetime.html#time-objects",
+      "text": "string representing the time in ISO 8601 format, one of:\n\nHH:MM:SS.ffffff, if microsecond is not 0\n\nHH:MM:SS, if microsecond is 0\n\nHH:MM:SS.ffffff+HH:MM[:SS[.ffffff]], if utcoffset() does not return None\n\nHH:MM:SS+HH:MM[:SS[.ffffff]], if microsecond is 0 and utcoffset() does not return None\n\nThe optional argument timespec specifies the number of additional components of the time to include (the default is 'auto'). It can be one of the following:\n\n",
+      "rank": 2,
+      "score": 37.45223519328468,
+      "components": null
+    },
+    {
+      "chunk_id": "library/datetime#datetime-objects:160-32:5483-5640",
+      "document_title": "datetime — Basic date and time types",
+      "section_title": "datetime Objects",
+      "source_url": "https://docs.python.org/release/3.12.8/library/datetime.html#datetime-objects",
+      "text": "ISO 8601 format:\n\nYYYY-MM-DDTHH:MM:SS.ffffff, if microsecond is not 0\n\nYYYY-MM-DDTHH:MM:SS, if microsecond is 0\n\nIf utcoffset() does not return None, a string is appended, giving the UTC offset:\n\nYYYY-MM-DDTHH:MM:SS.ffffff+HH:MM[:SS[.ffffff]], if microsecond is not 0\n\nYYYY-MM-DDTHH:MM:SS+HH:MM[:SS[.ffffff]], if microsecond is 0\n\nExamples:\n\n",
+      "rank": 3,
+      "score": 35.583989494239944,
+      "components": null
+    }
+  ],
+  "latency_seconds": 60.5719358289989,
+  "attempts": [
+    {
+      "payload": {
+        "question": "I want a caseless match between the German letter ß and the pair ss. What string transformation handles this where lowercasing does not?",
+        "evidence": [
+          {
+            "chunk_id": "library/stdtypes#string-methods:160-32:199-343",
+            "document_title": "Built-in Types",
+            "section_title": "String Methods",
+            "source_url": "https://docs.python.org/release/3.12.8/library/stdtypes.html#string-methods",
+            "text": "full character.\n\nstr.casefold()\n\nReturn a casefolded copy of the string. Casefolded strings may be used for caseless matching.\n\nCasefolding is similar to lowercasing but more aggressive because it is intended to remove all case distinctions in a string. For example, the German lowercase letter 'ß' is equivalent to \"ss\". Since it is already lowercase, lower() would do nothing to 'ß'; casefold() converts it to \"ss\".\n\nThe casefolding algorithm is described in section 3.13 ‘Default Case Folding’ of the Unicode Standard.\n\nAdded in version 3.3.\n\nstr.center(width[, fillchar])\n\n"
+          },
+          {
+            "chunk_id": "library/datetime#time-objects:160-32:1216-1371",
+            "document_title": "datetime — Basic date and time types",
+            "section_title": "time Objects",
+            "source_url": "https://docs.python.org/release/3.12.8/library/datetime.html#time-objects",
+            "text": "string representing the time in ISO 8601 format, one of:\n\nHH:MM:SS.ffffff, if microsecond is not 0\n\nHH:MM:SS, if microsecond is 0\n\nHH:MM:SS.ffffff+HH:MM[:SS[.ffffff]], if utcoffset() does not return None\n\nHH:MM:SS+HH:MM[:SS[.ffffff]], if microsecond is 0 and utcoffset() does not return None\n\nThe optional argument timespec specifies the number of additional components of the time to include (the default is 'auto'). It can be one of the following:\n\n"
+          },
+          {
+            "chunk_id": "library/datetime#datetime-objects:160-32:5483-5640",
+            "document_title": "datetime — Basic date and time types",
+            "section_title": "datetime Objects",
+            "source_url": "https://docs.python.org/release/3.12.8/library/datetime.html#datetime-objects",
+            "text": "ISO 8601 format:\n\nYYYY-MM-DDTHH:MM:SS.ffffff, if microsecond is not 0\n\nYYYY-MM-DDTHH:MM:SS, if microsecond is 0\n\nIf utcoffset() does not return None, a string is appended, giving the UTC offset:\n\nYYYY-MM-DDTHH:MM:SS.ffffff+HH:MM[:SS[.ffffff]], if microsecond is not 0\n\nYYYY-MM-DDTHH:MM:SS+HH:MM[:SS[.ffffff]], if microsecond is 0\n\nExamples:\n\n"
+          }
+        ]
+      },
+      "raw": "{\"status\": \"answered\", \"answer\": \"str.casefold()\", \"claims\": [{\"text\": \"Return a casefolded copy of the string.\", \"citation_ids\": [\"library/stdtypes#string-methods:160-32:199-343\"]}, {\"text\": \"Casefolding is similar to lowercasing but more aggressive because it is intended to remove all case distinctions in a string.\", \"citation_ids\": [\"library/stdtypes#string-methods:160-32:199-343\"]}]}",
+      "returned_model": "llama3.2:3b"
+    },
+    {
+      "payload": {
+        "question": "I want a caseless match between the German letter ß and the pair ss. What string transformation handles this where lowercasing does not?",
+        "evidence": [
+          {
+            "chunk_id": "library/stdtypes#string-methods:160-32:199-343",
+            "document_title": "Built-in Types",
+            "section_title": "String Methods",
+            "source_url": "https://docs.python.org/release/3.12.8/library/stdtypes.html#string-methods",
+            "text": "full character.\n\nstr.casefold()\n\nReturn a casefolded copy of the string. Casefolded strings may be used for caseless matching.\n\nCasefolding is similar to lowercasing but more aggressive because it is intended to remove all case distinctions in a string. For example, the German lowercase letter 'ß' is equivalent to \"ss\". Since it is already lowercase, lower() would do nothing to 'ß'; casefold() converts it to \"ss\".\n\nThe casefolding algorithm is described in section 3.13 ‘Default Case Folding’ of the Unicode Standard.\n\nAdded in version 3.3.\n\nstr.center(width[, fillchar])\n\n"
+          },
+          {
+            "chunk_id": "library/datetime#time-objects:160-32:1216-1371",
+            "document_title": "datetime — Basic date and time types",
+            "section_title": "time Objects",
+            "source_url": "https://docs.python.org/release/3.12.8/library/datetime.html#time-objects",
+            "text": "string representing the time in ISO 8601 format, one of:\n\nHH:MM:SS.ffffff, if microsecond is not 0\n\nHH:MM:SS, if microsecond is 0\n\nHH:MM:SS.ffffff+HH:MM[:SS[.ffffff]], if utcoffset() does not return None\n\nHH:MM:SS+HH:MM[:SS[.ffffff]], if microsecond is 0 and utcoffset() does not return None\n\nThe optional argument timespec specifies the number of additional components of the time to include (the default is 'auto'). It can be one of the following:\n\n"
+          },
+          {
+            "chunk_id": "library/datetime#datetime-objects:160-32:5483-5640",
+            "document_title": "datetime — Basic date and time types",
+            "section_title": "datetime Objects",
+            "source_url": "https://docs.python.org/release/3.12.8/library/datetime.html#datetime-objects",
+            "text": "ISO 8601 format:\n\nYYYY-MM-DDTHH:MM:SS.ffffff, if microsecond is not 0\n\nYYYY-MM-DDTHH:MM:SS, if microsecond is 0\n\nIf utcoffset() does not return None, a string is appended, giving the UTC offset:\n\nYYYY-MM-DDTHH:MM:SS.ffffff+HH:MM[:SS[.ffffff]], if microsecond is not 0\n\nYYYY-MM-DDTHH:MM:SS+HH:MM[:SS[.ffffff]], if microsecond is 0\n\nExamples:\n\n"
+          }
+        ],
+        "correction": "Answer must consist of complete cited sentences"
+      },
+      "raw": "{\"status\": \"abstained\", \"answer\": \"\", \"claims\": [{\"text\": \"\", \"citation_ids\": []}], \"abstention_reason\": \"Missing essential part: string transformation handling caseless match between the German letter \\u00df and the pair ss.\"}",
+      "returned_model": "llama3.2:3b"
+    }
+  ],
+  "cited_chunk_ids": [],
+  "citation_validation": "schema_or_citation_rejected"
+}

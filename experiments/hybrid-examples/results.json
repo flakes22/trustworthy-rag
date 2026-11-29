@@ -1,0 +1,1235 @@
+{
+  "mode": "hybrid",
+  "top_k": 5,
+  "queries": [
+    {
+      "query": "My reader is a zero-argument callable. How can I make iteration stop as soon as it returns my chosen marker, without yielding that marker?",
+      "results": [
+        {
+          "chunk_id": "library/itertools#itertool-functions:200-40:2984-3147",
+          "doc_id": "library/itertools",
+          "document_title": "itertools — Functions creating iterators for efficient looping",
+          "documentation_version": "3.12.8",
+          "source_url": "https://docs.python.org/release/3.12.8/library/itertools.html",
+          "heading_path": [
+            "itertools — Functions creating iterators for efficient looping",
+            "Itertool Functions"
+          ],
+          "section_title": "Itertool Functions",
+          "section_anchor": "itertool-functions",
+          "section_index": 1,
+          "block_start": 67,
+          "block_end": 75,
+          "source_anchors": [
+            "itertools.groupby",
+            "itertools.islice",
+            "itertool-functions"
+          ],
+          "char_start": 11013,
+          "char_end": 11722,
+          "token_start": 2984,
+          "token_end": 3147,
+          "text": "curr_group:\n                pass\n\nitertools.islice(iterable, stop)\n\nitertools.islice(iterable, start, stop[, step])\n\nMake an iterator that returns selected elements from the iterable. Works like sequence slicing but does not support negative values for start, stop, or step.\n\nIf start is zero or None, iteration starts at zero. Otherwise, elements from the iterable are skipped until start is reached.\n\nIf stop is None, iteration continues until the iterator is exhausted, if at all. Otherwise, it stops at the specified position.\n\nIf step is None, the step defaults to one. Elements are returned consecutively unless step is set higher than one which results in items being skipped.\n\nRoughly equivalent to:\n\n",
+          "token_count": 163,
+          "embedding_token_count": 169,
+          "rank": 1,
+          "score": 0.03009207275993712,
+          "components": {
+            "bm25": {
+              "rank": 1,
+              "score": 25.999182697495012
+            },
+            "dense": {
+              "rank": 13,
+              "score": 0.3416765630245209
+            }
+          }
+        },
+        {
+          "chunk_id": "reference/expressions#asynchronous-generator-iterator-methods:200-40:150-327",
+          "doc_id": "reference/expressions",
+          "document_title": "6. Expressions",
+          "documentation_version": "3.12.8",
+          "source_url": "https://docs.python.org/release/3.12.8/reference/expressions.html",
+          "heading_path": [
+            "6. Expressions",
+            "6.2. Atoms",
+            "6.2.9. Yield expressions",
+            "6.2.9.4. Asynchronous generator-iterator methods"
+          ],
+          "section_title": "6.2.9.4. Asynchronous generator-iterator methods",
+          "section_anchor": "asynchronous-generator-iterator-methods",
+          "section_index": 16,
+          "block_start": 2,
+          "block_end": 6,
+          "source_anchors": [
+            "agen.__anext__",
+            "agen.asend"
+          ],
+          "char_start": 654,
+          "char_end": 1443,
+          "token_start": 150,
+          "token_end": 327,
+          "text": ". If the asynchronous generator exits without yielding another value, the awaitable instead raises a StopAsyncIteration exception, signalling that the asynchronous iteration has completed.\n\nThis method is normally called implicitly by a async for loop.\n\ncoroutine agen.asend(value)\n\nReturns an awaitable which when run resumes the execution of the asynchronous generator. As with the send() method for a generator, this “sends” a value into the asynchronous generator function, and the value argument becomes the result of the current yield expression. The awaitable returned by the asend() method will return the next value yielded by the generator as the value of the raised StopIteration, or raises StopAsyncIteration if the asynchronous generator exits without yielding another value. ",
+          "token_count": 177,
+          "embedding_token_count": 198,
+          "rank": 2,
+          "score": 0.02803921568627451,
+          "components": {
+            "bm25": {
+              "rank": 8,
+              "score": 23.45631421998587
+            },
+            "dense": {
+              "rank": 15,
+              "score": 0.33543068170547485
+            }
+          }
+        },
+        {
+          "chunk_id": "reference/datamodel#asynchronous-iterators:200-40:98-295",
+          "doc_id": "reference/datamodel",
+          "document_title": "3. Data model",
+          "documentation_version": "3.12.8",
+          "source_url": "https://docs.python.org/release/3.12.8/reference/datamodel.html",
+          "heading_path": [
+            "3. Data model",
+            "3.4. Coroutines",
+            "3.4.3. Asynchronous Iterators"
+          ],
+          "section_title": "3.4.3. Asynchronous Iterators",
+          "section_anchor": "asynchronous-iterators",
+          "section_index": 79,
+          "block_start": 6,
+          "block_end": 12,
+          "source_anchors": [
+            "object.__anext__",
+            "asynchronous-iterators"
+          ],
+          "char_start": 317,
+          "char_end": 1022,
+          "token_start": 98,
+          "token_end": 295,
+          "text": "resulting in a next value of the iterator. Should raise a StopAsyncIteration error when the iteration is over.\n\nAn example of an asynchronous iterable object:\n\nclass Reader:\n    async def readline(self):\n        ...\n\n    def __aiter__(self):\n        return self\n\n    async def __anext__(self):\n        val = await self.readline()\n        if val == b'':\n            raise StopAsyncIteration\n        return val\n\nAdded in version 3.5.\n\nChanged in version 3.7: Prior to Python 3.7, __aiter__() could return an awaitable that would resolve to an asynchronous iterator.\n\nStarting with Python 3.7, __aiter__() must return an asynchronous iterator object. Returning anything else will result in a TypeError error.",
+          "token_count": 197,
+          "embedding_token_count": 213,
+          "rank": 3,
+          "score": 0.01639344262295082,
+          "components": {
+            "bm25": null,
+            "dense": {
+              "rank": 1,
+              "score": 0.4486846923828125
+            }
+          }
+        },
+        {
+          "chunk_id": "library/functions#built-in-functions:200-40:576-709",
+          "doc_id": "library/functions",
+          "document_title": "Built-in Functions",
+          "documentation_version": "3.12.8",
+          "source_url": "https://docs.python.org/release/3.12.8/library/functions.html",
+          "heading_path": [
+            "Built-in Functions"
+          ],
+          "section_title": "Built-in Functions",
+          "section_anchor": "built-in-functions",
+          "section_index": 0,
+          "block_start": 14,
+          "block_end": 21,
+          "source_anchors": [
+            "built-in-functions",
+            "any",
+            "ascii"
+          ],
+          "char_start": 1713,
+          "char_end": 2226,
+          "token_start": 576,
+          "token_end": 709,
+          "text": ".\n\nThis calls the __anext__() method of async_iterator, returning an awaitable. Awaiting this returns the next value of the iterator. If default is given, it is returned if the iterator is exhausted, otherwise StopAsyncIteration is raised.\n\nAdded in version 3.10.\n\nany(iterable)\n\nReturn True if any element of the iterable is true. If the iterable is empty, return False. Equivalent to:\n\ndef any(iterable):\n    for element in iterable:\n        if element:\n            return True\n    return False\n\nascii(object)\n\n",
+          "token_count": 133,
+          "embedding_token_count": 139,
+          "rank": 4,
+          "score": 0.016129032258064516,
+          "components": {
+            "bm25": null,
+            "dense": {
+              "rank": 2,
+              "score": 0.3907763957977295
+            }
+          }
+        },
+        {
+          "chunk_id": "tutorial/inputoutput#formatted-string-literals:200-40:251-398",
+          "doc_id": "tutorial/inputoutput",
+          "document_title": "7. Input and Output",
+          "documentation_version": "3.12.8",
+          "source_url": "https://docs.python.org/release/3.12.8/tutorial/inputoutput.html",
+          "heading_path": [
+            "7. Input and Output",
+            "7.1. Fancier Output Formatting",
+            "7.1.1. Formatted String Literals"
+          ],
+          "section_title": "7.1.1. Formatted String Literals",
+          "section_anchor": "formatted-string-literals",
+          "section_index": 2,
+          "block_start": 5,
+          "block_end": 9,
+          "source_anchors": [
+            "formatted-string-literals"
+          ],
+          "char_start": 909,
+          "char_end": 1355,
+          "token_start": 251,
+          "token_end": 398,
+          "text": "the value before it is formatted. '!a' applies ascii(), '!s' applies str(), and '!r' applies repr():\n\n>>> animals = 'eels'\n>>> print(f'My hovercraft is full of {animals}.')\nMy hovercraft is full of eels.\n>>> print(f'My hovercraft is full of {animals!r}.')\nMy hovercraft is full of 'eels'.\n\nThe = specifier can be used to expand an expression to the text of the expression, an equal sign, then the representation of the evaluated expression:\n\n>>> ",
+          "token_count": 147,
+          "embedding_token_count": 160,
+          "rank": 5,
+          "score": 0.016129032258064516,
+          "components": {
+            "bm25": {
+              "rank": 2,
+              "score": 25.98065069369179
+            },
+            "dense": null
+          }
+        }
+      ],
+      "question_id": "dev-005",
+      "candidates": {
+        "bm25": [
+          {
+            "chunk_id": "library/itertools#itertool-functions:200-40:2984-3147",
+            "rank": 1,
+            "score": 25.999182697495012
+          },
+          {
+            "chunk_id": "tutorial/inputoutput#formatted-string-literals:200-40:251-398",
+            "rank": 2,
+            "score": 25.98065069369179
+          },
+          {
+            "chunk_id": "library/io#id1:200-40:649-847",
+            "rank": 3,
+            "score": 25.55097454040191
+          },
+          {
+            "chunk_id": "library/pathlib#methods-and-properties:200-40:998-1141",
+            "rank": 4,
+            "score": 24.958441820639287
+          },
+          {
+            "chunk_id": "library/pathlib#methods-and-properties:200-40:1101-1295",
+            "rank": 5,
+            "score": 23.965364645749883
+          },
+          {
+            "chunk_id": "library/stdtypes#methods:200-40:251-427",
+            "rank": 6,
+            "score": 23.724450546244565
+          },
+          {
+            "chunk_id": "library/functools#module-functools:200-40:6271-6471",
+            "rank": 7,
+            "score": 23.4698791259637
+          },
+          {
+            "chunk_id": "reference/expressions#asynchronous-generator-iterator-methods:200-40:150-327",
+            "rank": 8,
+            "score": 23.45631421998587
+          },
+          {
+            "chunk_id": "library/stdtypes#ranges:200-40:0-195",
+            "rank": 9,
+            "score": 23.18358538961409
+          },
+          {
+            "chunk_id": "library/functools#module-functools:200-40:1083-1280",
+            "rank": 10,
+            "score": 21.265085599592222
+          },
+          {
+            "chunk_id": "library/collections#counter-objects:200-40:240-362",
+            "rank": 11,
+            "score": 21.173839047286133
+          },
+          {
+            "chunk_id": "library/heapq#theory:200-40:472-576",
+            "rank": 12,
+            "score": 20.82068756255233
+          },
+          {
+            "chunk_id": "library/datetime#examples-of-usage-date:200-40:0-169",
+            "rank": 13,
+            "score": 20.42279498839863
+          },
+          {
+            "chunk_id": "library/functions#built-in-functions:200-40:11698-11874",
+            "rank": 14,
+            "score": 20.251961845104972
+          },
+          {
+            "chunk_id": "reference/expressions#generator-iterator-methods:200-40:146-301",
+            "rank": 15,
+            "score": 20.214919558478726
+          },
+          {
+            "chunk_id": "library/dataclasses#init-only-variables:200-40:130-272",
+            "rank": 16,
+            "score": 20.08421837420475
+          },
+          {
+            "chunk_id": "library/pathlib#methods-and-properties:200-40:899-1038",
+            "rank": 17,
+            "score": 19.99873742737241
+          },
+          {
+            "chunk_id": "tutorial/controlflow#documentation-strings:200-40:246-405",
+            "rank": 18,
+            "score": 19.869180823291238
+          },
+          {
+            "chunk_id": "library/functions#built-in-functions:200-40:1703-1854",
+            "rank": 19,
+            "score": 19.256414296749806
+          },
+          {
+            "chunk_id": "library/functions#built-in-functions:200-40:15243-15424",
+            "rank": 20,
+            "score": 19.239763065833838
+          }
+        ],
+        "dense": [
+          {
+            "chunk_id": "reference/datamodel#asynchronous-iterators:200-40:98-295",
+            "rank": 1,
+            "score": 0.4486846923828125
+          },
+          {
+            "chunk_id": "library/functions#built-in-functions:200-40:576-709",
+            "rank": 2,
+            "score": 0.3907763957977295
+          },
+          {
+            "chunk_id": "library/multiprocessing#module-multiprocessing.connection:200-40:1580-1763",
+            "rank": 3,
+            "score": 0.3890666663646698
+          },
+          {
+            "chunk_id": "library/multiprocessing#examples:200-40:1366-1549",
+            "rank": 4,
+            "score": 0.3860010802745819
+          },
+          {
+            "chunk_id": "reference/datamodel#asynchronous-iterators:200-40:0-138",
+            "rank": 5,
+            "score": 0.3775012195110321
+          },
+          {
+            "chunk_id": "library/stdtypes#iterator-types:200-40:283-407",
+            "rank": 6,
+            "score": 0.3745749592781067
+          },
+          {
+            "chunk_id": "reference/datamodel#coroutine-objects:200-40:142-308",
+            "rank": 7,
+            "score": 0.35798346996307373
+          },
+          {
+            "chunk_id": "library/itertools#itertool-functions:200-40:4557-4755",
+            "rank": 8,
+            "score": 0.35223817825317383
+          },
+          {
+            "chunk_id": "library/functions#built-in-functions:200-40:9331-9525",
+            "rank": 9,
+            "score": 0.34992533922195435
+          },
+          {
+            "chunk_id": "library/itertools#itertools-recipes:200-40:2142-2299",
+            "rank": 10,
+            "score": 0.34769612550735474
+          },
+          {
+            "chunk_id": "library/functools#module-functools:200-40:3916-4007",
+            "rank": 11,
+            "score": 0.3442389965057373
+          },
+          {
+            "chunk_id": "reference/datamodel#coroutine-objects:200-40:0-182",
+            "rank": 12,
+            "score": 0.34187617897987366
+          },
+          {
+            "chunk_id": "library/itertools#itertool-functions:200-40:2984-3147",
+            "rank": 13,
+            "score": 0.3416765630245209
+          },
+          {
+            "chunk_id": "library/functools#module-functools:200-40:3805-3956",
+            "rank": 14,
+            "score": 0.337901771068573
+          },
+          {
+            "chunk_id": "reference/expressions#asynchronous-generator-iterator-methods:200-40:150-327",
+            "rank": 15,
+            "score": 0.33543068170547485
+          },
+          {
+            "chunk_id": "reference/datamodel#asynchronous-generator-functions:200-40:0-158",
+            "rank": 16,
+            "score": 0.3350932002067566
+          },
+          {
+            "chunk_id": "library/itertools#itertool-functions:200-40:4715-4914",
+            "rank": 17,
+            "score": 0.3345602750778198
+          },
+          {
+            "chunk_id": "tutorial/classes#iterators:200-40:200-347",
+            "rank": 18,
+            "score": 0.33432114124298096
+          },
+          {
+            "chunk_id": "tutorial/classes#iterators:200-40:307-423",
+            "rank": 19,
+            "score": 0.33409491181373596
+          },
+          {
+            "chunk_id": "library/multiprocessing#module-multiprocessing.pool:200-40:938-1104",
+            "rank": 20,
+            "score": 0.3328912854194641
+          }
+        ]
+      }
+    },
+    {
+      "query": "My clock shows the same local time twice after the clocks move back. For a datetime.time, which fold value identifies the later occurrence?",
+      "results": [
+        {
+          "chunk_id": "library/datetime#datetime-objects:200-40:2636-2764",
+          "doc_id": "library/datetime",
+          "document_title": "datetime — Basic date and time types",
+          "documentation_version": "3.12.8",
+          "source_url": "https://docs.python.org/release/3.12.8/library/datetime.html",
+          "heading_path": [
+            "datetime — Basic date and time types",
+            "datetime Objects"
+          ],
+          "section_title": "datetime Objects",
+          "section_anchor": "datetime-objects",
+          "section_index": 10,
+          "block_start": 100,
+          "block_end": 107,
+          "source_anchors": [
+            "datetime.datetime.microsecond",
+            "datetime.datetime.tzinfo",
+            "datetime.datetime.fold",
+            "datetime-objects"
+          ],
+          "char_start": 9277,
+          "char_end": 9840,
+          "token_start": 2636,
+          "token_end": 2764,
+          "text": "range(1000000).\n\ndatetime.tzinfo\n\nThe object passed as the tzinfo argument to the datetime constructor, or None if none was passed.\n\ndatetime.fold\n\nIn [0, 1]. Used to disambiguate wall times during a repeated interval. (A repeated interval occurs when clocks are rolled back at the end of daylight saving time or when the UTC offset for the current zone is decreased for political reasons.) The values 0 and 1 represent, respectively, the earlier and later of the two moments with the same wall time representation.\n\nAdded in version 3.6.\n\nSupported operations:\n\n",
+          "token_count": 128,
+          "embedding_token_count": 133,
+          "rank": 1,
+          "score": 0.03278688524590164,
+          "components": {
+            "bm25": {
+              "rank": 1,
+              "score": 53.26242630676459
+            },
+            "dense": {
+              "rank": 1,
+              "score": 0.6439107656478882
+            }
+          }
+        },
+        {
+          "chunk_id": "library/datetime#tzinfo-objects:200-40:4181-4283",
+          "doc_id": "library/datetime",
+          "document_title": "datetime — Basic date and time types",
+          "documentation_version": "3.12.8",
+          "source_url": "https://docs.python.org/release/3.12.8/library/datetime.html",
+          "heading_path": [
+            "datetime — Basic date and time types",
+            "tzinfo Objects"
+          ],
+          "section_title": "tzinfo Objects",
+          "section_anchor": "tzinfo-objects",
+          "section_index": 14,
+          "block_start": 43,
+          "block_end": 44,
+          "source_anchors": [
+            "tzinfo-objects"
+          ],
+          "char_start": 15145,
+          "char_end": 15562,
+          "token_start": 4181,
+          "token_end": 4283,
+          "text": ") again. Local times of the form 1:MM are ambiguous. astimezone() mimics the local clock’s behavior by mapping two adjacent UTC hours into the same local hour then. In the Eastern example, UTC times of the form 5:MM and 6:MM both map to 1:MM when converted to Eastern, but earlier times have the fold attribute set to 0 and the later times have it set to 1. For example, at the Fall back transition of 2016, we get:\n\n",
+          "token_count": 102,
+          "embedding_token_count": 108,
+          "rank": 2,
+          "score": 0.03200204813108039,
+          "components": {
+            "bm25": {
+              "rank": 3,
+              "score": 50.35774251187871
+            },
+            "dense": {
+              "rank": 2,
+              "score": 0.6211819052696228
+            }
+          }
+        },
+        {
+          "chunk_id": "library/datetime#datetime-objects:200-40:3552-3735",
+          "doc_id": "library/datetime",
+          "document_title": "datetime — Basic date and time types",
+          "documentation_version": "3.12.8",
+          "source_url": "https://docs.python.org/release/3.12.8/library/datetime.html",
+          "heading_path": [
+            "datetime — Basic date and time types",
+            "datetime Objects"
+          ],
+          "section_title": "datetime Objects",
+          "section_anchor": "datetime-objects",
+          "section_index": 10,
+          "block_start": 122,
+          "block_end": 130,
+          "source_anchors": [
+            "datetime.datetime.date",
+            "datetime.datetime.time",
+            "datetime.datetime.timetz",
+            "datetime.datetime.replace"
+          ],
+          "char_start": 13018,
+          "char_end": 13635,
+          "token_start": 3552,
+          "token_end": 3735,
+          "text": "day.\n\ndatetime.time()\n\nReturn time object with same hour, minute, second, microsecond and fold. tzinfo is None. See also method timetz().\n\nChanged in version 3.6: The fold value is copied to the returned time object.\n\ndatetime.timetz()\n\nReturn time object with same hour, minute, second, microsecond, fold, and tzinfo attributes. See also method time().\n\nChanged in version 3.6: The fold value is copied to the returned time object.\n\ndatetime.replace(year=self.year, month=self.month, day=self.day, hour=self.hour, minute=self.minute, second=self.second, microsecond=self.microsecond, tzinfo=self.tzinfo, *, fold=0)\n\n",
+          "token_count": 183,
+          "embedding_token_count": 188,
+          "rank": 3,
+          "score": 0.03149801587301587,
+          "components": {
+            "bm25": {
+              "rank": 4,
+              "score": 44.63724940024955
+            },
+            "dense": {
+              "rank": 3,
+              "score": 0.61118483543396
+            }
+          }
+        },
+        {
+          "chunk_id": "library/datetime#time-objects:200-40:290-464",
+          "doc_id": "library/datetime",
+          "document_title": "datetime — Basic date and time types",
+          "documentation_version": "3.12.8",
+          "source_url": "https://docs.python.org/release/3.12.8/library/datetime.html",
+          "heading_path": [
+            "datetime — Basic date and time types",
+            "time Objects"
+          ],
+          "section_title": "time Objects",
+          "section_anchor": "time-objects",
+          "section_index": 12,
+          "block_start": 23,
+          "block_end": 32,
+          "source_anchors": [
+            "datetime.time.microsecond",
+            "datetime.time.tzinfo",
+            "datetime.time.fold",
+            "time-objects"
+          ],
+          "char_start": 1040,
+          "char_end": 1819,
+          "token_start": 290,
+          "token_end": 464,
+          "text": ".microsecond\n\nIn range(1000000).\n\ntime.tzinfo\n\nThe object passed as the tzinfo argument to the time constructor, or None if none was passed.\n\ntime.fold\n\nIn [0, 1]. Used to disambiguate wall times during a repeated interval. (A repeated interval occurs when clocks are rolled back at the end of daylight saving time or when the UTC offset for the current zone is decreased for political reasons.) The values 0 and 1 represent, respectively, the earlier and later of the two moments with the same wall time representation.\n\nAdded in version 3.6.\n\ntime objects support equality and order comparisons, where a is considered less than b when a precedes b in time.\n\nNaive and aware time objects are never equal. Order comparison between naive and aware time objects raises TypeError.\n\n",
+          "token_count": 174,
+          "embedding_token_count": 178,
+          "rank": 4,
+          "score": 0.030834914611005692,
+          "components": {
+            "bm25": {
+              "rank": 2,
+              "score": 51.27504651051719
+            },
+            "dense": {
+              "rank": 8,
+              "score": 0.5707195997238159
+            }
+          }
+        },
+        {
+          "chunk_id": "library/datetime#datetime-objects:200-40:3695-3853",
+          "doc_id": "library/datetime",
+          "document_title": "datetime — Basic date and time types",
+          "documentation_version": "3.12.8",
+          "source_url": "https://docs.python.org/release/3.12.8/library/datetime.html",
+          "heading_path": [
+            "datetime — Basic date and time types",
+            "datetime Objects"
+          ],
+          "section_title": "datetime Objects",
+          "section_anchor": "datetime-objects",
+          "section_index": 10,
+          "block_start": 129,
+          "block_end": 134,
+          "source_anchors": [
+            "datetime.datetime.replace",
+            "datetime.datetime.astimezone"
+          ],
+          "char_start": 13533,
+          "char_end": 14140,
+          "token_start": 3695,
+          "token_end": 3853,
+          "text": "minute=self.minute, second=self.second, microsecond=self.microsecond, tzinfo=self.tzinfo, *, fold=0)\n\nReturn a datetime with the same attributes, except for those attributes given new values by whichever keyword arguments are specified. Note that tzinfo=None can be specified to create a naive datetime from an aware datetime with no conversion of date and time data.\n\nChanged in version 3.6: Added the fold parameter.\n\ndatetime.astimezone(tz=None)\n\nReturn a datetime object with new tzinfo attribute tz, adjusting the date and time data so the result is the same UTC time as self, but in tz’s local time.\n\n",
+          "token_count": 158,
+          "embedding_token_count": 163,
+          "rank": 5,
+          "score": 0.030330882352941176,
+          "components": {
+            "bm25": {
+              "rank": 8,
+              "score": 40.785780643179024
+            },
+            "dense": {
+              "rank": 4,
+              "score": 0.6108957529067993
+            }
+          }
+        }
+      ],
+      "question_id": "dev-006",
+      "candidates": {
+        "bm25": [
+          {
+            "chunk_id": "library/datetime#datetime-objects:200-40:2636-2764",
+            "rank": 1,
+            "score": 53.26242630676459
+          },
+          {
+            "chunk_id": "library/datetime#time-objects:200-40:290-464",
+            "rank": 2,
+            "score": 51.27504651051719
+          },
+          {
+            "chunk_id": "library/datetime#tzinfo-objects:200-40:4181-4283",
+            "rank": 3,
+            "score": 50.35774251187871
+          },
+          {
+            "chunk_id": "library/datetime#datetime-objects:200-40:3552-3735",
+            "rank": 4,
+            "score": 44.63724940024955
+          },
+          {
+            "chunk_id": "library/datetime#time-objects:200-40:0-197",
+            "rank": 5,
+            "score": 44.4329553239741
+          },
+          {
+            "chunk_id": "library/datetime#tzinfo-objects:200-40:4052-4221",
+            "rank": 6,
+            "score": 44.286986860309
+          },
+          {
+            "chunk_id": "library/datetime#datetime-objects:200-40:3396-3592",
+            "rank": 7,
+            "score": 42.75320870444938
+          },
+          {
+            "chunk_id": "library/datetime#datetime-objects:200-40:3695-3853",
+            "rank": 8,
+            "score": 40.785780643179024
+          },
+          {
+            "chunk_id": "library/datetime#time-objects:200-40:988-1188",
+            "rank": 9,
+            "score": 37.73024559585805
+          },
+          {
+            "chunk_id": "library/datetime#datetime-objects:200-40:308-497",
+            "rank": 10,
+            "score": 37.71968671664487
+          },
+          {
+            "chunk_id": "library/datetime#tzinfo-objects:200-40:4243-4439",
+            "rank": 11,
+            "score": 37.46145900124743
+          },
+          {
+            "chunk_id": "library/datetime#datetime-objects:200-40:2724-2872",
+            "rank": 12,
+            "score": 37.02204743291743
+          },
+          {
+            "chunk_id": "library/datetime#tzinfo-objects:200-40:3611-3739",
+            "rank": 13,
+            "score": 36.15671780984247
+          },
+          {
+            "chunk_id": "library/datetime#datetime-objects:200-40:159-348",
+            "rank": 14,
+            "score": 36.03893074392499
+          },
+          {
+            "chunk_id": "library/datetime#datetime-objects:200-40:3813-3962",
+            "rank": 15,
+            "score": 35.81876742427644
+          },
+          {
+            "chunk_id": "library/datetime#tzinfo-objects:200-40:3795-3932",
+            "rank": 16,
+            "score": 35.76878388952746
+          },
+          {
+            "chunk_id": "library/datetime#datetime-objects:200-40:3922-4061",
+            "rank": 17,
+            "score": 35.693682647074944
+          },
+          {
+            "chunk_id": "library/datetime#datetime-objects:200-40:457-644",
+            "rank": 18,
+            "score": 35.1765016373952
+          },
+          {
+            "chunk_id": "library/datetime#datetime-objects:200-40:4937-5125",
+            "rank": 19,
+            "score": 34.859682806684496
+          },
+          {
+            "chunk_id": "library/datetime#tzinfo-objects:200-40:0-192",
+            "rank": 20,
+            "score": 34.41252290164211
+          }
+        ],
+        "dense": [
+          {
+            "chunk_id": "library/datetime#datetime-objects:200-40:2636-2764",
+            "rank": 1,
+            "score": 0.6439107656478882
+          },
+          {
+            "chunk_id": "library/datetime#tzinfo-objects:200-40:4181-4283",
+            "rank": 2,
+            "score": 0.6211819052696228
+          },
+          {
+            "chunk_id": "library/datetime#datetime-objects:200-40:3552-3735",
+            "rank": 3,
+            "score": 0.61118483543396
+          },
+          {
+            "chunk_id": "library/datetime#datetime-objects:200-40:3695-3853",
+            "rank": 4,
+            "score": 0.6108957529067993
+          },
+          {
+            "chunk_id": "library/datetime#tzinfo-objects:200-40:4243-4439",
+            "rank": 5,
+            "score": 0.6051913499832153
+          },
+          {
+            "chunk_id": "library/datetime#tzinfo-objects:200-40:4399-4586",
+            "rank": 6,
+            "score": 0.6038778424263
+          },
+          {
+            "chunk_id": "library/datetime#tzinfo-objects:200-40:1978-2176",
+            "rank": 7,
+            "score": 0.5851665139198303
+          },
+          {
+            "chunk_id": "library/datetime#time-objects:200-40:290-464",
+            "rank": 8,
+            "score": 0.5707195997238159
+          },
+          {
+            "chunk_id": "library/datetime#time-objects:200-40:1148-1337",
+            "rank": 9,
+            "score": 0.5562900900840759
+          },
+          {
+            "chunk_id": "library/datetime#datetime-objects:200-40:3813-3962",
+            "rank": 10,
+            "score": 0.5312526226043701
+          },
+          {
+            "chunk_id": "library/datetime#tzinfo-objects:200-40:525-721",
+            "rank": 11,
+            "score": 0.5224400162696838
+          },
+          {
+            "chunk_id": "library/datetime#datetime-objects:200-40:3922-4061",
+            "rank": 12,
+            "score": 0.5200873017311096
+          },
+          {
+            "chunk_id": "library/datetime#datetime-objects:200-40:932-1132",
+            "rank": 13,
+            "score": 0.5156496167182922
+          },
+          {
+            "chunk_id": "library/datetime#datetime-objects:200-40:3238-3436",
+            "rank": 14,
+            "score": 0.512868344783783
+          },
+          {
+            "chunk_id": "library/datetime#tzinfo-objects:200-40:4052-4221",
+            "rank": 15,
+            "score": 0.5052981376647949
+          },
+          {
+            "chunk_id": "library/datetime#timezone-objects:200-40:153-283",
+            "rank": 16,
+            "score": 0.4997631013393402
+          },
+          {
+            "chunk_id": "library/datetime#technical-detail:200-40:676-812",
+            "rank": 17,
+            "score": 0.49894919991493225
+          },
+          {
+            "chunk_id": "library/datetime#tzinfo-objects:200-40:2136-2334",
+            "rank": 18,
+            "score": 0.49846622347831726
+          },
+          {
+            "chunk_id": "library/datetime#tzinfo-objects:200-40:3795-3932",
+            "rank": 19,
+            "score": 0.49523472785949707
+          },
+          {
+            "chunk_id": "library/datetime#datetime-objects:200-40:2484-2676",
+            "rank": 20,
+            "score": 0.4945318102836609
+          }
+        ]
+      }
+    },
+    {
+      "query": "What does ZipFile.testzip return if it finds a bad archive member, and what if all checks pass?",
+      "results": [
+        {
+          "chunk_id": "library/zipfile#zipfile-objects:200-40:2383-2492",
+          "doc_id": "library/zipfile",
+          "document_title": "zipfile — Work with ZIP archives",
+          "documentation_version": "3.12.8",
+          "source_url": "https://docs.python.org/release/3.12.8/library/zipfile.html",
+          "heading_path": [
+            "zipfile — Work with ZIP archives",
+            "ZipFile Objects"
+          ],
+          "section_title": "ZipFile Objects",
+          "section_anchor": "zipfile-objects",
+          "section_index": 1,
+          "block_start": 62,
+          "block_end": 66,
+          "source_anchors": [
+            "zipfile.ZipFile.read",
+            "zipfile.ZipFile.testzip"
+          ],
+          "char_start": 9039,
+          "char_end": 9425,
+          "token_start": 2383,
+          "token_end": 2492,
+          "text": "3.6: Calling read() on a closed ZipFile will raise a ValueError. Previously, a RuntimeError was raised.\n\nZipFile.testzip()\n\nRead all the files in the archive and check their CRC’s and file headers. Return the name of the first bad file, or else return None.\n\nChanged in version 3.6: Calling testzip() on a closed ZipFile will raise a ValueError. Previously, a RuntimeError was raised.\n\n",
+          "token_count": 109,
+          "embedding_token_count": 115,
+          "rank": 1,
+          "score": 0.03278688524590164,
+          "components": {
+            "bm25": {
+              "rank": 1,
+              "score": 51.777710123871465
+            },
+            "dense": {
+              "rank": 1,
+              "score": 0.726101279258728
+            }
+          }
+        },
+        {
+          "chunk_id": "library/zipfile#zipfile-objects:200-40:2452-2626",
+          "doc_id": "library/zipfile",
+          "document_title": "zipfile — Work with ZIP archives",
+          "documentation_version": "3.12.8",
+          "source_url": "https://docs.python.org/release/3.12.8/library/zipfile.html",
+          "heading_path": [
+            "zipfile — Work with ZIP archives",
+            "ZipFile Objects"
+          ],
+          "section_title": "ZipFile Objects",
+          "section_anchor": "zipfile-objects",
+          "section_index": 1,
+          "block_start": 64,
+          "block_end": 69,
+          "source_anchors": [
+            "zipfile.ZipFile.testzip",
+            "zipfile.ZipFile.write"
+          ],
+          "char_start": 9279,
+          "char_end": 9945,
+          "token_start": 2452,
+          "token_end": 2626,
+          "text": "else return None.\n\nChanged in version 3.6: Calling testzip() on a closed ZipFile will raise a ValueError. Previously, a RuntimeError was raised.\n\nZipFile.write(filename, arcname=None, compress_type=None, compresslevel=None)\n\nWrite the file named filename to the archive, giving it the archive name arcname (by default, this will be the same as filename, but without a drive letter and with leading path separators removed). If given, compress_type overrides the value given for the compression parameter to the constructor for the new entry. Similarly, compresslevel will override the constructor if given. The archive must be open with mode 'w', 'x' or 'a'.\n\nNote\n\n",
+          "token_count": 174,
+          "embedding_token_count": 180,
+          "rank": 2,
+          "score": 0.031754032258064516,
+          "components": {
+            "bm25": {
+              "rank": 2,
+              "score": 42.03344303843728
+            },
+            "dense": {
+              "rank": 4,
+              "score": 0.6201982498168945
+            }
+          }
+        },
+        {
+          "chunk_id": "library/zipfile#zipfile-objects:200-40:2277-2423",
+          "doc_id": "library/zipfile",
+          "document_title": "zipfile — Work with ZIP archives",
+          "documentation_version": "3.12.8",
+          "source_url": "https://docs.python.org/release/3.12.8/library/zipfile.html",
+          "heading_path": [
+            "zipfile — Work with ZIP archives",
+            "ZipFile Objects"
+          ],
+          "section_title": "ZipFile Objects",
+          "section_anchor": "zipfile-objects",
+          "section_index": 1,
+          "block_start": 61,
+          "block_end": 64,
+          "source_anchors": [
+            "zipfile.ZipFile.read",
+            "zipfile.ZipFile.testzip"
+          ],
+          "char_start": 8627,
+          "char_end": 9163,
+          "token_start": 2277,
+          "token_end": 2423,
+          "text": "read or append. pwd is the password used for encrypted files as a bytes object and, if specified, overrides the default password set with setpassword(). Calling read() on a ZipFile that uses a compression method other than ZIP_STORED, ZIP_DEFLATED, ZIP_BZIP2 or ZIP_LZMA will raise a NotImplementedError. An error will also be raised if the corresponding compression module is not available.\n\nChanged in version 3.6: Calling read() on a closed ZipFile will raise a ValueError. Previously, a RuntimeError was raised.\n\nZipFile.testzip()\n\n",
+          "token_count": 146,
+          "embedding_token_count": 152,
+          "rank": 3,
+          "score": 0.031746031746031744,
+          "components": {
+            "bm25": {
+              "rank": 3,
+              "score": 38.26085218298131
+            },
+            "dense": {
+              "rank": 3,
+              "score": 0.6237144470214844
+            }
+          }
+        },
+        {
+          "chunk_id": "library/zipfile#zipfile-objects:200-40:1003-1177",
+          "doc_id": "library/zipfile",
+          "document_title": "zipfile — Work with ZIP archives",
+          "documentation_version": "3.12.8",
+          "source_url": "https://docs.python.org/release/3.12.8/library/zipfile.html",
+          "heading_path": [
+            "zipfile — Work with ZIP archives",
+            "ZipFile Objects"
+          ],
+          "section_title": "ZipFile Objects",
+          "section_anchor": "zipfile-objects",
+          "section_index": 1,
+          "block_start": 21,
+          "block_end": 31,
+          "source_anchors": [
+            "zipfile.ZipFile",
+            "zipfile.ZipFile.close",
+            "zipfile.ZipFile.getinfo",
+            "zipfile.ZipFile.infolist",
+            "zipfile.ZipFile.namelist"
+          ],
+          "char_start": 3839,
+          "char_end": 4589,
+          "token_start": 1003,
+          "token_end": 1177,
+          "text": "parameter.\n\nChanged in version 3.11: Added support for specifying member name encoding for reading metadata in the zipfile’s directory and file headers.\n\nZipFile.close()\n\nClose the archive file. You must call close() before exiting your program or essential records will not be written.\n\nZipFile.getinfo(name)\n\nReturn a ZipInfo object with information about the archive member name. Calling getinfo() for a name not currently contained in the archive will raise a KeyError.\n\nZipFile.infolist()\n\nReturn a list containing a ZipInfo object for each member of the archive. The objects are in the same order as their entries in the actual ZIP file on disk if an existing archive was opened.\n\nZipFile.namelist()\n\nReturn a list of archive members by name.\n\n",
+          "token_count": 174,
+          "embedding_token_count": 180,
+          "rank": 4,
+          "score": 0.030776515151515152,
+          "components": {
+            "bm25": {
+              "rank": 4,
+              "score": 32.27490414727936
+            },
+            "dense": {
+              "rank": 6,
+              "score": 0.5957396626472473
+            }
+          }
+        },
+        {
+          "chunk_id": "library/zipfile#zipfile-objects:200-40:142-318",
+          "doc_id": "library/zipfile",
+          "document_title": "zipfile — Work with ZIP archives",
+          "documentation_version": "3.12.8",
+          "source_url": "https://docs.python.org/release/3.12.8/library/zipfile.html",
+          "heading_path": [
+            "zipfile — Work with ZIP archives",
+            "ZipFile Objects"
+          ],
+          "section_title": "ZipFile Objects",
+          "section_anchor": "zipfile-objects",
+          "section_index": 1,
+          "block_start": 2,
+          "block_end": 4,
+          "source_anchors": [
+            "zipfile.ZipFile"
+          ],
+          "char_start": 460,
+          "char_end": 1107,
+          "token_start": 142,
+          "token_end": 318,
+          "text": "file refers to an existing file, a FileExistsError will be raised. If mode is 'a' and file refers to an existing ZIP file, then additional files are added to it. If file does not refer to a ZIP file, then a new ZIP archive is appended to the file. This is meant for adding a ZIP archive to another file (such as python.exe). If mode is 'a' and the file does not exist at all, it is created. If mode is 'r' or 'a', the file should be seekable.\n\ncompression is the ZIP compression method to use when writing the archive, and should be ZIP_STORED, ZIP_DEFLATED, ZIP_BZIP2 or ZIP_LZMA; unrecognized values will cause NotImplementedError to be raised. ",
+          "token_count": 176,
+          "embedding_token_count": 182,
+          "rank": 5,
+          "score": 0.030536130536130537,
+          "components": {
+            "bm25": {
+              "rank": 6,
+              "score": 30.448194616285356
+            },
+            "dense": {
+              "rank": 5,
+              "score": 0.6144692301750183
+            }
+          }
+        }
+      ],
+      "question_id": "dev-002",
+      "candidates": {
+        "bm25": [
+          {
+            "chunk_id": "library/zipfile#zipfile-objects:200-40:2383-2492",
+            "rank": 1,
+            "score": 51.777710123871465
+          },
+          {
+            "chunk_id": "library/zipfile#zipfile-objects:200-40:2452-2626",
+            "rank": 2,
+            "score": 42.03344303843728
+          },
+          {
+            "chunk_id": "library/zipfile#zipfile-objects:200-40:2277-2423",
+            "rank": 3,
+            "score": 38.26085218298131
+          },
+          {
+            "chunk_id": "library/zipfile#zipfile-objects:200-40:1003-1177",
+            "rank": 4,
+            "score": 32.27490414727936
+          },
+          {
+            "chunk_id": "library/zipfile#zipinfo-objects:200-40:295-489",
+            "rank": 5,
+            "score": 31.649874746300096
+          },
+          {
+            "chunk_id": "library/zipfile#zipfile-objects:200-40:142-318",
+            "rank": 6,
+            "score": 30.448194616285356
+          },
+          {
+            "chunk_id": "library/zipfile#zipfile-objects:200-40:1137-1295",
+            "rank": 7,
+            "score": 30.178481067427686
+          },
+          {
+            "chunk_id": "library/zipfile#zipfile-objects:200-40:3109-3303",
+            "rank": 8,
+            "score": 27.99978650337853
+          },
+          {
+            "chunk_id": "library/zipfile#pyzipfile-objects:200-40:140-318",
+            "rank": 9,
+            "score": 27.919022481673178
+          },
+          {
+            "chunk_id": "library/zipfile#zipfile-objects:200-40:2843-3012",
+            "rank": 10,
+            "score": 27.296796035395534
+          },
+          {
+            "chunk_id": "library/zipfile#zipfile-objects:200-40:2972-3149",
+            "rank": 11,
+            "score": 27.200216384597063
+          },
+          {
+            "chunk_id": "library/zipfile#zipfile-objects:200-40:2586-2745",
+            "rank": 12,
+            "score": 27.099287887594233
+          },
+          {
+            "chunk_id": "library/zipfile#zipinfo-objects:200-40:0-180",
+            "rank": 13,
+            "score": 26.710306818261945
+          },
+          {
+            "chunk_id": "library/zipfile#module-zipfile:200-40:432-617",
+            "rank": 14,
+            "score": 26.430450324515736
+          },
+          {
+            "chunk_id": "library/exceptions#concrete-exceptions:200-40:2386-2500",
+            "rank": 15,
+            "score": 25.912791167595113
+          },
+          {
+            "chunk_id": "library/zipfile#zipfile-objects:200-40:2170-2317",
+            "rank": 16,
+            "score": 25.72522826241145
+          },
+          {
+            "chunk_id": "library/zipfile#command-line-interface:200-40:0-162",
+            "rank": 17,
+            "score": 24.83606293645339
+          },
+          {
+            "chunk_id": "library/zipfile#pyzipfile-objects:200-40:278-478",
+            "rank": 18,
+            "score": 24.422800017637336
+          },
+          {
+            "chunk_id": "library/zipfile#zipinfo-objects:200-40:140-335",
+            "rank": 19,
+            "score": 24.212976270017705
+          },
+          {
+            "chunk_id": "library/exceptions#concrete-exceptions:200-40:2289-2426",
+            "rank": 20,
+            "score": 23.934995620429003
+          }
+        ],
+        "dense": [
+          {
+            "chunk_id": "library/zipfile#zipfile-objects:200-40:2383-2492",
+            "rank": 1,
+            "score": 0.726101279258728
+          },
+          {
+            "chunk_id": "library/zipfile#zipfile-objects:200-40:1660-1788",
+            "rank": 2,
+            "score": 0.6625572443008423
+          },
+          {
+            "chunk_id": "library/zipfile#zipfile-objects:200-40:2277-2423",
+            "rank": 3,
+            "score": 0.6237144470214844
+          },
+          {
+            "chunk_id": "library/zipfile#zipfile-objects:200-40:2452-2626",
+            "rank": 4,
+            "score": 0.6201982498168945
+          },
+          {
+            "chunk_id": "library/zipfile#zipfile-objects:200-40:142-318",
+            "rank": 5,
+            "score": 0.6144692301750183
+          },
+          {
+            "chunk_id": "library/zipfile#zipfile-objects:200-40:1003-1177",
+            "rank": 6,
+            "score": 0.5957396626472473
+          },
+          {
+            "chunk_id": "library/zipfile#zipfile-objects:200-40:2016-2210",
+            "rank": 7,
+            "score": 0.5882661938667297
+          },
+          {
+            "chunk_id": "library/zipfile#zipinfo-objects:200-40:295-489",
+            "rank": 8,
+            "score": 0.5819985866546631
+          },
+          {
+            "chunk_id": "library/zipfile#module-zipfile:200-40:149-329",
+            "rank": 9,
+            "score": 0.5650151371955872
+          },
+          {
+            "chunk_id": "library/zipfile#zipfile-objects:200-40:1137-1295",
+            "rank": 10,
+            "score": 0.5611234903335571
+          },
+          {
+            "chunk_id": "library/zipfile#zipfile-objects:200-40:278-429",
+            "rank": 11,
+            "score": 0.5580767393112183
+          },
+          {
+            "chunk_id": "library/zipfile#zipfile-objects:200-40:1886-2056",
+            "rank": 12,
+            "score": 0.5544193983078003
+          },
+          {
+            "chunk_id": "library/zipfile#zipfile-objects:200-40:389-574",
+            "rank": 13,
+            "score": 0.553692638874054
+          },
+          {
+            "chunk_id": "library/zipfile#zipfile-objects:200-40:2170-2317",
+            "rank": 14,
+            "score": 0.5525912046432495
+          },
+          {
+            "chunk_id": "library/zipfile#module-zipfile:200-40:0-189",
+            "rank": 15,
+            "score": 0.5518752336502075
+          },
+          {
+            "chunk_id": "library/zipfile#zipfile-objects:200-40:0-182",
+            "rank": 16,
+            "score": 0.5517420768737793
+          },
+          {
+            "chunk_id": "library/zipfile#zipfile-objects:200-40:2843-3012",
+            "rank": 17,
+            "score": 0.550279974937439
+          },
+          {
+            "chunk_id": "library/zipfile#decompression-pitfalls:200-40:0-17",
+            "rank": 18,
+            "score": 0.5494179725646973
+          },
+          {
+            "chunk_id": "library/zipfile#from-file-itself:200-40:0-30",
+            "rank": 19,
+            "score": 0.5491527318954468
+          },
+          {
+            "chunk_id": "library/zipfile#module-zipfile:200-40:432-617",
+            "rank": 20,
+            "score": 0.544796884059906
+          }
+        ]
+      }
+    }
+  ],
+  "candidate_depth": 20,
+  "c": 60,
+  "chunks_sha256": "ad2ade7dbd8a6b017cff08bd8f66c6ad8938bf2ba8be5a75a512e1830b9ebd41",
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "embedding_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "dev_sha256": "467c043fb2825ac6fa2b39c2650f2373d0aec5fb5a579e49110d792f64dc30b9"
+}

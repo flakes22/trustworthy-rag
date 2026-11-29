@@ -1,0 +1,178 @@
+{
+  "question_id": "eval-037",
+  "question": "A dataclass field holds a custom object that is neither a dataclass nor a dict, list or tuple. When asdict processes it, which copying operation is used, and how should its __deepcopy__ delegate copying a child object?",
+  "question_type": "multi_document",
+  "answerable": true,
+  "expected_answer": "asdict uses copy.deepcopy on that field. Inside __deepcopy__, call deepcopy(child, memo) with the same memo dictionary that the method received.",
+  "required_evidence_groups": [
+    {
+      "group_id": "g1",
+      "answer_point": "asdict deep-copies other objects.",
+      "passages": [
+        {
+          "passage_id": "library/dataclasses#module-contents@11736-11997",
+          "doc_id": "library/dataclasses",
+          "section_anchor": "module-contents",
+          "char_start": 11736,
+          "char_end": 11997,
+          "text": "Converts the dataclass obj to a dict (by using the factory function dict_factory). Each dataclass is converted to a dict of its fields, as name: value pairs. dataclasses, dicts, lists, and tuples are recursed into. Other objects are copied with copy.deepcopy().",
+          "source_url": "https://docs.python.org/release/3.12.8/library/dataclasses.html#dataclasses.asdict",
+          "matching_chunk_ids": [
+            "library/dataclasses#module-contents:160-32:3048-3166"
+          ]
+        }
+      ]
+    },
+    {
+      "group_id": "g2",
+      "answer_point": "The custom copy implementation passes its memo to the recursive copy.",
+      "passages": [
+        {
+          "passage_id": "library/copy#module-copy@2581-2779",
+          "doc_id": "library/copy",
+          "section_anchor": "module-copy",
+          "char_start": 2581,
+          "char_end": 2779,
+          "text": "If the __deepcopy__() implementation needs to make a deep copy of a component, it should call the deepcopy() function with the component as first argument and the memo dictionary as second argument.",
+          "source_url": "https://docs.python.org/release/3.12.8/library/copy.html#module-copy",
+          "matching_chunk_ids": [
+            "library/copy#module-copy:160-32:440-591"
+          ]
+        }
+      ]
+    }
+  ],
+  "supporting_doc_ids": [
+    "library/copy",
+    "library/dataclasses"
+  ],
+  "review_status": "AI-assisted; pending manual verification",
+  "necessity_check": [
+    {
+      "doc_id": "library/dataclasses",
+      "supplies": "g1",
+      "missing_if_used_alone": "The custom copy implementation passes its memo to the recursive copy.",
+      "api_probe": "asdict"
+    },
+    {
+      "doc_id": "library/copy",
+      "supplies": "g2",
+      "missing_if_used_alone": "asdict deep-copies other objects.",
+      "api_probe": "__deepcopy__"
+    }
+  ],
+  "status": "abstained",
+  "answer": "The available documents do not contain sufficient information to answer this question.",
+  "claims": [],
+  "abstention_reason": "Missing information about the copying operation used when a dataclass field holds a custom object that is neither a dataclass nor a dict, list or tuple.",
+  "generation": {
+    "provider": "ollama",
+    "requested_model": "llama3.2:3b",
+    "returned_model": "llama3.2:3b",
+    "temperature": 0,
+    "seed": 42,
+    "timeout_seconds": 60,
+    "attempts": 2
+  },
+  "abstention_origin": "model",
+  "gate_threshold": null,
+  "gate_score": null,
+  "sources": [
+    {
+      "chunk_id": "library/dataclasses#module-contents:160-32:3309-3436",
+      "document_title": "dataclasses — Data Classes",
+      "section_title": "Module contents",
+      "source_url": "https://docs.python.org/release/3.12.8/library/dataclasses.html#module-contents",
+      "text": ", field.name) for field in fields(obj)}\n\nasdict() raises TypeError if obj is not a dataclass instance.\n\ndataclasses.astuple(obj, *, tuple_factory=tuple)\n\nConverts the dataclass obj to a tuple (by using the factory function tuple_factory). Each dataclass is converted to a tuple of its field values. dataclasses, dicts, lists, and tuples are recursed into. Other objects are copied with copy.deepcopy().\n\nContinuing from the previous example:\n\nassert ",
+      "rank": 1,
+      "score": 64.93763398582553,
+      "components": null
+    },
+    {
+      "chunk_id": "library/dataclasses#module-contents:160-32:4203-4354",
+      "document_title": "dataclasses — Data Classes",
+      "section_title": "Module contents",
+      "source_url": "https://docs.python.org/release/3.12.8/library/dataclasses.html#module-contents",
+      "text": "are used, it might be wise to have alternate class constructors, or perhaps a custom replace() (or similarly named) method which handles instance copying.\n\ndataclasses.is_dataclass(obj)\n\nReturn True if its parameter is a dataclass (including subclasses of a dataclass) or an instance of one, otherwise return False.\n\nIf you need to know if a class is an instance of a dataclass (and not a dataclass itself), then add a further check for not isinstance(obj, type):\n\ndef is_dataclass_instance(obj):\n    return is_dataclass(obj) and not isinstance(obj, type)\n\ndataclasses.MISSING\n\n",
+      "rank": 2,
+      "score": 63.012463608157155,
+      "components": null
+    },
+    {
+      "chunk_id": "library/dataclasses#module-contents:160-32:3048-3166",
+      "document_title": "dataclasses — Data Classes",
+      "section_title": "Module contents",
+      "source_url": "https://docs.python.org/release/3.12.8/library/dataclasses.html#module-contents",
+      "text": "pseudo-fields which are ClassVar or InitVar.\n\ndataclasses.asdict(obj, *, dict_factory=dict)\n\nConverts the dataclass obj to a dict (by using the factory function dict_factory). Each dataclass is converted to a dict of its fields, as name: value pairs. dataclasses, dicts, lists, and tuples are recursed into. Other objects are copied with copy.deepcopy().\n\nExample of using asdict() on nested dataclasses:\n\n",
+      "rank": 3,
+      "score": 58.76550584992241,
+      "components": null
+    }
+  ],
+  "latency_seconds": 42.23036600699925,
+  "attempts": [
+    {
+      "payload": {
+        "question": "A dataclass field holds a custom object that is neither a dataclass nor a dict, list or tuple. When asdict processes it, which copying operation is used, and how should its __deepcopy__ delegate copying a child object?",
+        "evidence": [
+          {
+            "chunk_id": "library/dataclasses#module-contents:160-32:3309-3436",
+            "document_title": "dataclasses — Data Classes",
+            "section_title": "Module contents",
+            "source_url": "https://docs.python.org/release/3.12.8/library/dataclasses.html#module-contents",
+            "text": ", field.name) for field in fields(obj)}\n\nasdict() raises TypeError if obj is not a dataclass instance.\n\ndataclasses.astuple(obj, *, tuple_factory=tuple)\n\nConverts the dataclass obj to a tuple (by using the factory function tuple_factory). Each dataclass is converted to a tuple of its field values. dataclasses, dicts, lists, and tuples are recursed into. Other objects are copied with copy.deepcopy().\n\nContinuing from the previous example:\n\nassert "
+          },
+          {
+            "chunk_id": "library/dataclasses#module-contents:160-32:4203-4354",
+            "document_title": "dataclasses — Data Classes",
+            "section_title": "Module contents",
+            "source_url": "https://docs.python.org/release/3.12.8/library/dataclasses.html#module-contents",
+            "text": "are used, it might be wise to have alternate class constructors, or perhaps a custom replace() (or similarly named) method which handles instance copying.\n\ndataclasses.is_dataclass(obj)\n\nReturn True if its parameter is a dataclass (including subclasses of a dataclass) or an instance of one, otherwise return False.\n\nIf you need to know if a class is an instance of a dataclass (and not a dataclass itself), then add a further check for not isinstance(obj, type):\n\ndef is_dataclass_instance(obj):\n    return is_dataclass(obj) and not isinstance(obj, type)\n\ndataclasses.MISSING\n\n"
+          },
+          {
+            "chunk_id": "library/dataclasses#module-contents:160-32:3048-3166",
+            "document_title": "dataclasses — Data Classes",
+            "section_title": "Module contents",
+            "source_url": "https://docs.python.org/release/3.12.8/library/dataclasses.html#module-contents",
+            "text": "pseudo-fields which are ClassVar or InitVar.\n\ndataclasses.asdict(obj, *, dict_factory=dict)\n\nConverts the dataclass obj to a dict (by using the factory function dict_factory). Each dataclass is converted to a dict of its fields, as name: value pairs. dataclasses, dicts, lists, and tuples are recursed into. Other objects are copied with copy.deepcopy().\n\nExample of using asdict() on nested dataclasses:\n\n"
+          }
+        ]
+      },
+      "raw": "{\"status\": \"answered\", \"answer\": \"When asdict processes a dataclass field holding a custom object that is neither a dataclass nor a dict, list or tuple, it uses the copying operation copy.deepcopy().\", \"claims\": [\n  {\"text\": \"copying operation used\", \"citation_ids\": [\"library/dataclasses#module-contents:160-32:3309-3436\"]},\n  {\"text\": \"other objects are copied with copy.deepcopy()\", \"citation_ids\": [\"library/dataclasses#module-contents:160-32:3048-3166\"]}\n]}",
+      "returned_model": "llama3.2:3b"
+    },
+    {
+      "payload": {
+        "question": "A dataclass field holds a custom object that is neither a dataclass nor a dict, list or tuple. When asdict processes it, which copying operation is used, and how should its __deepcopy__ delegate copying a child object?",
+        "evidence": [
+          {
+            "chunk_id": "library/dataclasses#module-contents:160-32:3309-3436",
+            "document_title": "dataclasses — Data Classes",
+            "section_title": "Module contents",
+            "source_url": "https://docs.python.org/release/3.12.8/library/dataclasses.html#module-contents",
+            "text": ", field.name) for field in fields(obj)}\n\nasdict() raises TypeError if obj is not a dataclass instance.\n\ndataclasses.astuple(obj, *, tuple_factory=tuple)\n\nConverts the dataclass obj to a tuple (by using the factory function tuple_factory). Each dataclass is converted to a tuple of its field values. dataclasses, dicts, lists, and tuples are recursed into. Other objects are copied with copy.deepcopy().\n\nContinuing from the previous example:\n\nassert "
+          },
+          {
+            "chunk_id": "library/dataclasses#module-contents:160-32:4203-4354",
+            "document_title": "dataclasses — Data Classes",
+            "section_title": "Module contents",
+            "source_url": "https://docs.python.org/release/3.12.8/library/dataclasses.html#module-contents",
+            "text": "are used, it might be wise to have alternate class constructors, or perhaps a custom replace() (or similarly named) method which handles instance copying.\n\ndataclasses.is_dataclass(obj)\n\nReturn True if its parameter is a dataclass (including subclasses of a dataclass) or an instance of one, otherwise return False.\n\nIf you need to know if a class is an instance of a dataclass (and not a dataclass itself), then add a further check for not isinstance(obj, type):\n\ndef is_dataclass_instance(obj):\n    return is_dataclass(obj) and not isinstance(obj, type)\n\ndataclasses.MISSING\n\n"
+          },
+          {
+            "chunk_id": "library/dataclasses#module-contents:160-32:3048-3166",
+            "document_title": "dataclasses — Data Classes",
+            "section_title": "Module contents",
+            "source_url": "https://docs.python.org/release/3.12.8/library/dataclasses.html#module-contents",
+            "text": "pseudo-fields which are ClassVar or InitVar.\n\ndataclasses.asdict(obj, *, dict_factory=dict)\n\nConverts the dataclass obj to a dict (by using the factory function dict_factory). Each dataclass is converted to a dict of its fields, as name: value pairs. dataclasses, dicts, lists, and tuples are recursed into. Other objects are copied with copy.deepcopy().\n\nExample of using asdict() on nested dataclasses:\n\n"
+          }
+        ],
+        "correction": "Answer must consist of complete cited sentences"
+      },
+      "raw": "{\"status\": \"abstained\", \"answer\": \"\", \"claims\": [], \"abstention_reason\": \"Missing information about the copying operation used when a dataclass field holds a custom object that is neither a dataclass nor a dict, list or tuple.\"}",
+      "returned_model": "llama3.2:3b"
+    }
+  ],
+  "cited_chunk_ids": [],
+  "citation_validation": "not_applicable"
+}

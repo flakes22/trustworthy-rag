@@ -1,0 +1,580 @@
+{
+  "retriever": "rank_bm25.BM25Okapi",
+  "library_version": "0.2.2",
+  "parameters": {
+    "k1": 1.5,
+    "b": 0.75,
+    "epsilon": 0.25
+  },
+  "chunks_indexed": 3228,
+  "chunks_sha256": "ad2ade7dbd8a6b017cff08bd8f66c6ad8938bf2ba8be5a75a512e1830b9ebd41",
+  "top_k": 3,
+  "queries": [
+    {
+      "query": "list.append",
+      "results": [
+        {
+          "chunk_id": "library/collections#defaultdict-examples:200-40:114-265",
+          "doc_id": "library/collections",
+          "document_title": "collections — Container datatypes",
+          "documentation_version": "3.12.8",
+          "source_url": "https://docs.python.org/release/3.12.8/library/collections.html",
+          "heading_path": [
+            "collections — Container datatypes",
+            "defaultdict objects",
+            "defaultdict Examples"
+          ],
+          "section_title": "defaultdict Examples",
+          "section_anchor": "defaultdict-examples",
+          "section_index": 7,
+          "block_start": 1,
+          "block_end": 3,
+          "source_anchors": [
+            "defaultdict-examples"
+          ],
+          "char_start": 275,
+          "char_end": 845,
+          "token_start": 114,
+          "token_end": 265,
+          "text": ".items())\n[('blue', [2, 4]), ('red', [1]), ('yellow', [1, 3])]\n\nWhen each key is encountered for the first time, it is not already in the mapping; so an entry is automatically created using the default_factory function which returns an empty list. The list.append() operation then attaches the value to the new list. When keys are encountered again, the look-up proceeds normally (returning the list for that key) and the list.append() operation adds another value to the list. This technique is simpler and faster than an equivalent technique using dict.setdefault():\n\n",
+          "token_count": 151,
+          "embedding_token_count": 156,
+          "rank": 1,
+          "score": 18.104324537131053
+        },
+        {
+          "chunk_id": "library/collections#defaultdict-examples:200-40:225-378",
+          "doc_id": "library/collections",
+          "document_title": "collections — Container datatypes",
+          "documentation_version": "3.12.8",
+          "source_url": "https://docs.python.org/release/3.12.8/library/collections.html",
+          "heading_path": [
+            "collections — Container datatypes",
+            "defaultdict objects",
+            "defaultdict Examples"
+          ],
+          "section_title": "defaultdict Examples",
+          "section_anchor": "defaultdict-examples",
+          "section_index": 7,
+          "block_start": 2,
+          "block_end": 5,
+          "source_anchors": [
+            "defaultdict-examples"
+          ],
+          "char_start": 679,
+          "char_end": 1116,
+          "token_start": 225,
+          "token_end": 378,
+          "text": "that key) and the list.append() operation adds another value to the list. This technique is simpler and faster than an equivalent technique using dict.setdefault():\n\n>>> d = {}\n>>> for k, v in s:\n...     d.setdefault(k, []).append(v)\n...\n>>> sorted(d.items())\n[('blue', [2, 4]), ('red', [1]), ('yellow', [1, 3])]\n\nSetting the default_factory to int makes the defaultdict useful for counting (like a bag or multiset in other languages):\n\n",
+          "token_count": 153,
+          "embedding_token_count": 158,
+          "rank": 2,
+          "score": 15.81257703423191
+        },
+        {
+          "chunk_id": "tutorial/datastructures#using-lists-as-stacks:200-40:0-179",
+          "doc_id": "tutorial/datastructures",
+          "document_title": "5. Data Structures",
+          "documentation_version": "3.12.8",
+          "source_url": "https://docs.python.org/release/3.12.8/tutorial/datastructures.html",
+          "heading_path": [
+            "5. Data Structures",
+            "5.1. More on Lists",
+            "5.1.1. Using Lists as Stacks"
+          ],
+          "section_title": "5.1.1. Using Lists as Stacks",
+          "section_anchor": "using-lists-as-stacks",
+          "section_index": 2,
+          "block_start": 0,
+          "block_end": 2,
+          "source_anchors": [
+            "using-lists-as-stacks"
+          ],
+          "char_start": 0,
+          "char_end": 490,
+          "token_start": 0,
+          "token_end": 179,
+          "text": "The list methods make it very easy to use a list as a stack, where the last element added is the first element retrieved (“last-in, first-out”). To add an item to the top of the stack, use ~list.append(). To retrieve an item from the top of the stack, use ~list.pop() without an explicit index. For example:\n\n>>> stack = [3, 4, 5]\n>>> stack.append(6)\n>>> stack.append(7)\n>>> stack\n[3, 4, 5, 6, 7]\n>>> stack.pop()\n7\n>>> stack\n[3, 4, 5, 6]\n>>> stack.pop()\n6\n>>> stack.pop()\n5\n>>> stack\n[3, 4]",
+          "token_count": 179,
+          "embedding_token_count": 191,
+          "rank": 3,
+          "score": 15.59052797675786
+        }
+      ]
+    },
+    {
+      "query": "pathlib.Path.read_text",
+      "results": [
+        {
+          "chunk_id": "library/pathlib#reading-and-writing-files:200-40:0-199",
+          "doc_id": "library/pathlib",
+          "document_title": "pathlib — Object-oriented filesystem paths",
+          "documentation_version": "3.12.8",
+          "source_url": "https://docs.python.org/release/3.12.8/library/pathlib.html",
+          "heading_path": [
+            "pathlib — Object-oriented filesystem paths",
+            "Concrete paths",
+            "Reading and writing files"
+          ],
+          "section_title": "Reading and writing files",
+          "section_anchor": "reading-and-writing-files",
+          "section_index": 10,
+          "block_start": 0,
+          "block_end": 7,
+          "source_anchors": [
+            "pathlib.Path.open",
+            "pathlib.Path.read_text"
+          ],
+          "char_start": 0,
+          "char_end": 575,
+          "token_start": 0,
+          "token_end": 199,
+          "text": "Path.open(mode='r', buffering=-1, encoding=None, errors=None, newline=None)\n\nOpen the file pointed to by the path, like the built-in open() function does:\n\n>>> p = Path('setup.py')\n>>> with p.open() as f:\n...     f.readline()\n...\n'#!/usr/bin/env python3\\n'\n\nPath.read_text(encoding=None, errors=None)\n\nReturn the decoded contents of the pointed-to file as a string:\n\n>>> p = Path('my_text_file')\n>>> p.write_text('Text file contents')\n18\n>>> p.read_text()\n'Text file contents'\n\nThe file is opened and then closed. The optional parameters have the same meaning as in open().\n\n",
+          "token_count": 199,
+          "embedding_token_count": 205,
+          "rank": 1,
+          "score": 47.91221011963734
+        },
+        {
+          "chunk_id": "library/pathlib#reading-and-writing-files:200-40:159-323",
+          "doc_id": "library/pathlib",
+          "document_title": "pathlib — Object-oriented filesystem paths",
+          "documentation_version": "3.12.8",
+          "source_url": "https://docs.python.org/release/3.12.8/library/pathlib.html",
+          "heading_path": [
+            "pathlib — Object-oriented filesystem paths",
+            "Concrete paths",
+            "Reading and writing files"
+          ],
+          "section_title": "Reading and writing files",
+          "section_anchor": "reading-and-writing-files",
+          "section_index": 10,
+          "block_start": 5,
+          "block_end": 14,
+          "source_anchors": [
+            "pathlib.Path.read_text",
+            "pathlib.Path.read_bytes",
+            "pathlib.Path.write_text"
+          ],
+          "char_start": 424,
+          "char_end": 974,
+          "token_start": 159,
+          "token_end": 323,
+          "text": "contents')\n18\n>>> p.read_text()\n'Text file contents'\n\nThe file is opened and then closed. The optional parameters have the same meaning as in open().\n\nAdded in version 3.5.\n\nPath.read_bytes()\n\nReturn the binary contents of the pointed-to file as a bytes object:\n\n>>> p = Path('my_binary_file')\n>>> p.write_bytes(b'Binary file contents')\n20\n>>> p.read_bytes()\nb'Binary file contents'\n\nAdded in version 3.5.\n\nPath.write_text(data, encoding=None, errors=None, newline=None)\n\nOpen the file pointed to in text mode, write data to it, and close the file:\n\n",
+          "token_count": 164,
+          "embedding_token_count": 170,
+          "rank": 2,
+          "score": 43.402480578929044
+        },
+        {
+          "chunk_id": "library/zipfile#path-objects:200-40:369-523",
+          "doc_id": "library/zipfile",
+          "document_title": "zipfile — Work with ZIP archives",
+          "documentation_version": "3.12.8",
+          "source_url": "https://docs.python.org/release/3.12.8/library/zipfile.html",
+          "heading_path": [
+            "zipfile — Work with ZIP archives",
+            "Path Objects"
+          ],
+          "section_title": "Path Objects",
+          "section_anchor": "path-objects",
+          "section_index": 2,
+          "block_start": 16,
+          "block_end": 30,
+          "source_anchors": [
+            "zipfile.Path.is_file",
+            "zipfile.Path.exists",
+            "zipfile.Path.suffix",
+            "zipfile.Path.stem",
+            "zipfile.Path.suffixes",
+            "zipfile.Path.read_text"
+          ],
+          "char_start": 1372,
+          "char_end": 2024,
+          "token_start": 369,
+          "token_end": 523,
+          "text": "if the current context references a file.\n\nPath.exists()\n\nReturn True if the current context references a file or directory in the zip file.\n\nPath.suffix\n\nThe file extension of the final component.\n\nAdded in version 3.11: Added Path.suffix property.\n\nPath.stem\n\nThe final path component, without its suffix.\n\nAdded in version 3.11: Added Path.stem property.\n\nPath.suffixes\n\nA list of the path’s file extensions.\n\nAdded in version 3.11: Added Path.suffixes property.\n\nPath.read_text(*, **)\n\nRead the current file as unicode text. Positional and keyword arguments are passed through to io.TextIOWrapper (except buffer, which is implied by the context).\n\n",
+          "token_count": 154,
+          "embedding_token_count": 158,
+          "rank": 3,
+          "score": 31.59394395903336
+        }
+      ]
+    },
+    {
+      "query": "__init__",
+      "results": [
+        {
+          "chunk_id": "library/dataclasses#post-init-processing:200-40:149-335",
+          "doc_id": "library/dataclasses",
+          "document_title": "dataclasses — Data Classes",
+          "documentation_version": "3.12.8",
+          "source_url": "https://docs.python.org/release/3.12.8/library/dataclasses.html",
+          "heading_path": [
+            "dataclasses — Data Classes",
+            "Post-init processing"
+          ],
+          "section_title": "Post-init processing",
+          "section_anchor": "post-init-processing",
+          "section_index": 2,
+          "block_start": 3,
+          "block_end": 6,
+          "source_anchors": [
+            "dataclasses.__post_init__",
+            "post-init-processing"
+          ],
+          "char_start": 504,
+          "char_end": 1081,
+          "token_start": 149,
+          "token_end": 335,
+          "text": ": float\n    b: float\n    c: float = field(init=False)\n\n    def __post_init__(self):\n        self.c = self.a + self.b\n\nThe __init__() method generated by @dataclass does not call base class __init__() methods. If the base class has an __init__() method that has to be called, it is common to call this method in a __post_init__() method:\n\nclass Rectangle:\n    def __init__(self, height, width):\n      self.height = height\n      self.width = width\n\n@dataclass\nclass Square(Rectangle):\n    side: float\n\n    def __post_init__(self):\n        super().__init__(self.side, self.side)\n\n",
+          "token_count": 186,
+          "embedding_token_count": 193,
+          "rank": 1,
+          "score": 14.389565155461511
+        },
+        {
+          "chunk_id": "tutorial/classes#class-objects:200-40:259-406",
+          "doc_id": "tutorial/classes",
+          "document_title": "9. Classes",
+          "documentation_version": "3.12.8",
+          "source_url": "https://docs.python.org/release/3.12.8/tutorial/classes.html",
+          "heading_path": [
+            "9. Classes",
+            "9.3. A First Look at Classes",
+            "9.3.2. Class Objects"
+          ],
+          "section_title": "9.3.2. Class Objects",
+          "section_anchor": "class-objects",
+          "section_index": 6,
+          "block_start": 7,
+          "block_end": 12,
+          "source_anchors": [
+            "class-objects"
+          ],
+          "char_start": 1237,
+          "char_end": 1764,
+          "token_start": 259,
+          "token_end": 406,
+          "text": "state. Therefore a class may define a special method named __init__(), like this:\n\ndef __init__(self):\n    self.data = []\n\nWhen a class defines an __init__() method, class instantiation automatically invokes __init__() for the newly created class instance. So in this example, a new, initialized instance can be obtained by:\n\nx = MyClass()\n\nOf course, the __init__() method may have arguments for greater flexibility. In that case, arguments given to the class instantiation operator are passed on to __init__(). For example,\n\n",
+          "token_count": 147,
+          "embedding_token_count": 157,
+          "rank": 2,
+          "score": 14.317824737079249
+        },
+        {
+          "chunk_id": "reference/datamodel#basic-customization:200-40:439-571",
+          "doc_id": "reference/datamodel",
+          "document_title": "3. Data model",
+          "documentation_version": "3.12.8",
+          "source_url": "https://docs.python.org/release/3.12.8/reference/datamodel.html",
+          "heading_path": [
+            "3. Data model",
+            "3.3. Special method names",
+            "3.3.1. Basic customization"
+          ],
+          "section_title": "3.3.1. Basic customization",
+          "section_anchor": "basic-customization",
+          "section_index": 51,
+          "block_start": 7,
+          "block_end": 10,
+          "source_anchors": [
+            "object.__init__",
+            "object.__del__"
+          ],
+          "char_start": 1588,
+          "char_end": 1980,
+          "token_start": 439,
+          "token_end": 571,
+          "text": "explicitly call it to ensure proper initialization of the base class part of the instance; for example: super().__init__([args...]).\n\nBecause __new__() and __init__() work together in constructing objects (__new__() to create it, and __init__() to customize it), no non-None value may be returned by __init__(); doing so will cause a TypeError to be raised at runtime.\n\nobject.__del__(self)\n\n",
+          "token_count": 132,
+          "embedding_token_count": 143,
+          "rank": 3,
+          "score": 13.999934956981402
+        }
+      ]
+    },
+    {
+      "query": "What does ZipFile.testzip return if it finds a bad archive member, and what if all checks pass?",
+      "results": [
+        {
+          "chunk_id": "library/zipfile#zipfile-objects:200-40:2383-2492",
+          "doc_id": "library/zipfile",
+          "document_title": "zipfile — Work with ZIP archives",
+          "documentation_version": "3.12.8",
+          "source_url": "https://docs.python.org/release/3.12.8/library/zipfile.html",
+          "heading_path": [
+            "zipfile — Work with ZIP archives",
+            "ZipFile Objects"
+          ],
+          "section_title": "ZipFile Objects",
+          "section_anchor": "zipfile-objects",
+          "section_index": 1,
+          "block_start": 62,
+          "block_end": 66,
+          "source_anchors": [
+            "zipfile.ZipFile.read",
+            "zipfile.ZipFile.testzip"
+          ],
+          "char_start": 9039,
+          "char_end": 9425,
+          "token_start": 2383,
+          "token_end": 2492,
+          "text": "3.6: Calling read() on a closed ZipFile will raise a ValueError. Previously, a RuntimeError was raised.\n\nZipFile.testzip()\n\nRead all the files in the archive and check their CRC’s and file headers. Return the name of the first bad file, or else return None.\n\nChanged in version 3.6: Calling testzip() on a closed ZipFile will raise a ValueError. Previously, a RuntimeError was raised.\n\n",
+          "token_count": 109,
+          "embedding_token_count": 115,
+          "rank": 1,
+          "score": 51.777710123871465
+        },
+        {
+          "chunk_id": "library/zipfile#zipfile-objects:200-40:2452-2626",
+          "doc_id": "library/zipfile",
+          "document_title": "zipfile — Work with ZIP archives",
+          "documentation_version": "3.12.8",
+          "source_url": "https://docs.python.org/release/3.12.8/library/zipfile.html",
+          "heading_path": [
+            "zipfile — Work with ZIP archives",
+            "ZipFile Objects"
+          ],
+          "section_title": "ZipFile Objects",
+          "section_anchor": "zipfile-objects",
+          "section_index": 1,
+          "block_start": 64,
+          "block_end": 69,
+          "source_anchors": [
+            "zipfile.ZipFile.testzip",
+            "zipfile.ZipFile.write"
+          ],
+          "char_start": 9279,
+          "char_end": 9945,
+          "token_start": 2452,
+          "token_end": 2626,
+          "text": "else return None.\n\nChanged in version 3.6: Calling testzip() on a closed ZipFile will raise a ValueError. Previously, a RuntimeError was raised.\n\nZipFile.write(filename, arcname=None, compress_type=None, compresslevel=None)\n\nWrite the file named filename to the archive, giving it the archive name arcname (by default, this will be the same as filename, but without a drive letter and with leading path separators removed). If given, compress_type overrides the value given for the compression parameter to the constructor for the new entry. Similarly, compresslevel will override the constructor if given. The archive must be open with mode 'w', 'x' or 'a'.\n\nNote\n\n",
+          "token_count": 174,
+          "embedding_token_count": 180,
+          "rank": 2,
+          "score": 42.03344303843728
+        },
+        {
+          "chunk_id": "library/zipfile#zipfile-objects:200-40:2277-2423",
+          "doc_id": "library/zipfile",
+          "document_title": "zipfile — Work with ZIP archives",
+          "documentation_version": "3.12.8",
+          "source_url": "https://docs.python.org/release/3.12.8/library/zipfile.html",
+          "heading_path": [
+            "zipfile — Work with ZIP archives",
+            "ZipFile Objects"
+          ],
+          "section_title": "ZipFile Objects",
+          "section_anchor": "zipfile-objects",
+          "section_index": 1,
+          "block_start": 61,
+          "block_end": 64,
+          "source_anchors": [
+            "zipfile.ZipFile.read",
+            "zipfile.ZipFile.testzip"
+          ],
+          "char_start": 8627,
+          "char_end": 9163,
+          "token_start": 2277,
+          "token_end": 2423,
+          "text": "read or append. pwd is the password used for encrypted files as a bytes object and, if specified, overrides the default password set with setpassword(). Calling read() on a ZipFile that uses a compression method other than ZIP_STORED, ZIP_DEFLATED, ZIP_BZIP2 or ZIP_LZMA will raise a NotImplementedError. An error will also be raised if the corresponding compression module is not available.\n\nChanged in version 3.6: Calling read() on a closed ZipFile will raise a ValueError. Previously, a RuntimeError was raised.\n\nZipFile.testzip()\n\n",
+          "token_count": 146,
+          "embedding_token_count": 152,
+          "rank": 3,
+          "score": 38.26085218298131
+        }
+      ]
+    },
+    {
+      "query": "How can several threads wait at a barrier until all of them have arrived?",
+      "results": [
+        {
+          "chunk_id": "library/threading#barrier-objects:200-40:0-200",
+          "doc_id": "library/threading",
+          "document_title": "threading — Thread-based parallelism",
+          "documentation_version": "3.12.8",
+          "source_url": "https://docs.python.org/release/3.12.8/library/threading.html",
+          "heading_path": [
+            "threading — Thread-based parallelism",
+            "Barrier Objects"
+          ],
+          "section_title": "Barrier Objects",
+          "section_anchor": "barrier-objects",
+          "section_index": 10,
+          "block_start": 0,
+          "block_end": 6,
+          "source_anchors": [
+            "barrier-objects",
+            "threading.Barrier"
+          ],
+          "char_start": 0,
+          "char_end": 877,
+          "token_start": 0,
+          "token_end": 200,
+          "text": "Added in version 3.2.\n\nThis class provides a simple synchronization primitive for use by a fixed number of threads that need to wait for each other. Each of the threads tries to pass the barrier by calling the wait() method and will block until all of the threads have made their wait() calls. At this point, the threads are released simultaneously.\n\nThe barrier can be reused any number of times for the same number of threads.\n\nAs an example, here is a simple way to synchronize a client and server thread:\n\nb = Barrier(2, timeout=5)\n\ndef server():\n    start_server()\n    b.wait()\n    while True:\n        connection = accept_connection()\n        process_server_connection(connection)\n\ndef client():\n    b.wait()\n    while True:\n        connection = make_connection()\n        process_client_connection(connection)\n\nclass threading.Barrier(parties, action=None, timeout=None)\n\n",
+          "token_count": 200,
+          "embedding_token_count": 204,
+          "rank": 1,
+          "score": 39.986308932983
+        },
+        {
+          "chunk_id": "library/threading#barrier-objects:200-40:160-345",
+          "doc_id": "library/threading",
+          "document_title": "threading — Thread-based parallelism",
+          "documentation_version": "3.12.8",
+          "source_url": "https://docs.python.org/release/3.12.8/library/threading.html",
+          "heading_path": [
+            "threading — Thread-based parallelism",
+            "Barrier Objects"
+          ],
+          "section_title": "Barrier Objects",
+          "section_anchor": "barrier-objects",
+          "section_index": 10,
+          "block_start": 4,
+          "block_end": 10,
+          "source_anchors": [
+            "barrier-objects",
+            "threading.Barrier",
+            "threading.Barrier.wait"
+          ],
+          "char_start": 701,
+          "char_end": 1526,
+          "token_start": 160,
+          "token_end": 345,
+          "text": "    b.wait()\n    while True:\n        connection = make_connection()\n        process_client_connection(connection)\n\nclass threading.Barrier(parties, action=None, timeout=None)\n\nCreate a barrier object for parties number of threads. An action, when provided, is a callable to be called by one of the threads when they are released. timeout is the default timeout value if none is specified for the wait() method.\n\nwait(timeout=None)\n\nPass the barrier. When all the threads party to the barrier have called this function, they are all released simultaneously. If a timeout is provided, it is used in preference to any that was supplied to the class constructor.\n\nThe return value is an integer in the range 0 to parties – 1, different for each thread. This can be used to select a thread to do some special housekeeping, e.g.:\n\n",
+          "token_count": 185,
+          "embedding_token_count": 189,
+          "rank": 2,
+          "score": 33.806915299072415
+        },
+        {
+          "chunk_id": "library/threading#barrier-objects:200-40:440-630",
+          "doc_id": "library/threading",
+          "document_title": "threading — Thread-based parallelism",
+          "documentation_version": "3.12.8",
+          "source_url": "https://docs.python.org/release/3.12.8/library/threading.html",
+          "heading_path": [
+            "threading — Thread-based parallelism",
+            "Barrier Objects"
+          ],
+          "section_title": "Barrier Objects",
+          "section_anchor": "barrier-objects",
+          "section_index": 10,
+          "block_start": 13,
+          "block_end": 25,
+          "source_anchors": [
+            "threading.Barrier.wait",
+            "threading.Barrier.reset",
+            "threading.Barrier.abort",
+            "threading.Barrier.parties",
+            "threading.Barrier.n_waiting",
+            "threading.Barrier.broken"
+          ],
+          "char_start": 1939,
+          "char_end": 2843,
+          "token_start": 440,
+          "token_end": 630,
+          "text": "the barrier is broken or reset while a thread is waiting.\n\nreset()\n\nReturn the barrier to the default, empty state. Any threads waiting on it will receive the BrokenBarrierError exception.\n\nNote that using this function may require some external synchronization if there are other threads whose state is unknown. If a barrier is broken it may be better to just leave it and create a new one.\n\nabort()\n\nPut the barrier into a broken state. This causes any active or future calls to wait() to fail with the BrokenBarrierError. Use this for example if one of the threads needs to abort, to avoid deadlocking the application.\n\nIt may be preferable to simply create the barrier with a sensible timeout value to automatically guard against one of the threads going awry.\n\nparties\n\nThe number of threads required to pass the barrier.\n\nn_waiting\n\nThe number of threads currently waiting in the barrier.\n\nbroken\n\n",
+          "token_count": 190,
+          "embedding_token_count": 194,
+          "rank": 3,
+          "score": 30.170923763870775
+        }
+      ]
+    },
+    {
+      "query": "My reader is a zero-argument callable. How can I make iteration stop as soon as it returns my chosen marker, without yielding that marker?",
+      "results": [
+        {
+          "chunk_id": "library/itertools#itertool-functions:200-40:2984-3147",
+          "doc_id": "library/itertools",
+          "document_title": "itertools — Functions creating iterators for efficient looping",
+          "documentation_version": "3.12.8",
+          "source_url": "https://docs.python.org/release/3.12.8/library/itertools.html",
+          "heading_path": [
+            "itertools — Functions creating iterators for efficient looping",
+            "Itertool Functions"
+          ],
+          "section_title": "Itertool Functions",
+          "section_anchor": "itertool-functions",
+          "section_index": 1,
+          "block_start": 67,
+          "block_end": 75,
+          "source_anchors": [
+            "itertools.groupby",
+            "itertools.islice",
+            "itertool-functions"
+          ],
+          "char_start": 11013,
+          "char_end": 11722,
+          "token_start": 2984,
+          "token_end": 3147,
+          "text": "curr_group:\n                pass\n\nitertools.islice(iterable, stop)\n\nitertools.islice(iterable, start, stop[, step])\n\nMake an iterator that returns selected elements from the iterable. Works like sequence slicing but does not support negative values for start, stop, or step.\n\nIf start is zero or None, iteration starts at zero. Otherwise, elements from the iterable are skipped until start is reached.\n\nIf stop is None, iteration continues until the iterator is exhausted, if at all. Otherwise, it stops at the specified position.\n\nIf step is None, the step defaults to one. Elements are returned consecutively unless step is set higher than one which results in items being skipped.\n\nRoughly equivalent to:\n\n",
+          "token_count": 163,
+          "embedding_token_count": 169,
+          "rank": 1,
+          "score": 25.999182697495012
+        },
+        {
+          "chunk_id": "tutorial/inputoutput#formatted-string-literals:200-40:251-398",
+          "doc_id": "tutorial/inputoutput",
+          "document_title": "7. Input and Output",
+          "documentation_version": "3.12.8",
+          "source_url": "https://docs.python.org/release/3.12.8/tutorial/inputoutput.html",
+          "heading_path": [
+            "7. Input and Output",
+            "7.1. Fancier Output Formatting",
+            "7.1.1. Formatted String Literals"
+          ],
+          "section_title": "7.1.1. Formatted String Literals",
+          "section_anchor": "formatted-string-literals",
+          "section_index": 2,
+          "block_start": 5,
+          "block_end": 9,
+          "source_anchors": [
+            "formatted-string-literals"
+          ],
+          "char_start": 909,
+          "char_end": 1355,
+          "token_start": 251,
+          "token_end": 398,
+          "text": "the value before it is formatted. '!a' applies ascii(), '!s' applies str(), and '!r' applies repr():\n\n>>> animals = 'eels'\n>>> print(f'My hovercraft is full of {animals}.')\nMy hovercraft is full of eels.\n>>> print(f'My hovercraft is full of {animals!r}.')\nMy hovercraft is full of 'eels'.\n\nThe = specifier can be used to expand an expression to the text of the expression, an equal sign, then the representation of the evaluated expression:\n\n>>> ",
+          "token_count": 147,
+          "embedding_token_count": 160,
+          "rank": 2,
+          "score": 25.98065069369179
+        },
+        {
+          "chunk_id": "library/io#id1:200-40:649-847",
+          "doc_id": "library/io",
+          "document_title": "io — Core tools for working with streams",
+          "documentation_version": "3.12.8",
+          "source_url": "https://docs.python.org/release/3.12.8/library/io.html",
+          "heading_path": [
+            "io — Core tools for working with streams",
+            "Class hierarchy",
+            "Text I/O"
+          ],
+          "section_title": "Text I/O",
+          "section_anchor": "id1",
+          "section_index": 12,
+          "block_start": 34,
+          "block_end": 36,
+          "source_anchors": [
+            "io.TextIOWrapper"
+          ],
+          "char_start": 2742,
+          "char_end": 3557,
+          "token_start": 649,
+          "token_end": 847,
+          "text": "defaults to locale.getencoding(). encoding=\"locale\" can be used to specify the current locale’s encoding explicitly. See Text Encoding for more information.\n\nerrors is an optional string that specifies how encoding and decoding errors are to be handled. Pass 'strict' to raise a ValueError exception if there is an encoding error (the default of None has the same effect), or pass 'ignore' to ignore errors. (Note that ignoring encoding errors can lead to data loss.) 'replace' causes a replacement marker (such as '?') to be inserted where there is malformed data. 'backslashreplace' causes malformed data to be replaced by a backslashed escape sequence. When writing, 'xmlcharrefreplace' (replace with the appropriate XML character reference) or 'namereplace' (replace with \\N{...} escape sequences) can be used. ",
+          "token_count": 198,
+          "embedding_token_count": 204,
+          "rank": 3,
+          "score": 25.55097454040191
+        }
+      ]
+    }
+  ]
+}

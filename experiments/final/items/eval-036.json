@@ -1,0 +1,178 @@
+{
+  "question_id": "eval-036",
+  "question": "I merge descending timestamp streams with heapq.merge(reverse=True), then save the groups from itertools.groupby for later inspection. What order must each input use, and why materialize each group before advancing?",
+  "question_type": "multi_document",
+  "answerable": true,
+  "expected_answer": "Each input must already run from largest to smallest. Each group shares the source iterator with groupby; advancing loses access to the previous group, so store its values, for example in a list.",
+  "required_evidence_groups": [
+    {
+      "group_id": "g1",
+      "answer_point": "Reverse merge requires descending input streams.",
+      "passages": [
+        {
+          "passage_id": "library/heapq#module-heapq@3348-3600",
+          "doc_id": "library/heapq",
+          "section_anchor": "module-heapq",
+          "char_start": 3348,
+          "char_end": 3600,
+          "text": "reverse is a boolean value. If set to True, then the input elements are merged as if each comparison were reversed. To achieve behavior similar to sorted(itertools.chain(*iterables), reverse=True), all iterables must be sorted from largest to smallest.",
+          "source_url": "https://docs.python.org/release/3.12.8/library/heapq.html#heapq.merge",
+          "matching_chunk_ids": [
+            "library/heapq#module-heapq:160-32:750-877"
+          ]
+        }
+      ]
+    },
+    {
+      "group_id": "g2",
+      "answer_point": "A group must be saved before advancing the shared iterator.",
+      "passages": [
+        {
+          "passage_id": "library/itertools#itertool-functions@9641-9908",
+          "doc_id": "library/itertools",
+          "section_anchor": "itertool-functions",
+          "char_start": 9641,
+          "char_end": 9908,
+          "text": "The returned group is itself an iterator that shares the underlying iterable with groupby(). Because the source is shared, when the groupby() object is advanced, the previous group is no longer visible. So, if that data is needed later, it should be stored as a list:",
+          "source_url": "https://docs.python.org/release/3.12.8/library/itertools.html#itertools.groupby",
+          "matching_chunk_ids": [
+            "library/itertools#itertool-functions:160-32:2558-2709"
+          ]
+        }
+      ]
+    }
+  ],
+  "supporting_doc_ids": [
+    "library/heapq",
+    "library/itertools"
+  ],
+  "review_status": "AI-assisted; pending manual verification",
+  "necessity_check": [
+    {
+      "doc_id": "library/heapq",
+      "supplies": "g1",
+      "missing_if_used_alone": "A group must be saved before advancing the shared iterator.",
+      "api_probe": "heapq.merge"
+    },
+    {
+      "doc_id": "library/itertools",
+      "supplies": "g2",
+      "missing_if_used_alone": "Reverse merge requires descending input streams.",
+      "api_probe": "groupby"
+    }
+  ],
+  "status": "abstained",
+  "answer": "The available documents do not contain sufficient information to answer this question.",
+  "claims": [],
+  "abstention_reason": "Missing information on input order for heapq.merge()",
+  "generation": {
+    "provider": "ollama",
+    "requested_model": "llama3.2:3b",
+    "returned_model": "llama3.2:3b",
+    "temperature": 0,
+    "seed": 42,
+    "timeout_seconds": 60,
+    "attempts": 2
+  },
+  "abstention_origin": "model",
+  "gate_threshold": null,
+  "gate_score": null,
+  "sources": [
+    {
+      "chunk_id": "library/heapq#module-heapq:160-32:750-877",
+      "document_title": "heapq — Heap queue algorithm",
+      "section_title": "heapq — Heap queue algorithm",
+      "source_url": "https://docs.python.org/release/3.12.8/library/heapq.html#module-heapq",
+      "text": "specifies a key function of one argument that is used to extract a comparison key from each input element. The default value is None (compare the elements directly).\n\nreverse is a boolean value. If set to True, then the input elements are merged as if each comparison were reversed. To achieve behavior similar to sorted(itertools.chain(*iterables), reverse=True), all iterables must be sorted from largest to smallest.\n\nChanged in version 3.5: Added the optional key and reverse parameters.\n\nheapq.nlargest(n, iterable, key=None)\n\n",
+      "rank": 1,
+      "score": 62.716039463771686,
+      "components": null
+    },
+    {
+      "chunk_id": "library/heapq#module-heapq:160-32:652-782",
+      "document_title": "heapq — Heap queue algorithm",
+      "section_title": "heapq — Heap queue algorithm",
+      "source_url": "https://docs.python.org/release/3.12.8/library/heapq.html#module-heapq",
+      "text": "sorted inputs into a single sorted output (for example, merge timestamped entries from multiple log files). Returns an iterator over the sorted values.\n\nSimilar to sorted(itertools.chain(*iterables)) but returns an iterable, does not pull the data into memory all at once, and assumes that each of the input streams is already sorted (smallest to largest).\n\nHas two optional arguments which must be specified as keyword arguments.\n\nkey specifies a key function of one argument that is used to extract a comparison key from each input element. The default value is None (compare the elements directly).\n\n",
+      "rank": 2,
+      "score": 58.753793692498114,
+      "components": null
+    },
+    {
+      "chunk_id": "library/heapq#module-heapq:160-32:538-684",
+      "document_title": "heapq — Heap queue algorithm",
+      "section_title": "heapq — Heap queue algorithm",
+      "source_url": "https://docs.python.org/release/3.12.8/library/heapq.html#module-heapq",
+      "text": ") and can be more appropriate when using a fixed-size heap. The pop/push combination always returns an element from the heap and replaces it with item.\n\nThe value returned may be larger than the item added. If that isn’t desired, consider using heappushpop() instead. Its push/pop combination returns the smaller of the two values, leaving the larger value on the heap.\n\nThe module also offers three general purpose functions based on heaps.\n\nheapq.merge(*iterables, key=None, reverse=False)\n\nMerge multiple sorted inputs into a single sorted output (for example, merge timestamped entries from multiple log files). Returns an iterator over the sorted values.\n\n",
+      "rank": 3,
+      "score": 51.312313528615896,
+      "components": null
+    }
+  ],
+  "latency_seconds": 78.93937052500041,
+  "attempts": [
+    {
+      "payload": {
+        "question": "I merge descending timestamp streams with heapq.merge(reverse=True), then save the groups from itertools.groupby for later inspection. What order must each input use, and why materialize each group before advancing?",
+        "evidence": [
+          {
+            "chunk_id": "library/heapq#module-heapq:160-32:750-877",
+            "document_title": "heapq — Heap queue algorithm",
+            "section_title": "heapq — Heap queue algorithm",
+            "source_url": "https://docs.python.org/release/3.12.8/library/heapq.html#module-heapq",
+            "text": "specifies a key function of one argument that is used to extract a comparison key from each input element. The default value is None (compare the elements directly).\n\nreverse is a boolean value. If set to True, then the input elements are merged as if each comparison were reversed. To achieve behavior similar to sorted(itertools.chain(*iterables), reverse=True), all iterables must be sorted from largest to smallest.\n\nChanged in version 3.5: Added the optional key and reverse parameters.\n\nheapq.nlargest(n, iterable, key=None)\n\n"
+          },
+          {
+            "chunk_id": "library/heapq#module-heapq:160-32:652-782",
+            "document_title": "heapq — Heap queue algorithm",
+            "section_title": "heapq — Heap queue algorithm",
+            "source_url": "https://docs.python.org/release/3.12.8/library/heapq.html#module-heapq",
+            "text": "sorted inputs into a single sorted output (for example, merge timestamped entries from multiple log files). Returns an iterator over the sorted values.\n\nSimilar to sorted(itertools.chain(*iterables)) but returns an iterable, does not pull the data into memory all at once, and assumes that each of the input streams is already sorted (smallest to largest).\n\nHas two optional arguments which must be specified as keyword arguments.\n\nkey specifies a key function of one argument that is used to extract a comparison key from each input element. The default value is None (compare the elements directly).\n\n"
+          },
+          {
+            "chunk_id": "library/heapq#module-heapq:160-32:538-684",
+            "document_title": "heapq — Heap queue algorithm",
+            "section_title": "heapq — Heap queue algorithm",
+            "source_url": "https://docs.python.org/release/3.12.8/library/heapq.html#module-heapq",
+            "text": ") and can be more appropriate when using a fixed-size heap. The pop/push combination always returns an element from the heap and replaces it with item.\n\nThe value returned may be larger than the item added. If that isn’t desired, consider using heappushpop() instead. Its push/pop combination returns the smaller of the two values, leaving the larger value on the heap.\n\nThe module also offers three general purpose functions based on heaps.\n\nheapq.merge(*iterables, key=None, reverse=False)\n\nMerge multiple sorted inputs into a single sorted output (for example, merge timestamped entries from multiple log files). Returns an iterator over the sorted values.\n\n"
+          }
+        ]
+      },
+      "raw": "{\"status\": \"answered\", \"answer\": \"all iterables must be sorted from largest to smallest.\", \"claims\": [{\"text\": \"reverse is a boolean value. If set to True, then the input elements are merged as if each comparison were reversed. To achieve behavior similar to sorted(itertools.chain(*iterables), reverse=True), all iterables must be sorted from largest to smallest.\", \"citation_ids\": [\"library/heapq#module-heapq:160-32:652-782\"]}]}",
+      "returned_model": "llama3.2:3b"
+    },
+    {
+      "payload": {
+        "question": "I merge descending timestamp streams with heapq.merge(reverse=True), then save the groups from itertools.groupby for later inspection. What order must each input use, and why materialize each group before advancing?",
+        "evidence": [
+          {
+            "chunk_id": "library/heapq#module-heapq:160-32:750-877",
+            "document_title": "heapq — Heap queue algorithm",
+            "section_title": "heapq — Heap queue algorithm",
+            "source_url": "https://docs.python.org/release/3.12.8/library/heapq.html#module-heapq",
+            "text": "specifies a key function of one argument that is used to extract a comparison key from each input element. The default value is None (compare the elements directly).\n\nreverse is a boolean value. If set to True, then the input elements are merged as if each comparison were reversed. To achieve behavior similar to sorted(itertools.chain(*iterables), reverse=True), all iterables must be sorted from largest to smallest.\n\nChanged in version 3.5: Added the optional key and reverse parameters.\n\nheapq.nlargest(n, iterable, key=None)\n\n"
+          },
+          {
+            "chunk_id": "library/heapq#module-heapq:160-32:652-782",
+            "document_title": "heapq — Heap queue algorithm",
+            "section_title": "heapq — Heap queue algorithm",
+            "source_url": "https://docs.python.org/release/3.12.8/library/heapq.html#module-heapq",
+            "text": "sorted inputs into a single sorted output (for example, merge timestamped entries from multiple log files). Returns an iterator over the sorted values.\n\nSimilar to sorted(itertools.chain(*iterables)) but returns an iterable, does not pull the data into memory all at once, and assumes that each of the input streams is already sorted (smallest to largest).\n\nHas two optional arguments which must be specified as keyword arguments.\n\nkey specifies a key function of one argument that is used to extract a comparison key from each input element. The default value is None (compare the elements directly).\n\n"
+          },
+          {
+            "chunk_id": "library/heapq#module-heapq:160-32:538-684",
+            "document_title": "heapq — Heap queue algorithm",
+            "section_title": "heapq — Heap queue algorithm",
+            "source_url": "https://docs.python.org/release/3.12.8/library/heapq.html#module-heapq",
+            "text": ") and can be more appropriate when using a fixed-size heap. The pop/push combination always returns an element from the heap and replaces it with item.\n\nThe value returned may be larger than the item added. If that isn’t desired, consider using heappushpop() instead. Its push/pop combination returns the smaller of the two values, leaving the larger value on the heap.\n\nThe module also offers three general purpose functions based on heaps.\n\nheapq.merge(*iterables, key=None, reverse=False)\n\nMerge multiple sorted inputs into a single sorted output (for example, merge timestamped entries from multiple log files). Returns an iterator over the sorted values.\n\n"
+          }
+        ],
+        "correction": "Answer must consist of complete cited sentences"
+      },
+      "raw": "{\"status\": \"abstained\", \"answer\": \"\", \"claims\": [], \"abstention_reason\": \"Missing information on input order for heapq.merge()\"}",
+      "returned_model": "llama3.2:3b"
+    }
+  ],
+  "cited_chunk_ids": [],
+  "citation_validation": "not_applicable"
+}

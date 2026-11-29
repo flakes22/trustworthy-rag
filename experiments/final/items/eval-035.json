@@ -1,0 +1,175 @@
+{
+  "question_id": "eval-035",
+  "question": "I am building a ZIP on a SpooledTemporaryFile below its size limit. What happens if I ask the spool for fileno(), and can I read another member while a writable ZipFile.open handle is still open?",
+  "question_type": "multi_document",
+  "answerable": true,
+  "expected_answer": "Calling fileno() rolls the spool onto disk even below the size limit. Reading another archive member while the writable handle is open raises ValueError.",
+  "required_evidence_groups": [
+    {
+      "group_id": "g1",
+      "answer_point": "fileno forces the in-memory spool onto disk.",
+      "passages": [
+        {
+          "passage_id": "library/tempfile#module-tempfile@5936-6207",
+          "doc_id": "library/tempfile",
+          "section_anchor": "module-tempfile",
+          "char_start": 5936,
+          "char_end": 6207,
+          "text": "This class operates exactly as TemporaryFile() does, except that data is spooled in memory until the file size exceeds max_size, or until the file’s fileno() method is called, at which point the contents are written to disk and operation proceeds as with TemporaryFile().",
+          "source_url": "https://docs.python.org/release/3.12.8/library/tempfile.html#tempfile.SpooledTemporaryFile",
+          "matching_chunk_ids": [
+            "library/tempfile#module-tempfile:160-32:1406-1516"
+          ]
+        }
+      ]
+    },
+    {
+      "group_id": "g2",
+      "answer_point": "A writable member handle excludes other member reads.",
+      "passages": [
+        {
+          "passage_id": "library/zipfile#zipfile-objects@5345-5549",
+          "doc_id": "library/zipfile",
+          "section_anchor": "zipfile-objects",
+          "char_start": 5345,
+          "char_end": 5549,
+          "text": "With mode='w', a writable file handle is returned, which supports the write() method. While a writable file handle is open, attempting to read or write other files in the ZIP file will raise a ValueError.",
+          "source_url": "https://docs.python.org/release/3.12.8/library/zipfile.html#zipfile.ZipFile.open",
+          "matching_chunk_ids": [
+            "library/zipfile#zipfile-objects:160-32:1385-1538"
+          ]
+        }
+      ]
+    }
+  ],
+  "supporting_doc_ids": [
+    "library/tempfile",
+    "library/zipfile"
+  ],
+  "review_status": "AI-assisted; pending manual verification",
+  "necessity_check": [
+    {
+      "doc_id": "library/tempfile",
+      "supplies": "g1",
+      "missing_if_used_alone": "A writable member handle excludes other member reads.",
+      "api_probe": "SpooledTemporaryFile"
+    },
+    {
+      "doc_id": "library/zipfile",
+      "supplies": "g2",
+      "missing_if_used_alone": "fileno forces the in-memory spool onto disk.",
+      "api_probe": "ZipFile.open"
+    }
+  ],
+  "status": "invalid_response",
+  "error": "Response failed schema or citation checks",
+  "generation": {
+    "provider": "ollama",
+    "requested_model": "llama3.2:3b",
+    "returned_model": "llama3.2:3b",
+    "temperature": 0,
+    "seed": 42,
+    "timeout_seconds": 60,
+    "attempts": 2
+  },
+  "gate_threshold": null,
+  "gate_score": null,
+  "sources": [
+    {
+      "chunk_id": "library/zipfile#zipfile-objects:160-32:1385-1538",
+      "document_title": "zipfile — Work with ZIP archives",
+      "section_title": "ZipFile Objects",
+      "source_url": "https://docs.python.org/release/3.12.8/library/zipfile.html#zipfile-objects",
+      "text": "tell(), __iter__(), __next__(). These objects can operate independently of the ZipFile.\n\nWith mode='w', a writable file handle is returned, which supports the write() method. While a writable file handle is open, attempting to read or write other files in the ZIP file will raise a ValueError.\n\nWhen writing a file, if the file size is not known in advance but may exceed 2 GiB, pass force_zip64=True to ensure that the header format is capable of supporting large files. If the file size is known in advance, construct a ZipInfo object with file_size set, and use that as the name parameter.\n\nNote\n\n",
+      "rank": 1,
+      "score": 67.65346547626571,
+      "components": null
+    },
+    {
+      "chunk_id": "library/zipfile#zipfile-objects:160-32:1617-1774",
+      "document_title": "zipfile — Work with ZIP archives",
+      "section_title": "ZipFile Objects",
+      "source_url": "https://docs.python.org/release/3.12.8/library/zipfile.html#zipfile-objects",
+      "text": "in version 3.6: ZipFile.open() can now be used to write files into the archive with the mode='w' option.\n\nChanged in version 3.6: Calling open() on a closed ZipFile will raise a ValueError. Previously, a RuntimeError was raised.\n\nZipFile.extract(member, path=None, pwd=None)\n\nExtract a member from the archive to the current working directory; member must be its full name or a ZipInfo object. Its file information is extracted as accurately as possible. path specifies a different directory to extract to. member can be a filename or a ZipInfo object. pwd is the password used for encrypted files as a bytes object.\n\n",
+      "rank": 2,
+      "score": 59.02181688984418,
+      "components": null
+    },
+    {
+      "chunk_id": "library/zipfile#zipfile-objects:160-32:1506-1649",
+      "document_title": "zipfile — Work with ZIP archives",
+      "section_title": "ZipFile Objects",
+      "source_url": "https://docs.python.org/release/3.12.8/library/zipfile.html#zipfile-objects",
+      "text": "files. If the file size is known in advance, construct a ZipInfo object with file_size set, and use that as the name parameter.\n\nNote\n\nThe open(), read() and extract() methods can take a filename or a ZipInfo object. You will appreciate this when trying to read a ZIP file that contains members with duplicate names.\n\nChanged in version 3.6: Removed support of mode='U'. Use io.TextIOWrapper for reading compressed text files in universal newlines mode.\n\nChanged in version 3.6: ZipFile.open() can now be used to write files into the archive with the mode='w' option.\n\n",
+      "rank": 3,
+      "score": 58.33484001298942,
+      "components": null
+    }
+  ],
+  "latency_seconds": 106.2250953799994,
+  "attempts": [
+    {
+      "payload": {
+        "question": "I am building a ZIP on a SpooledTemporaryFile below its size limit. What happens if I ask the spool for fileno(), and can I read another member while a writable ZipFile.open handle is still open?",
+        "evidence": [
+          {
+            "chunk_id": "library/zipfile#zipfile-objects:160-32:1385-1538",
+            "document_title": "zipfile — Work with ZIP archives",
+            "section_title": "ZipFile Objects",
+            "source_url": "https://docs.python.org/release/3.12.8/library/zipfile.html#zipfile-objects",
+            "text": "tell(), __iter__(), __next__(). These objects can operate independently of the ZipFile.\n\nWith mode='w', a writable file handle is returned, which supports the write() method. While a writable file handle is open, attempting to read or write other files in the ZIP file will raise a ValueError.\n\nWhen writing a file, if the file size is not known in advance but may exceed 2 GiB, pass force_zip64=True to ensure that the header format is capable of supporting large files. If the file size is known in advance, construct a ZipInfo object with file_size set, and use that as the name parameter.\n\nNote\n\n"
+          },
+          {
+            "chunk_id": "library/zipfile#zipfile-objects:160-32:1617-1774",
+            "document_title": "zipfile — Work with ZIP archives",
+            "section_title": "ZipFile Objects",
+            "source_url": "https://docs.python.org/release/3.12.8/library/zipfile.html#zipfile-objects",
+            "text": "in version 3.6: ZipFile.open() can now be used to write files into the archive with the mode='w' option.\n\nChanged in version 3.6: Calling open() on a closed ZipFile will raise a ValueError. Previously, a RuntimeError was raised.\n\nZipFile.extract(member, path=None, pwd=None)\n\nExtract a member from the archive to the current working directory; member must be its full name or a ZipInfo object. Its file information is extracted as accurately as possible. path specifies a different directory to extract to. member can be a filename or a ZipInfo object. pwd is the password used for encrypted files as a bytes object.\n\n"
+          },
+          {
+            "chunk_id": "library/zipfile#zipfile-objects:160-32:1506-1649",
+            "document_title": "zipfile — Work with ZIP archives",
+            "section_title": "ZipFile Objects",
+            "source_url": "https://docs.python.org/release/3.12.8/library/zipfile.html#zipfile-objects",
+            "text": "files. If the file size is known in advance, construct a ZipInfo object with file_size set, and use that as the name parameter.\n\nNote\n\nThe open(), read() and extract() methods can take a filename or a ZipInfo object. You will appreciate this when trying to read a ZIP file that contains members with duplicate names.\n\nChanged in version 3.6: Removed support of mode='U'. Use io.TextIOWrapper for reading compressed text files in universal newlines mode.\n\nChanged in version 3.6: ZipFile.open() can now be used to write files into the archive with the mode='w' option.\n\n"
+          }
+        ]
+      },
+      "raw": "{\"status\": \"answered\", \"answer\": \"While a writable file handle is open, attempting to read or write other files in the ZIP file will raise a ValueError.\", \"claims\": [{\"text\": \"With mode=\", \"citation_ids\": [\"library/zipfile#zipfile-objects:160-32:1385-1538\"]}, {\"text\": \"While a writable file handle is open, attempting to read or write other files in the ZIP file will raise a ValueError.\", \"citation_ids\": [\"library/zipfile#zipfile-objects:160-32:1617-1774\"]}]}",
+      "returned_model": "llama3.2:3b"
+    },
+    {
+      "payload": {
+        "question": "I am building a ZIP on a SpooledTemporaryFile below its size limit. What happens if I ask the spool for fileno(), and can I read another member while a writable ZipFile.open handle is still open?",
+        "evidence": [
+          {
+            "chunk_id": "library/zipfile#zipfile-objects:160-32:1385-1538",
+            "document_title": "zipfile — Work with ZIP archives",
+            "section_title": "ZipFile Objects",
+            "source_url": "https://docs.python.org/release/3.12.8/library/zipfile.html#zipfile-objects",
+            "text": "tell(), __iter__(), __next__(). These objects can operate independently of the ZipFile.\n\nWith mode='w', a writable file handle is returned, which supports the write() method. While a writable file handle is open, attempting to read or write other files in the ZIP file will raise a ValueError.\n\nWhen writing a file, if the file size is not known in advance but may exceed 2 GiB, pass force_zip64=True to ensure that the header format is capable of supporting large files. If the file size is known in advance, construct a ZipInfo object with file_size set, and use that as the name parameter.\n\nNote\n\n"
+          },
+          {
+            "chunk_id": "library/zipfile#zipfile-objects:160-32:1617-1774",
+            "document_title": "zipfile — Work with ZIP archives",
+            "section_title": "ZipFile Objects",
+            "source_url": "https://docs.python.org/release/3.12.8/library/zipfile.html#zipfile-objects",
+            "text": "in version 3.6: ZipFile.open() can now be used to write files into the archive with the mode='w' option.\n\nChanged in version 3.6: Calling open() on a closed ZipFile will raise a ValueError. Previously, a RuntimeError was raised.\n\nZipFile.extract(member, path=None, pwd=None)\n\nExtract a member from the archive to the current working directory; member must be its full name or a ZipInfo object. Its file information is extracted as accurately as possible. path specifies a different directory to extract to. member can be a filename or a ZipInfo object. pwd is the password used for encrypted files as a bytes object.\n\n"
+          },
+          {
+            "chunk_id": "library/zipfile#zipfile-objects:160-32:1506-1649",
+            "document_title": "zipfile — Work with ZIP archives",
+            "section_title": "ZipFile Objects",
+            "source_url": "https://docs.python.org/release/3.12.8/library/zipfile.html#zipfile-objects",
+            "text": "files. If the file size is known in advance, construct a ZipInfo object with file_size set, and use that as the name parameter.\n\nNote\n\nThe open(), read() and extract() methods can take a filename or a ZipInfo object. You will appreciate this when trying to read a ZIP file that contains members with duplicate names.\n\nChanged in version 3.6: Removed support of mode='U'. Use io.TextIOWrapper for reading compressed text files in universal newlines mode.\n\nChanged in version 3.6: ZipFile.open() can now be used to write files into the archive with the mode='w' option.\n\n"
+          }
+        ],
+        "correction": "Answer must consist of complete cited sentences"
+      },
+      "raw": "{\"status\": \"abstained\", \"answer\": \"\", \"claims\": [{\"text\": \"\", \"citation_ids\": []}], \"abstention_reason\": \"Missing information on what happens if you ask the spool for fileno() when building a ZIP on a SpooledTemporaryFile below its size limit.\"}",
+      "returned_model": "llama3.2:3b"
+    }
+  ],
+  "cited_chunk_ids": [],
+  "citation_validation": "schema_or_citation_rejected"
+}

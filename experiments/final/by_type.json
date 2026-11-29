@@ -1,0 +1,258 @@
+{
+  "direct_factual": {
+    "questions": 15,
+    "outcomes": {
+      "answered": 8,
+      "invalid_response": 6,
+      "abstained": 1
+    },
+    "claim_labels": {
+      "supported": 15,
+      "unsupported": 1
+    },
+    "claim_faithfulness": {
+      "count": 15,
+      "total": 16,
+      "rate": 0.9375
+    },
+    "fully_faithful": {
+      "count": 7,
+      "total": 8,
+      "rate": 0.875
+    },
+    "citation_validity": {
+      "count": 11,
+      "total": 11,
+      "rate": 1.0
+    },
+    "correct_abstention": {
+      "count": 0,
+      "total": 0,
+      "rate": null
+    },
+    "false_abstention": {
+      "count": 1,
+      "total": 15,
+      "rate": 0.06666666666666667
+    },
+    "answer_coverage": {
+      "count": 8,
+      "total": 15,
+      "rate": 0.5333333333333333
+    },
+    "correctness_on_answerable": {
+      "count": 6,
+      "total": 15,
+      "rate": 0.4
+    },
+    "correctness_on_returned": {
+      "count": 6,
+      "total": 8,
+      "rate": 0.75
+    }
+  },
+  "multi_document": {
+    "questions": 10,
+    "outcomes": {
+      "answered": 2,
+      "invalid_response": 5,
+      "abstained": 3
+    },
+    "claim_labels": {
+      "contradicted": 1,
+      "supported": 4
+    },
+    "claim_faithfulness": {
+      "count": 4,
+      "total": 5,
+      "rate": 0.8
+    },
+    "fully_faithful": {
+      "count": 1,
+      "total": 2,
+      "rate": 0.5
+    },
+    "citation_validity": {
+      "count": 4,
+      "total": 4,
+      "rate": 1.0
+    },
+    "correct_abstention": {
+      "count": 0,
+      "total": 0,
+      "rate": null
+    },
+    "false_abstention": {
+      "count": 3,
+      "total": 10,
+      "rate": 0.3
+    },
+    "answer_coverage": {
+      "count": 2,
+      "total": 10,
+      "rate": 0.2
+    },
+    "correctness_on_answerable": {
+      "count": 1,
+      "total": 10,
+      "rate": 0.1
+    },
+    "correctness_on_returned": {
+      "count": 1,
+      "total": 2,
+      "rate": 0.5
+    }
+  },
+  "paraphrased": {
+    "questions": 10,
+    "outcomes": {
+      "abstained": 2,
+      "invalid_response": 6,
+      "answered": 2
+    },
+    "claim_labels": {
+      "supported": 2,
+      "contradicted": 1,
+      "unsupported": 1
+    },
+    "claim_faithfulness": {
+      "count": 2,
+      "total": 4,
+      "rate": 0.5
+    },
+    "fully_faithful": {
+      "count": 1,
+      "total": 2,
+      "rate": 0.5
+    },
+    "citation_validity": {
+      "count": 2,
+      "total": 2,
+      "rate": 1.0
+    },
+    "correct_abstention": {
+      "count": 0,
+      "total": 0,
+      "rate": null
+    },
+    "false_abstention": {
+      "count": 2,
+      "total": 10,
+      "rate": 0.2
+    },
+    "answer_coverage": {
+      "count": 2,
+      "total": 10,
+      "rate": 0.2
+    },
+    "correctness_on_answerable": {
+      "count": 0,
+      "total": 10,
+      "rate": 0.0
+    },
+    "correctness_on_returned": {
+      "count": 0,
+      "total": 2,
+      "rate": 0.0
+    }
+  },
+  "technical_comparison": {
+    "questions": 5,
+    "outcomes": {
+      "answered": 1,
+      "invalid_response": 4
+    },
+    "claim_labels": {
+      "supported": 1,
+      "unsupported": 4
+    },
+    "claim_faithfulness": {
+      "count": 1,
+      "total": 5,
+      "rate": 0.2
+    },
+    "fully_faithful": {
+      "count": 0,
+      "total": 1,
+      "rate": 0.0
+    },
+    "citation_validity": {
+      "count": 2,
+      "total": 2,
+      "rate": 1.0
+    },
+    "correct_abstention": {
+      "count": 0,
+      "total": 0,
+      "rate": null
+    },
+    "false_abstention": {
+      "count": 0,
+      "total": 5,
+      "rate": 0.0
+    },
+    "answer_coverage": {
+      "count": 1,
+      "total": 5,
+      "rate": 0.2
+    },
+    "correctness_on_answerable": {
+      "count": 0,
+      "total": 5,
+      "rate": 0.0
+    },
+    "correctness_on_returned": {
+      "count": 0,
+      "total": 1,
+      "rate": 0.0
+    }
+  },
+  "unanswerable": {
+    "questions": 10,
+    "outcomes": {
+      "invalid_response": 7,
+      "abstained": 3
+    },
+    "claim_labels": {},
+    "claim_faithfulness": {
+      "count": 0,
+      "total": 0,
+      "rate": null
+    },
+    "fully_faithful": {
+      "count": 0,
+      "total": 0,
+      "rate": null
+    },
+    "citation_validity": {
+      "count": 0,
+      "total": 0,
+      "rate": null
+    },
+    "correct_abstention": {
+      "count": 3,
+      "total": 10,
+      "rate": 0.3
+    },
+    "false_abstention": {
+      "count": 0,
+      "total": 0,
+      "rate": null
+    },
+    "answer_coverage": {
+      "count": 0,
+      "total": 10,
+      "rate": 0.0
+    },
+    "correctness_on_answerable": {
+      "count": 0,
+      "total": 0,
+      "rate": null
+    },
+    "correctness_on_returned": {
+      "count": 0,
+      "total": 0,
+      "rate": null
+    }
+  }
+}

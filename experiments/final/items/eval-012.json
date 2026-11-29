@@ -1,0 +1,142 @@
+{
+  "question_id": "eval-012",
+  "question": "What code does the documented Python implementation emit for an assert statement when optimization is requested at compile time?",
+  "question_type": "direct_factual",
+  "answerable": true,
+  "expected_answer": "It emits no code for that assert statement.",
+  "required_evidence_groups": [
+    {
+      "group_id": "g1",
+      "answer_point": "It emits no code for that assert statement.",
+      "passages": [
+        {
+          "passage_id": "reference/simple_stmts#the-assert-statement@671-783",
+          "doc_id": "reference/simple_stmts",
+          "section_anchor": "the-assert-statement",
+          "char_start": 671,
+          "char_end": 783,
+          "text": "The current code generator emits no code for an assert statement when optimization is requested at compile time.",
+          "source_url": "https://docs.python.org/release/3.12.8/reference/simple_stmts.html#the-assert-statement",
+          "matching_chunk_ids": [
+            "reference/simple_stmts#the-assert-statement:160-32:65-212"
+          ]
+        }
+      ]
+    }
+  ],
+  "supporting_doc_ids": [
+    "reference/simple_stmts"
+  ],
+  "review_status": "AI-assisted; pending manual verification",
+  "status": "invalid_response",
+  "error": "Response failed schema or citation checks",
+  "generation": {
+    "provider": "ollama",
+    "requested_model": "llama3.2:3b",
+    "returned_model": "llama3.2:3b",
+    "temperature": 0,
+    "seed": 42,
+    "timeout_seconds": 60,
+    "attempts": 2
+  },
+  "gate_threshold": null,
+  "gate_score": null,
+  "sources": [
+    {
+      "chunk_id": "reference/simple_stmts#the-assert-statement:160-32:65-212",
+      "document_title": "7. Simple statements",
+      "section_title": "7.3. The assert statement",
+      "source_url": "https://docs.python.org/release/3.12.8/reference/simple_stmts.html#the-assert-statement",
+      "text": "assert expression1, expression2, is equivalent to\n\nif __debug__:\n    if not expression1: raise AssertionError(expression2)\n\nThese equivalences assume that __debug__ and AssertionError refer to the built-in variables with those names. In the current implementation, the built-in variable __debug__ is True under normal circumstances, False when optimization is requested (command line option -O). The current code generator emits no code for an assert statement when optimization is requested at compile time. Note that it is unnecessary to include the source code for the expression that failed in the error message; it will be displayed as part of the stack trace.\n\n",
+      "rank": 1,
+      "score": 53.283242997797366,
+      "components": null
+    },
+    {
+      "chunk_id": "reference/simple_stmts#the-global-statement:160-32:70-203",
+      "document_title": "7. Simple statements",
+      "section_title": "7.12. The global statement",
+      "source_url": "https://docs.python.org/release/3.12.8/reference/simple_stmts.html#the-global-statement",
+      "text": "entire scope of a function or class body. A SyntaxError is raised if a variable is used or assigned to prior to its global declaration in the scope.\n\nProgrammer’s note: global is a directive to the parser. It applies only to code parsed at the same time as the global statement. In particular, a global statement contained in a string or code object supplied to the built-in exec() function does not affect the code block containing the function call, and code contained in such a string is unaffected by global statements in the code containing the function call. The same applies to the eval() and compile() functions.",
+      "rank": 2,
+      "score": 25.497022621520976,
+      "components": null
+    },
+    {
+      "chunk_id": "tutorial/modules#compiled-python-files:160-32:239-370",
+      "document_title": "6. Modules",
+      "section_title": "6.1.3. “Compiled” Python files",
+      "source_url": "https://docs.python.org/release/3.12.8/tutorial/modules.html#compiled-python-files",
+      "text": "-source (compiled only) distribution, the compiled module must be in the source directory, and there must not be a source module.\n\nSome tips for experts:\n\nYou can use the -O or -OO switches on the Python command to reduce the size of a compiled module. The -O switch removes assert statements, the -OO switch removes both assert statements and __doc__ strings. Since some programs may rely on having these available, you should only use this option if you know what you’re doing. “Optimized” modules have an opt- tag and are usually smaller. Future releases may change the effects of optimization.\n\n",
+      "rank": 3,
+      "score": 24.745007841094893,
+      "components": null
+    }
+  ],
+  "latency_seconds": 48.946793828999944,
+  "attempts": [
+    {
+      "payload": {
+        "question": "What code does the documented Python implementation emit for an assert statement when optimization is requested at compile time?",
+        "evidence": [
+          {
+            "chunk_id": "reference/simple_stmts#the-assert-statement:160-32:65-212",
+            "document_title": "7. Simple statements",
+            "section_title": "7.3. The assert statement",
+            "source_url": "https://docs.python.org/release/3.12.8/reference/simple_stmts.html#the-assert-statement",
+            "text": "assert expression1, expression2, is equivalent to\n\nif __debug__:\n    if not expression1: raise AssertionError(expression2)\n\nThese equivalences assume that __debug__ and AssertionError refer to the built-in variables with those names. In the current implementation, the built-in variable __debug__ is True under normal circumstances, False when optimization is requested (command line option -O). The current code generator emits no code for an assert statement when optimization is requested at compile time. Note that it is unnecessary to include the source code for the expression that failed in the error message; it will be displayed as part of the stack trace.\n\n"
+          },
+          {
+            "chunk_id": "reference/simple_stmts#the-global-statement:160-32:70-203",
+            "document_title": "7. Simple statements",
+            "section_title": "7.12. The global statement",
+            "source_url": "https://docs.python.org/release/3.12.8/reference/simple_stmts.html#the-global-statement",
+            "text": "entire scope of a function or class body. A SyntaxError is raised if a variable is used or assigned to prior to its global declaration in the scope.\n\nProgrammer’s note: global is a directive to the parser. It applies only to code parsed at the same time as the global statement. In particular, a global statement contained in a string or code object supplied to the built-in exec() function does not affect the code block containing the function call, and code contained in such a string is unaffected by global statements in the code containing the function call. The same applies to the eval() and compile() functions."
+          },
+          {
+            "chunk_id": "tutorial/modules#compiled-python-files:160-32:239-370",
+            "document_title": "6. Modules",
+            "section_title": "6.1.3. “Compiled” Python files",
+            "source_url": "https://docs.python.org/release/3.12.8/tutorial/modules.html#compiled-python-files",
+            "text": "-source (compiled only) distribution, the compiled module must be in the source directory, and there must not be a source module.\n\nSome tips for experts:\n\nYou can use the -O or -OO switches on the Python command to reduce the size of a compiled module. The -O switch removes assert statements, the -OO switch removes both assert statements and __doc__ strings. Since some programs may rely on having these available, you should only use this option if you know what you’re doing. “Optimized” modules have an opt- tag and are usually smaller. Future releases may change the effects of optimization.\n\n"
+          }
+        ]
+      },
+      "raw": "{\"status\": \"abstained\", \"answer\": \"\", \"claims\": [{\"text\": \"It is unnecessary to include the source code for the expression that failed in the error message; it will be displayed as part of the stack trace.\", \"citation_ids\": []}], \"abstention_reason\": \"Missing information on what code is emitted when optimization is requested at compile time.\"}",
+      "returned_model": "llama3.2:3b"
+    },
+    {
+      "payload": {
+        "question": "What code does the documented Python implementation emit for an assert statement when optimization is requested at compile time?",
+        "evidence": [
+          {
+            "chunk_id": "reference/simple_stmts#the-assert-statement:160-32:65-212",
+            "document_title": "7. Simple statements",
+            "section_title": "7.3. The assert statement",
+            "source_url": "https://docs.python.org/release/3.12.8/reference/simple_stmts.html#the-assert-statement",
+            "text": "assert expression1, expression2, is equivalent to\n\nif __debug__:\n    if not expression1: raise AssertionError(expression2)\n\nThese equivalences assume that __debug__ and AssertionError refer to the built-in variables with those names. In the current implementation, the built-in variable __debug__ is True under normal circumstances, False when optimization is requested (command line option -O). The current code generator emits no code for an assert statement when optimization is requested at compile time. Note that it is unnecessary to include the source code for the expression that failed in the error message; it will be displayed as part of the stack trace.\n\n"
+          },
+          {
+            "chunk_id": "reference/simple_stmts#the-global-statement:160-32:70-203",
+            "document_title": "7. Simple statements",
+            "section_title": "7.12. The global statement",
+            "source_url": "https://docs.python.org/release/3.12.8/reference/simple_stmts.html#the-global-statement",
+            "text": "entire scope of a function or class body. A SyntaxError is raised if a variable is used or assigned to prior to its global declaration in the scope.\n\nProgrammer’s note: global is a directive to the parser. It applies only to code parsed at the same time as the global statement. In particular, a global statement contained in a string or code object supplied to the built-in exec() function does not affect the code block containing the function call, and code contained in such a string is unaffected by global statements in the code containing the function call. The same applies to the eval() and compile() functions."
+          },
+          {
+            "chunk_id": "tutorial/modules#compiled-python-files:160-32:239-370",
+            "document_title": "6. Modules",
+            "section_title": "6.1.3. “Compiled” Python files",
+            "source_url": "https://docs.python.org/release/3.12.8/tutorial/modules.html#compiled-python-files",
+            "text": "-source (compiled only) distribution, the compiled module must be in the source directory, and there must not be a source module.\n\nSome tips for experts:\n\nYou can use the -O or -OO switches on the Python command to reduce the size of a compiled module. The -O switch removes assert statements, the -OO switch removes both assert statements and __doc__ strings. Since some programs may rely on having these available, you should only use this option if you know what you’re doing. “Optimized” modules have an opt- tag and are usually smaller. Future releases may change the effects of optimization.\n\n"
+          }
+        ],
+        "correction": "Invalid abstention"
+      },
+      "raw": "{\"status\": \"abstained\", \"answer\": \"\", \"claims\": [{\"text\": \"The current code generator emits no code for an assert statement when optimization is requested at compile time.\", \"citation_ids\": [\"reference/simple_stmts#the-assert-statement:160-32:65-212\"]}], \"abstention_reason\": \"Missing information on the emitted code\"}",
+      "returned_model": "llama3.2:3b"
+    }
+  ],
+  "cited_chunk_ids": [],
+  "citation_validation": "schema_or_citation_rejected"
+}

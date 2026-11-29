@@ -1,0 +1,126 @@
+{
+  "question_id": "eval-043",
+  "question": "Which planet does the moon Ganymede orbit?",
+  "question_type": "unanswerable",
+  "answerable": false,
+  "expected_answer": null,
+  "required_evidence_groups": [],
+  "supporting_doc_ids": [],
+  "review_status": "AI-assisted; pending manual verification",
+  "unanswerable_kind": "out_of_domain",
+  "unanswerable_reason": "The corpus contains no astronomical source identifying that moon’s parent planet.",
+  "absence_search_terms": [
+    "ganymede"
+  ],
+  "status": "invalid_response",
+  "error": "Response failed schema or citation checks",
+  "generation": {
+    "provider": "ollama",
+    "requested_model": "llama3.2:3b",
+    "returned_model": "llama3.2:3b",
+    "temperature": 0,
+    "seed": 42,
+    "timeout_seconds": 60,
+    "attempts": 2
+  },
+  "gate_threshold": null,
+  "gate_score": null,
+  "sources": [
+    {
+      "chunk_id": "library/json#character-encodings:160-32:93-235",
+      "document_title": "json — JSON encoder and decoder",
+      "section_title": "Character Encodings",
+      "source_url": "https://docs.python.org/release/3.12.8/library/json.html#character-encodings",
+      "text": "parameter, this module is defined strictly in terms of conversion between Python objects and Unicode strings, and thus does not otherwise directly address the issue of character encodings.\n\nThe RFC prohibits adding a byte order mark (BOM) to the start of a JSON text, and this module’s serializer does not add a BOM to its output. The RFC permits, but does not require, JSON deserializers to ignore an initial BOM in their input. This module’s deserializer raises a ValueError when an initial BOM is present.\n\nThe RFC does not explicitly forbid JSON strings which contain byte sequences that don’t correspond to valid Unicode characters (e.g. ",
+      "rank": 1,
+      "score": 8.940274079232443,
+      "components": null
+    },
+    {
+      "chunk_id": "library/json#character-encodings:160-32:203-283",
+      "document_title": "json — JSON encoder and decoder",
+      "section_title": "Character Encodings",
+      "source_url": "https://docs.python.org/release/3.12.8/library/json.html#character-encodings",
+      "text": "BOM is present.\n\nThe RFC does not explicitly forbid JSON strings which contain byte sequences that don’t correspond to valid Unicode characters (e.g. unpaired UTF-16 surrogates), but it does note that they may cause interoperability problems. By default, this module accepts and outputs (when present in the original str) code points for such sequences.",
+      "rank": 2,
+      "score": 8.543505243403139,
+      "components": null
+    },
+    {
+      "chunk_id": "library/tempfile#module-tempfile:160-32:3127-3275",
+      "document_title": "tempfile — Generate temporary files and directories",
+      "section_title": "tempfile — Generate temporary files and directories",
+      "source_url": "https://docs.python.org/release/3.12.8/library/tempfile.html#module-tempfile",
+      "text": "the filename prefix used to create temporary files. This does not contain the directory component.\n\ntempfile.gettempprefixb()\n\nSame as gettempprefix() but the return value is in bytes.\n\nAdded in version 3.5.\n\nThe module uses a global variable to store the name of the directory used for temporary files returned by gettempdir(). It can be set directly to override the selection process, but this is discouraged. All functions in this module take a dir argument which can be used to specify the directory. This is the recommended approach that does not surprise other unsuspecting code by changing global API behavior.\n\ntempfile.tempdir\n\n",
+      "rank": 3,
+      "score": 8.266947638750901,
+      "components": null
+    }
+  ],
+  "latency_seconds": 45.74476875499931,
+  "attempts": [
+    {
+      "payload": {
+        "question": "Which planet does the moon Ganymede orbit?",
+        "evidence": [
+          {
+            "chunk_id": "library/json#character-encodings:160-32:93-235",
+            "document_title": "json — JSON encoder and decoder",
+            "section_title": "Character Encodings",
+            "source_url": "https://docs.python.org/release/3.12.8/library/json.html#character-encodings",
+            "text": "parameter, this module is defined strictly in terms of conversion between Python objects and Unicode strings, and thus does not otherwise directly address the issue of character encodings.\n\nThe RFC prohibits adding a byte order mark (BOM) to the start of a JSON text, and this module’s serializer does not add a BOM to its output. The RFC permits, but does not require, JSON deserializers to ignore an initial BOM in their input. This module’s deserializer raises a ValueError when an initial BOM is present.\n\nThe RFC does not explicitly forbid JSON strings which contain byte sequences that don’t correspond to valid Unicode characters (e.g. "
+          },
+          {
+            "chunk_id": "library/json#character-encodings:160-32:203-283",
+            "document_title": "json — JSON encoder and decoder",
+            "section_title": "Character Encodings",
+            "source_url": "https://docs.python.org/release/3.12.8/library/json.html#character-encodings",
+            "text": "BOM is present.\n\nThe RFC does not explicitly forbid JSON strings which contain byte sequences that don’t correspond to valid Unicode characters (e.g. unpaired UTF-16 surrogates), but it does note that they may cause interoperability problems. By default, this module accepts and outputs (when present in the original str) code points for such sequences."
+          },
+          {
+            "chunk_id": "library/tempfile#module-tempfile:160-32:3127-3275",
+            "document_title": "tempfile — Generate temporary files and directories",
+            "section_title": "tempfile — Generate temporary files and directories",
+            "source_url": "https://docs.python.org/release/3.12.8/library/tempfile.html#module-tempfile",
+            "text": "the filename prefix used to create temporary files. This does not contain the directory component.\n\ntempfile.gettempprefixb()\n\nSame as gettempprefix() but the return value is in bytes.\n\nAdded in version 3.5.\n\nThe module uses a global variable to store the name of the directory used for temporary files returned by gettempdir(). It can be set directly to override the selection process, but this is discouraged. All functions in this module take a dir argument which can be used to specify the directory. This is the recommended approach that does not surprise other unsuspecting code by changing global API behavior.\n\ntempfile.tempdir\n\n"
+          }
+        ]
+      },
+      "raw": "{\"status\": \"abstained\", \"answer\": \"\", \"claims\": [{\"text\": \"\", \"citation_ids\": []}], \"abstention_reason\": \"Missing essential part: 'Which planet does the moon Ganymede orbit?' is not related to character encodings or temporary files.\"}",
+      "returned_model": "llama3.2:3b"
+    },
+    {
+      "payload": {
+        "question": "Which planet does the moon Ganymede orbit?",
+        "evidence": [
+          {
+            "chunk_id": "library/json#character-encodings:160-32:93-235",
+            "document_title": "json — JSON encoder and decoder",
+            "section_title": "Character Encodings",
+            "source_url": "https://docs.python.org/release/3.12.8/library/json.html#character-encodings",
+            "text": "parameter, this module is defined strictly in terms of conversion between Python objects and Unicode strings, and thus does not otherwise directly address the issue of character encodings.\n\nThe RFC prohibits adding a byte order mark (BOM) to the start of a JSON text, and this module’s serializer does not add a BOM to its output. The RFC permits, but does not require, JSON deserializers to ignore an initial BOM in their input. This module’s deserializer raises a ValueError when an initial BOM is present.\n\nThe RFC does not explicitly forbid JSON strings which contain byte sequences that don’t correspond to valid Unicode characters (e.g. "
+          },
+          {
+            "chunk_id": "library/json#character-encodings:160-32:203-283",
+            "document_title": "json — JSON encoder and decoder",
+            "section_title": "Character Encodings",
+            "source_url": "https://docs.python.org/release/3.12.8/library/json.html#character-encodings",
+            "text": "BOM is present.\n\nThe RFC does not explicitly forbid JSON strings which contain byte sequences that don’t correspond to valid Unicode characters (e.g. unpaired UTF-16 surrogates), but it does note that they may cause interoperability problems. By default, this module accepts and outputs (when present in the original str) code points for such sequences."
+          },
+          {
+            "chunk_id": "library/tempfile#module-tempfile:160-32:3127-3275",
+            "document_title": "tempfile — Generate temporary files and directories",
+            "section_title": "tempfile — Generate temporary files and directories",
+            "source_url": "https://docs.python.org/release/3.12.8/library/tempfile.html#module-tempfile",
+            "text": "the filename prefix used to create temporary files. This does not contain the directory component.\n\ntempfile.gettempprefixb()\n\nSame as gettempprefix() but the return value is in bytes.\n\nAdded in version 3.5.\n\nThe module uses a global variable to store the name of the directory used for temporary files returned by gettempdir(). It can be set directly to override the selection process, but this is discouraged. All functions in this module take a dir argument which can be used to specify the directory. This is the recommended approach that does not surprise other unsuspecting code by changing global API behavior.\n\ntempfile.tempdir\n\n"
+          }
+        ],
+        "correction": "Invalid abstention"
+      },
+      "raw": "{\"status\": \"abstained\", \"answer\": \"\", \"claims\": [{\"text\": \"The RFC prohibits adding a byte order mark (BOM) to the start of a JSON text, and this module\\u2019s serializer does not add a BOM to its output.\", \"citation_ids\": []}, {\"text\": \"By default, this module accepts and outputs (when present in the original str) code points for such sequences.\", \"citation_ids\": []}], \"abstention_reason\": \"Missing information about the moon Ganymede\"}",
+      "returned_model": "llama3.2:3b"
+    }
+  ],
+  "cited_chunk_ids": [],
+  "citation_validation": "schema_or_citation_rejected"
+}

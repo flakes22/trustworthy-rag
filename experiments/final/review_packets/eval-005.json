@@ -1,0 +1,27 @@
+{
+  "question_id": "eval-005",
+  "response_sha256": "20c0348ab9d0e35119da4fc042b36f5a5e03e18fdc804324c586d813b6edf3f0",
+  "faithfulness_prompts": [
+    {
+      "instruction": "Split the quoted claim into individual factual assertions if needed. Using ONLY the attached cited passages, mark each supported, unsupported (insufficient evidence), or contradicted (explicit conflict). Give a brief justification. Do not use a reference answer or world knowledge.",
+      "claim": "pseudo-fields which are ClassVar or InitVar.",
+      "cited_passages": {
+        "library/dataclasses#module-contents:160-32:3048-3166": "pseudo-fields which are ClassVar or InitVar.\n\ndataclasses.asdict(obj, *, dict_factory=dict)\n\nConverts the dataclass obj to a dict (by using the factory function dict_factory). Each dataclass is converted to a dict of its fields, as name: value pairs. dataclasses, dicts, lists, and tuples are recursed into. Other objects are copied with copy.deepcopy().\n\nExample of using asdict() on nested dataclasses:\n\n"
+      }
+    },
+    {
+      "instruction": "Split the quoted claim into individual factual assertions if needed. Using ONLY the attached cited passages, mark each supported, unsupported (insufficient evidence), or contradicted (explicit conflict). Give a brief justification. Do not use a reference answer or world knowledge.",
+      "claim": "Does not return pseudo-fields which are ClassVar or InitVar.",
+      "cited_passages": {
+        "library/dataclasses#module-contents:160-32:2968-3080": "function.\n\nOther attributes may exist, but they are private and must not be inspected or relied on.\n\ndataclasses.fields(class_or_instance)\n\nReturns a tuple of Field objects that define the fields for this dataclass. Accepts either a dataclass, or an instance of a dataclass. Raises TypeError if not passed a dataclass or instance of one. Does not return pseudo-fields which are ClassVar or InitVar.\n\ndataclasses.asdict(obj, *, dict_factory=dict)\n\n"
+      }
+    }
+  ],
+  "correctness_prompt": {
+    "instruction": "Compare the displayed answer with the question and reference answer. Mark correct only if it answers all essential parts without a material error. Assess correctness independently of citations.",
+    "question": "Does dataclasses.fields() include an InitVar pseudo-field?",
+    "answer": "Does not return pseudo-fields which are ClassVar or InitVar.",
+    "reference": "No. An InitVar is an init-only pseudo-field and fields() omits it.",
+    "answerable": true
+  }
+}

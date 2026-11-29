@@ -1,0 +1,142 @@
+{
+  "question_id": "eval-020",
+  "question": "A delayed callback was scheduled on a threading timer. At what stage can I still withdraw it with cancel()?",
+  "question_type": "paraphrased",
+  "answerable": true,
+  "expected_answer": "Cancellation works only while the timer is waiting for the action to start.",
+  "required_evidence_groups": [
+    {
+      "group_id": "g1",
+      "answer_point": "Cancellation works only while the timer is waiting for the action to start.",
+      "passages": [
+        {
+          "passage_id": "library/threading#timer-objects@1038-1165",
+          "doc_id": "library/threading",
+          "section_anchor": "timer-objects",
+          "char_start": 1038,
+          "char_end": 1165,
+          "text": "Stop the timer, and cancel the execution of the timer’s action. This will only work if the timer is still in its waiting stage.",
+          "source_url": "https://docs.python.org/release/3.12.8/library/threading.html#threading.Timer.cancel",
+          "matching_chunk_ids": [
+            "library/threading#timer-objects:160-32:216-277"
+          ]
+        }
+      ]
+    }
+  ],
+  "supporting_doc_ids": [
+    "library/threading"
+  ],
+  "review_status": "AI-assisted; pending manual verification",
+  "status": "invalid_response",
+  "error": "Response failed schema or citation checks",
+  "generation": {
+    "provider": "ollama",
+    "requested_model": "llama3.2:3b",
+    "returned_model": "llama3.2:3b",
+    "temperature": 0,
+    "seed": 42,
+    "timeout_seconds": 60,
+    "attempts": 2
+  },
+  "gate_threshold": null,
+  "gate_score": null,
+  "sources": [
+    {
+      "chunk_id": "library/threading#timer-objects:160-32:216-277",
+      "document_title": "threading — Thread-based parallelism",
+      "section_title": "Timer Objects",
+      "source_url": "https://docs.python.org/release/3.12.8/library/threading.html#timer-objects",
+      "text": "(the default) then an empty dict will be used.\n\nChanged in version 3.3: changed from a factory function to a class.\n\ncancel()\n\nStop the timer, and cancel the execution of the timer’s action. This will only work if the timer is still in its waiting stage.",
+      "rank": 1,
+      "score": 51.01430078611174,
+      "components": null
+    },
+    {
+      "chunk_id": "library/threading#timer-objects:160-32:115-248",
+      "document_title": "threading — Thread-based parallelism",
+      "section_title": "Timer Objects",
+      "source_url": "https://docs.python.org/release/3.12.8/library/threading.html#timer-objects",
+      "text": ", world\")\n\nt = Timer(30.0, hello)\nt.start()  # after 30 seconds, \"hello, world\" will be printed\n\nclass threading.Timer(interval, function, args=None, kwargs=None)\n\nCreate a timer that will run function with arguments args and keyword arguments kwargs, after interval seconds have passed. If args is None (the default) then an empty list will be used. If kwargs is None (the default) then an empty dict will be used.\n\nChanged in version 3.3: changed from a factory function to a class.\n\ncancel()\n\n",
+      "rank": 2,
+      "score": 33.893263035576645,
+      "components": null
+    },
+    {
+      "chunk_id": "library/threading#timer-objects:160-32:0-147",
+      "document_title": "threading — Thread-based parallelism",
+      "section_title": "Timer Objects",
+      "source_url": "https://docs.python.org/release/3.12.8/library/threading.html#timer-objects",
+      "text": "This class represents an action that should be run only after a certain amount of time has passed — a timer. Timer is a subclass of Thread and as such also functions as an example of creating custom threads.\n\nTimers are started, as with threads, by calling their Timer.start method. The timer can be stopped (before its action has begun) by calling the cancel() method. The interval the timer will wait before executing its action may not be exactly the same as the interval specified by the user.\n\nFor example:\n\ndef hello():\n    print(\"hello, world\")\n\nt = Timer(30.0, hello)\nt.start()  # after 30 seconds, \"hello, world\" will be printed\n\n",
+      "rank": 3,
+      "score": 28.53395853694902,
+      "components": null
+    }
+  ],
+  "latency_seconds": 56.525480746999165,
+  "attempts": [
+    {
+      "payload": {
+        "question": "A delayed callback was scheduled on a threading timer. At what stage can I still withdraw it with cancel()?",
+        "evidence": [
+          {
+            "chunk_id": "library/threading#timer-objects:160-32:216-277",
+            "document_title": "threading — Thread-based parallelism",
+            "section_title": "Timer Objects",
+            "source_url": "https://docs.python.org/release/3.12.8/library/threading.html#timer-objects",
+            "text": "(the default) then an empty dict will be used.\n\nChanged in version 3.3: changed from a factory function to a class.\n\ncancel()\n\nStop the timer, and cancel the execution of the timer’s action. This will only work if the timer is still in its waiting stage."
+          },
+          {
+            "chunk_id": "library/threading#timer-objects:160-32:115-248",
+            "document_title": "threading — Thread-based parallelism",
+            "section_title": "Timer Objects",
+            "source_url": "https://docs.python.org/release/3.12.8/library/threading.html#timer-objects",
+            "text": ", world\")\n\nt = Timer(30.0, hello)\nt.start()  # after 30 seconds, \"hello, world\" will be printed\n\nclass threading.Timer(interval, function, args=None, kwargs=None)\n\nCreate a timer that will run function with arguments args and keyword arguments kwargs, after interval seconds have passed. If args is None (the default) then an empty list will be used. If kwargs is None (the default) then an empty dict will be used.\n\nChanged in version 3.3: changed from a factory function to a class.\n\ncancel()\n\n"
+          },
+          {
+            "chunk_id": "library/threading#timer-objects:160-32:0-147",
+            "document_title": "threading — Thread-based parallelism",
+            "section_title": "Timer Objects",
+            "source_url": "https://docs.python.org/release/3.12.8/library/threading.html#timer-objects",
+            "text": "This class represents an action that should be run only after a certain amount of time has passed — a timer. Timer is a subclass of Thread and as such also functions as an example of creating custom threads.\n\nTimers are started, as with threads, by calling their Timer.start method. The timer can be stopped (before its action has begun) by calling the cancel() method. The interval the timer will wait before executing its action may not be exactly the same as the interval specified by the user.\n\nFor example:\n\ndef hello():\n    print(\"hello, world\")\n\nt = Timer(30.0, hello)\nt.start()  # after 30 seconds, \"hello, world\" will be printed\n\n"
+          }
+        ]
+      },
+      "raw": "{\"status\": \"answered\", \"answer\": \"You can still withdraw it with cancel() when the timer is still in its waiting stage.\", \"claims\": [\n  {\"text\": \"Stop the timer, and cancel the execution of the timer\\u2019s action. This will only work if the timer is still in its waiting stage.\", \"citation_ids\": [\"library/threading#timer-objects:160-32:216-277\"]},\n  {\"text\": \"The timer can be stopped (before its action has begun) by calling the cancel() method.\", \"citation_ids\": [\"library/threading#timer-objects:160-32:115-248\"]}\n]}",
+      "returned_model": "llama3.2:3b"
+    },
+    {
+      "payload": {
+        "question": "A delayed callback was scheduled on a threading timer. At what stage can I still withdraw it with cancel()?",
+        "evidence": [
+          {
+            "chunk_id": "library/threading#timer-objects:160-32:216-277",
+            "document_title": "threading — Thread-based parallelism",
+            "section_title": "Timer Objects",
+            "source_url": "https://docs.python.org/release/3.12.8/library/threading.html#timer-objects",
+            "text": "(the default) then an empty dict will be used.\n\nChanged in version 3.3: changed from a factory function to a class.\n\ncancel()\n\nStop the timer, and cancel the execution of the timer’s action. This will only work if the timer is still in its waiting stage."
+          },
+          {
+            "chunk_id": "library/threading#timer-objects:160-32:115-248",
+            "document_title": "threading — Thread-based parallelism",
+            "section_title": "Timer Objects",
+            "source_url": "https://docs.python.org/release/3.12.8/library/threading.html#timer-objects",
+            "text": ", world\")\n\nt = Timer(30.0, hello)\nt.start()  # after 30 seconds, \"hello, world\" will be printed\n\nclass threading.Timer(interval, function, args=None, kwargs=None)\n\nCreate a timer that will run function with arguments args and keyword arguments kwargs, after interval seconds have passed. If args is None (the default) then an empty list will be used. If kwargs is None (the default) then an empty dict will be used.\n\nChanged in version 3.3: changed from a factory function to a class.\n\ncancel()\n\n"
+          },
+          {
+            "chunk_id": "library/threading#timer-objects:160-32:0-147",
+            "document_title": "threading — Thread-based parallelism",
+            "section_title": "Timer Objects",
+            "source_url": "https://docs.python.org/release/3.12.8/library/threading.html#timer-objects",
+            "text": "This class represents an action that should be run only after a certain amount of time has passed — a timer. Timer is a subclass of Thread and as such also functions as an example of creating custom threads.\n\nTimers are started, as with threads, by calling their Timer.start method. The timer can be stopped (before its action has begun) by calling the cancel() method. The interval the timer will wait before executing its action may not be exactly the same as the interval specified by the user.\n\nFor example:\n\ndef hello():\n    print(\"hello, world\")\n\nt = Timer(30.0, hello)\nt.start()  # after 30 seconds, \"hello, world\" will be printed\n\n"
+          }
+        ],
+        "correction": "Answer must consist of complete cited sentences"
+      },
+      "raw": "{\"status\": \"abstained\", \"answer\": \"\", \"claims\": [{\"text\": \"This will only work if the timer is still in its waiting stage.\", \"citation_ids\": [\"library/threading#timer-objects:160-32:216-277\"]}], \"abstention_reason\": \"The stage at which a delayed callback can be withdrawn with cancel() is not specified.\"}",
+      "returned_model": "llama3.2:3b"
+    }
+  ],
+  "cited_chunk_ids": [],
+  "citation_validation": "schema_or_citation_rejected"
+}

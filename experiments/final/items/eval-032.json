@@ -1,0 +1,173 @@
+{
+  "question_id": "eval-032",
+  "question": "I feed re.finditer matches straight into itertools.pairwise to examine gaps. In what order do the matches arrive, can they overlap, and how many pairs result from exactly one match?",
+  "question_type": "multi_document",
+  "answerable": true,
+  "expected_answer": "finditer yields non-overlapping matches from left to right. pairwise yields no pair for a single match.",
+  "required_evidence_groups": [
+    {
+      "group_id": "g1",
+      "answer_point": "finditer supplies ordered, non-overlapping matches.",
+      "passages": [
+        {
+          "passage_id": "library/re#functions@5332-5560",
+          "doc_id": "library/re",
+          "section_anchor": "functions",
+          "char_start": 5332,
+          "char_end": 5560,
+          "text": "Return an iterator yielding Match objects over all non-overlapping matches for the RE pattern in string. The string is scanned left-to-right, and matches are returned in the order found. Empty matches are included in the result.",
+          "source_url": "https://docs.python.org/release/3.12.8/library/re.html#re.finditer",
+          "matching_chunk_ids": [
+            "library/re#functions:160-32:1405-1554"
+          ]
+        }
+      ]
+    },
+    {
+      "group_id": "g2",
+      "answer_point": "pairwise has no output with fewer than two inputs.",
+      "passages": [
+        {
+          "passage_id": "library/itertools#itertool-functions@12440-12596",
+          "doc_id": "library/itertools",
+          "section_anchor": "itertool-functions",
+          "char_start": 12440,
+          "char_end": 12596,
+          "text": "The number of 2-tuples in the output iterator will be one fewer than the number of inputs. It will be empty if the input iterable has fewer than two values.",
+          "source_url": "https://docs.python.org/release/3.12.8/library/itertools.html#itertools.pairwise",
+          "matching_chunk_ids": [
+            "library/itertools#itertool-functions:160-32:3347-3493"
+          ]
+        }
+      ]
+    }
+  ],
+  "supporting_doc_ids": [
+    "library/itertools",
+    "library/re"
+  ],
+  "review_status": "AI-assisted; pending manual verification",
+  "necessity_check": [
+    {
+      "doc_id": "library/re",
+      "supplies": "g1",
+      "missing_if_used_alone": "pairwise has no output with fewer than two inputs.",
+      "api_probe": "finditer"
+    },
+    {
+      "doc_id": "library/itertools",
+      "supplies": "g2",
+      "missing_if_used_alone": "finditer supplies ordered, non-overlapping matches.",
+      "api_probe": "pairwise"
+    }
+  ],
+  "status": "invalid_response",
+  "error": "Response failed schema or citation checks",
+  "generation": {
+    "provider": "ollama",
+    "requested_model": "llama3.2:3b",
+    "returned_model": "llama3.2:3b",
+    "temperature": 0,
+    "seed": 42,
+    "timeout_seconds": 60,
+    "attempts": 2
+  },
+  "gate_threshold": null,
+  "gate_score": null,
+  "sources": [
+    {
+      "chunk_id": "library/re#functions:160-32:1405-1554",
+      "document_title": "re — Regular expression operations",
+      "section_title": "Functions",
+      "source_url": "https://docs.python.org/release/3.12.8/library/re.html#functions",
+      "text": "'set width=20 and height=10')\n[('width', '20'), ('height', '10')]\n\nThe expression’s behaviour can be modified by specifying a flags value. Values can be any of the flags variables, combined using bitwise OR (the | operator).\n\nChanged in version 3.7: Non-empty matches can now start just after a previous empty match.\n\nre.finditer(pattern, string, flags=0)\n\nReturn an iterator yielding Match objects over all non-overlapping matches for the RE pattern in string. The string is scanned left-to-right, and matches are returned in the order found. Empty matches are included in the result.\n\n",
+      "rank": 1,
+      "score": 55.86747211949247,
+      "components": null
+    },
+    {
+      "chunk_id": "library/re#functions:160-32:1522-1629",
+      "document_title": "re — Regular expression operations",
+      "section_title": "Functions",
+      "source_url": "https://docs.python.org/release/3.12.8/library/re.html#functions",
+      "text": "RE pattern in string. The string is scanned left-to-right, and matches are returned in the order found. Empty matches are included in the result.\n\nThe expression’s behaviour can be modified by specifying a flags value. Values can be any of the flags variables, combined using bitwise OR (the | operator).\n\nChanged in version 3.7: Non-empty matches can now start just after a previous empty match.\n\nre.sub(pattern, repl, string, count=0, flags=0)\n\n",
+      "rank": 2,
+      "score": 50.51361123421744,
+      "components": null
+    },
+    {
+      "chunk_id": "library/itertools#itertool-functions:160-32:3347-3493",
+      "document_title": "itertools — Functions creating iterators for efficient looping",
+      "section_title": "Itertool Functions",
+      "source_url": "https://docs.python.org/release/3.12.8/library/itertools.html#itertool-functions",
+      "text": "            yield element\n            next_i += step\n\nitertools.pairwise(iterable)\n\nReturn successive overlapping pairs taken from the input iterable.\n\nThe number of 2-tuples in the output iterator will be one fewer than the number of inputs. It will be empty if the input iterable has fewer than two values.\n\nRoughly equivalent to:\n\ndef pairwise(iterable):\n    # pairwise('ABCDEFG') → AB BC CD DE EF FG\n    iterator = iter(iterable)\n    a = next(iterator, None)\n    for b in iterator:\n        yield a, b\n        a = b\n\nAdded in version 3.10.\n\n",
+      "rank": 3,
+      "score": 44.826861480643586,
+      "components": null
+    }
+  ],
+  "latency_seconds": 92.11871685200094,
+  "attempts": [
+    {
+      "payload": {
+        "question": "I feed re.finditer matches straight into itertools.pairwise to examine gaps. In what order do the matches arrive, can they overlap, and how many pairs result from exactly one match?",
+        "evidence": [
+          {
+            "chunk_id": "library/re#functions:160-32:1405-1554",
+            "document_title": "re — Regular expression operations",
+            "section_title": "Functions",
+            "source_url": "https://docs.python.org/release/3.12.8/library/re.html#functions",
+            "text": "'set width=20 and height=10')\n[('width', '20'), ('height', '10')]\n\nThe expression’s behaviour can be modified by specifying a flags value. Values can be any of the flags variables, combined using bitwise OR (the | operator).\n\nChanged in version 3.7: Non-empty matches can now start just after a previous empty match.\n\nre.finditer(pattern, string, flags=0)\n\nReturn an iterator yielding Match objects over all non-overlapping matches for the RE pattern in string. The string is scanned left-to-right, and matches are returned in the order found. Empty matches are included in the result.\n\n"
+          },
+          {
+            "chunk_id": "library/re#functions:160-32:1522-1629",
+            "document_title": "re — Regular expression operations",
+            "section_title": "Functions",
+            "source_url": "https://docs.python.org/release/3.12.8/library/re.html#functions",
+            "text": "RE pattern in string. The string is scanned left-to-right, and matches are returned in the order found. Empty matches are included in the result.\n\nThe expression’s behaviour can be modified by specifying a flags value. Values can be any of the flags variables, combined using bitwise OR (the | operator).\n\nChanged in version 3.7: Non-empty matches can now start just after a previous empty match.\n\nre.sub(pattern, repl, string, count=0, flags=0)\n\n"
+          },
+          {
+            "chunk_id": "library/itertools#itertool-functions:160-32:3347-3493",
+            "document_title": "itertools — Functions creating iterators for efficient looping",
+            "section_title": "Itertool Functions",
+            "source_url": "https://docs.python.org/release/3.12.8/library/itertools.html#itertool-functions",
+            "text": "            yield element\n            next_i += step\n\nitertools.pairwise(iterable)\n\nReturn successive overlapping pairs taken from the input iterable.\n\nThe number of 2-tuples in the output iterator will be one fewer than the number of inputs. It will be empty if the input iterable has fewer than two values.\n\nRoughly equivalent to:\n\ndef pairwise(iterable):\n    # pairwise('ABCDEFG') → AB BC CD DE EF FG\n    iterator = iter(iterable)\n    a = next(iterator, None)\n    for b in iterator:\n        yield a, b\n        a = b\n\nAdded in version 3.10.\n\n"
+          }
+        ]
+      },
+      "error": "Connection or timeout error"
+    },
+    {
+      "payload": {
+        "question": "I feed re.finditer matches straight into itertools.pairwise to examine gaps. In what order do the matches arrive, can they overlap, and how many pairs result from exactly one match?",
+        "evidence": [
+          {
+            "chunk_id": "library/re#functions:160-32:1405-1554",
+            "document_title": "re — Regular expression operations",
+            "section_title": "Functions",
+            "source_url": "https://docs.python.org/release/3.12.8/library/re.html#functions",
+            "text": "'set width=20 and height=10')\n[('width', '20'), ('height', '10')]\n\nThe expression’s behaviour can be modified by specifying a flags value. Values can be any of the flags variables, combined using bitwise OR (the | operator).\n\nChanged in version 3.7: Non-empty matches can now start just after a previous empty match.\n\nre.finditer(pattern, string, flags=0)\n\nReturn an iterator yielding Match objects over all non-overlapping matches for the RE pattern in string. The string is scanned left-to-right, and matches are returned in the order found. Empty matches are included in the result.\n\n"
+          },
+          {
+            "chunk_id": "library/re#functions:160-32:1522-1629",
+            "document_title": "re — Regular expression operations",
+            "section_title": "Functions",
+            "source_url": "https://docs.python.org/release/3.12.8/library/re.html#functions",
+            "text": "RE pattern in string. The string is scanned left-to-right, and matches are returned in the order found. Empty matches are included in the result.\n\nThe expression’s behaviour can be modified by specifying a flags value. Values can be any of the flags variables, combined using bitwise OR (the | operator).\n\nChanged in version 3.7: Non-empty matches can now start just after a previous empty match.\n\nre.sub(pattern, repl, string, count=0, flags=0)\n\n"
+          },
+          {
+            "chunk_id": "library/itertools#itertool-functions:160-32:3347-3493",
+            "document_title": "itertools — Functions creating iterators for efficient looping",
+            "section_title": "Itertool Functions",
+            "source_url": "https://docs.python.org/release/3.12.8/library/itertools.html#itertool-functions",
+            "text": "            yield element\n            next_i += step\n\nitertools.pairwise(iterable)\n\nReturn successive overlapping pairs taken from the input iterable.\n\nThe number of 2-tuples in the output iterator will be one fewer than the number of inputs. It will be empty if the input iterable has fewer than two values.\n\nRoughly equivalent to:\n\ndef pairwise(iterable):\n    # pairwise('ABCDEFG') → AB BC CD DE EF FG\n    iterator = iter(iterable)\n    a = next(iterator, None)\n    for b in iterator:\n        yield a, b\n        a = b\n\nAdded in version 3.10.\n\n"
+          }
+        ]
+      },
+      "raw": "{\"status\": \"answered\", \"answer\": \"The matches arrive in the order found, can overlap, and result in exactly one pair when using re.finditer with itertools.pairwise.\", \"claims\": [\n  {\"text\": \"The string is scanned left-to-right, and matches are returned in the order found. Empty matches are included in the result.\", \"citation_ids\": [\"library/re#functions:160-32:1405-1554\"]},\n  {\"text\": \"The number of 2-tuples in the output iterator will be one fewer than the number of inputs. It will be empty if the input iterable has fewer than two values.\", \"citation_ids\": [\"library/itertools#itertool-functions:160-32:3347-3493\"]}\n]}",
+      "returned_model": "llama3.2:3b"
+    }
+  ],
+  "cited_chunk_ids": [],
+  "citation_validation": "schema_or_citation_rejected"
+}

@@ -1,0 +1,131 @@
+{
+  "question_id": "eval-047",
+  "question": "Which negative wbits values does zlib.compressobj accept to produce raw DEFLATE data in Python 3.12.8?",
+  "question_type": "unanswerable",
+  "answerable": false,
+  "expected_answer": null,
+  "required_evidence_groups": [],
+  "supporting_doc_ids": [],
+  "review_status": "AI-assisted; pending manual verification",
+  "unanswerable_kind": "in_domain_missing",
+  "unanswerable_reason": "The ZIP page discusses DEFLATE and mentions zlib. The compressor constructor’s wbits range is absent.",
+  "absence_search_terms": [
+    "deflate",
+    "compressobj",
+    "wbits"
+  ],
+  "status": "abstained",
+  "answer": "The available documents do not contain sufficient information to answer this question.",
+  "claims": [],
+  "abstention_reason": "Missing information on zlib.compressobj parameters.",
+  "generation": {
+    "provider": "ollama",
+    "requested_model": "llama3.2:3b",
+    "returned_model": "llama3.2:3b",
+    "temperature": 0,
+    "seed": 42,
+    "timeout_seconds": 60,
+    "attempts": 2
+  },
+  "abstention_origin": "model",
+  "gate_threshold": null,
+  "gate_score": null,
+  "sources": [
+    {
+      "chunk_id": "library/functools#module-functools:160-32:867-981",
+      "document_title": "functools — Higher-order functions and operations on callable objects",
+      "section_title": "functools — Higher-order functions and operations on callable objects",
+      "source_url": "https://docs.python.org/release/3.12.8/library/functools.html#module-functools",
+      "text": "). See How do I cache method calls? for more details on how this differs from cached_property().\n\nAdded in version 3.8.\n\nChanged in version 3.12: Prior to Python 3.12, cached_property included an undocumented lock to ensure that in multi-threaded usage the getter function was guaranteed to run only once per instance. However, the lock was per-property, not per-instance, which could result in unacceptably high lock contention. In Python 3.12+ this locking is removed.\n\n",
+      "rank": 1,
+      "score": 18.7619738423857,
+      "components": null
+    },
+    {
+      "chunk_id": "library/functools#module-functools:160-32:949-1061",
+      "document_title": "functools — Higher-order functions and operations on callable objects",
+      "section_title": "functools — Higher-order functions and operations on callable objects",
+      "source_url": "https://docs.python.org/release/3.12.8/library/functools.html#module-functools",
+      "text": "per-property, not per-instance, which could result in unacceptably high lock contention. In Python 3.12+ this locking is removed.\n\nfunctools.cmp_to_key(func)\n\nTransform an old-style comparison function to a key function. Used with tools that accept key functions (such as sorted(), min(), max(), heapq.nlargest(), heapq.nsmallest(), itertools.groupby()). ",
+      "rank": 2,
+      "score": 18.325599719512244,
+      "components": null
+    },
+    {
+      "chunk_id": "library/io#i-o-base-classes:160-32:1878-2011",
+      "document_title": "io — Core tools for working with streams",
+      "section_title": "I/O Base Classes",
+      "source_url": "https://docs.python.org/release/3.12.8/library/io.html#i-o-base-classes",
+      "text": ", None, or negative, data is read and returned until EOF is reached. An empty bytes object is returned if the stream is already at EOF.\n\nIf the argument is positive, and the underlying raw stream is not interactive, multiple raw reads may be issued to satisfy the byte count (unless EOF is reached first). But for interactive raw streams, at most one raw read will be issued, and a short result does not imply that EOF is imminent.\n\nA BlockingIOError is raised if the underlying raw stream is in non blocking-mode, and has no data available at the moment.\n\nread1(size=-1, /)\n\n",
+      "rank": 3,
+      "score": 17.7243431940595,
+      "components": null
+    }
+  ],
+  "latency_seconds": 40.69424818399966,
+  "attempts": [
+    {
+      "payload": {
+        "question": "Which negative wbits values does zlib.compressobj accept to produce raw DEFLATE data in Python 3.12.8?",
+        "evidence": [
+          {
+            "chunk_id": "library/functools#module-functools:160-32:867-981",
+            "document_title": "functools — Higher-order functions and operations on callable objects",
+            "section_title": "functools — Higher-order functions and operations on callable objects",
+            "source_url": "https://docs.python.org/release/3.12.8/library/functools.html#module-functools",
+            "text": "). See How do I cache method calls? for more details on how this differs from cached_property().\n\nAdded in version 3.8.\n\nChanged in version 3.12: Prior to Python 3.12, cached_property included an undocumented lock to ensure that in multi-threaded usage the getter function was guaranteed to run only once per instance. However, the lock was per-property, not per-instance, which could result in unacceptably high lock contention. In Python 3.12+ this locking is removed.\n\n"
+          },
+          {
+            "chunk_id": "library/functools#module-functools:160-32:949-1061",
+            "document_title": "functools — Higher-order functions and operations on callable objects",
+            "section_title": "functools — Higher-order functions and operations on callable objects",
+            "source_url": "https://docs.python.org/release/3.12.8/library/functools.html#module-functools",
+            "text": "per-property, not per-instance, which could result in unacceptably high lock contention. In Python 3.12+ this locking is removed.\n\nfunctools.cmp_to_key(func)\n\nTransform an old-style comparison function to a key function. Used with tools that accept key functions (such as sorted(), min(), max(), heapq.nlargest(), heapq.nsmallest(), itertools.groupby()). "
+          },
+          {
+            "chunk_id": "library/io#i-o-base-classes:160-32:1878-2011",
+            "document_title": "io — Core tools for working with streams",
+            "section_title": "I/O Base Classes",
+            "source_url": "https://docs.python.org/release/3.12.8/library/io.html#i-o-base-classes",
+            "text": ", None, or negative, data is read and returned until EOF is reached. An empty bytes object is returned if the stream is already at EOF.\n\nIf the argument is positive, and the underlying raw stream is not interactive, multiple raw reads may be issued to satisfy the byte count (unless EOF is reached first). But for interactive raw streams, at most one raw read will be issued, and a short result does not imply that EOF is imminent.\n\nA BlockingIOError is raised if the underlying raw stream is in non blocking-mode, and has no data available at the moment.\n\nread1(size=-1, /)\n\n"
+          }
+        ]
+      },
+      "raw": "{\"status\": \"abstained\", \"answer\": \"\", \"claims\": [{\"text\": \"None, 0 or negative values are accepted to produce raw DEFLATE data.\", \"citation_ids\": []}], \"abstention_reason\": \"Missing information on zlib.compressobj's wbits parameter.\"}",
+      "returned_model": "llama3.2:3b"
+    },
+    {
+      "payload": {
+        "question": "Which negative wbits values does zlib.compressobj accept to produce raw DEFLATE data in Python 3.12.8?",
+        "evidence": [
+          {
+            "chunk_id": "library/functools#module-functools:160-32:867-981",
+            "document_title": "functools — Higher-order functions and operations on callable objects",
+            "section_title": "functools — Higher-order functions and operations on callable objects",
+            "source_url": "https://docs.python.org/release/3.12.8/library/functools.html#module-functools",
+            "text": "). See How do I cache method calls? for more details on how this differs from cached_property().\n\nAdded in version 3.8.\n\nChanged in version 3.12: Prior to Python 3.12, cached_property included an undocumented lock to ensure that in multi-threaded usage the getter function was guaranteed to run only once per instance. However, the lock was per-property, not per-instance, which could result in unacceptably high lock contention. In Python 3.12+ this locking is removed.\n\n"
+          },
+          {
+            "chunk_id": "library/functools#module-functools:160-32:949-1061",
+            "document_title": "functools — Higher-order functions and operations on callable objects",
+            "section_title": "functools — Higher-order functions and operations on callable objects",
+            "source_url": "https://docs.python.org/release/3.12.8/library/functools.html#module-functools",
+            "text": "per-property, not per-instance, which could result in unacceptably high lock contention. In Python 3.12+ this locking is removed.\n\nfunctools.cmp_to_key(func)\n\nTransform an old-style comparison function to a key function. Used with tools that accept key functions (such as sorted(), min(), max(), heapq.nlargest(), heapq.nsmallest(), itertools.groupby()). "
+          },
+          {
+            "chunk_id": "library/io#i-o-base-classes:160-32:1878-2011",
+            "document_title": "io — Core tools for working with streams",
+            "section_title": "I/O Base Classes",
+            "source_url": "https://docs.python.org/release/3.12.8/library/io.html#i-o-base-classes",
+            "text": ", None, or negative, data is read and returned until EOF is reached. An empty bytes object is returned if the stream is already at EOF.\n\nIf the argument is positive, and the underlying raw stream is not interactive, multiple raw reads may be issued to satisfy the byte count (unless EOF is reached first). But for interactive raw streams, at most one raw read will be issued, and a short result does not imply that EOF is imminent.\n\nA BlockingIOError is raised if the underlying raw stream is in non blocking-mode, and has no data available at the moment.\n\nread1(size=-1, /)\n\n"
+          }
+        ],
+        "correction": "Invalid abstention"
+      },
+      "raw": "{\"status\": \"abstained\", \"answer\": \"\", \"claims\": [], \"abstention_reason\": \"Missing information on zlib.compressobj parameters.\"}",
+      "returned_model": "llama3.2:3b"
+    }
+  ],
+  "cited_chunk_ids": [],
+  "citation_validation": "not_applicable"
+}

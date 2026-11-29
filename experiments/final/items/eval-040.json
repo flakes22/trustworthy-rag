@@ -1,0 +1,163 @@
+{
+  "question_id": "eval-040",
+  "question": "I use pathlib.Path.read_bytes() to load a file into memory, then wrap the result in io.BytesIO and keep its getbuffer() view. What type does the path read return, and can I resize or close the BytesIO while that view lives?",
+  "question_type": "multi_document",
+  "answerable": true,
+  "expected_answer": "The path read returns bytes. While the view exists, the BytesIO object can neither be resized nor closed.",
+  "required_evidence_groups": [
+    {
+      "group_id": "g1",
+      "answer_point": "Path.read_bytes returns a bytes object.",
+      "passages": [
+        {
+          "passage_id": "library/pathlib#reading-and-writing-files@617-685",
+          "doc_id": "library/pathlib",
+          "section_anchor": "reading-and-writing-files",
+          "char_start": 617,
+          "char_end": 685,
+          "text": "Return the binary contents of the pointed-to file as a bytes object:",
+          "source_url": "https://docs.python.org/release/3.12.8/library/pathlib.html#pathlib.Path.read_bytes",
+          "matching_chunk_ids": [
+            "library/pathlib#reading-and-writing-files:160-32:100-228",
+            "library/pathlib#reading-and-writing-files:160-32:196-323"
+          ]
+        }
+      ]
+    },
+    {
+      "group_id": "g2",
+      "answer_point": "The live buffer view prevents resizing and closure.",
+      "passages": [
+        {
+          "passage_id": "library/io#buffered-streams@749-824",
+          "doc_id": "library/io",
+          "section_anchor": "buffered-streams",
+          "char_start": 749,
+          "char_end": 824,
+          "text": "As long as the view exists, the BytesIO object cannot be resized or closed.",
+          "source_url": "https://docs.python.org/release/3.12.8/library/io.html#io.BytesIO.getbuffer",
+          "matching_chunk_ids": [
+            "library/io#buffered-streams:160-32:120-274"
+          ]
+        }
+      ]
+    }
+  ],
+  "supporting_doc_ids": [
+    "library/io",
+    "library/pathlib"
+  ],
+  "review_status": "AI-assisted; pending manual verification",
+  "necessity_check": [
+    {
+      "doc_id": "library/pathlib",
+      "supplies": "g1",
+      "missing_if_used_alone": "The live buffer view prevents resizing and closure.",
+      "api_probe": "read_bytes"
+    },
+    {
+      "doc_id": "library/io",
+      "supplies": "g2",
+      "missing_if_used_alone": "Path.read_bytes returns a bytes object.",
+      "api_probe": "getbuffer"
+    }
+  ],
+  "status": "answered",
+  "answer": "The path read returns a bytes object. As long as the view exists, the BytesIO object cannot be resized or closed.",
+  "claims": [
+    {
+      "text": "The path read returns a bytes object.",
+      "citation_ids": [
+        "library/pathlib#reading-and-writing-files:160-32:196-323"
+      ]
+    },
+    {
+      "text": "As long as the view exists, the BytesIO object cannot be resized or closed.",
+      "citation_ids": [
+        "library/io#buffered-streams:160-32:120-274"
+      ]
+    }
+  ],
+  "abstention_reason": null,
+  "generation": {
+    "provider": "ollama",
+    "requested_model": "llama3.2:3b",
+    "returned_model": "llama3.2:3b",
+    "temperature": 0,
+    "seed": 42,
+    "timeout_seconds": 60,
+    "attempts": 1
+  },
+  "gate_threshold": null,
+  "gate_score": null,
+  "sources": [
+    {
+      "chunk_id": "library/io#buffered-streams:160-32:0-152",
+      "document_title": "io — Core tools for working with streams",
+      "section_title": "Buffered Streams",
+      "source_url": "https://docs.python.org/release/3.12.8/library/io.html#buffered-streams",
+      "text": "Buffered I/O streams provide a higher-level interface to an I/O device than raw I/O does.\n\nclass io.BytesIO(initial_bytes=b'')\n\nA binary stream using an in-memory bytes buffer. It inherits from BufferedIOBase. The buffer is discarded when the close() method is called.\n\nThe optional argument initial_bytes is a bytes-like object that contains initial data.\n\nBytesIO provides or overrides these methods in addition to those from BufferedIOBase and IOBase:\n\ngetbuffer()\n\nReturn a readable and writable view over the contents of the buffer without copying them. Also, mutating the view will transparently update the contents of the buffer:\n\n>",
+      "rank": 1,
+      "score": 101.71648401846878,
+      "components": null
+    },
+    {
+      "chunk_id": "library/io#buffered-streams:160-32:120-274",
+      "document_title": "io — Core tools for working with streams",
+      "section_title": "Buffered Streams",
+      "source_url": "https://docs.python.org/release/3.12.8/library/io.html#buffered-streams",
+      "text": "and writable view over the contents of the buffer without copying them. Also, mutating the view will transparently update the contents of the buffer:\n\n>>> b = io.BytesIO(b\"abcdef\")\n>>> view = b.getbuffer()\n>>> view[2:4] = b\"56\"\n>>> b.getvalue()\nb'ab56ef'\n\nNote\n\nAs long as the view exists, the BytesIO object cannot be resized or closed.\n\nAdded in version 3.2.\n\ngetvalue()\n\nReturn bytes containing the entire contents of the buffer.\n\nread1(size=-1, /)\n\nIn BytesIO, this is the same as read().\n\n",
+      "rank": 2,
+      "score": 90.1429534255348,
+      "components": null
+    },
+    {
+      "chunk_id": "library/pathlib#reading-and-writing-files:160-32:196-323",
+      "document_title": "pathlib — Object-oriented filesystem paths",
+      "section_title": "Reading and writing files",
+      "source_url": "https://docs.python.org/release/3.12.8/library/pathlib.html#reading-and-writing-files",
+      "text": "().\n\nAdded in version 3.5.\n\nPath.read_bytes()\n\nReturn the binary contents of the pointed-to file as a bytes object:\n\n>>> p = Path('my_binary_file')\n>>> p.write_bytes(b'Binary file contents')\n20\n>>> p.read_bytes()\nb'Binary file contents'\n\nAdded in version 3.5.\n\nPath.write_text(data, encoding=None, errors=None, newline=None)\n\nOpen the file pointed to in text mode, write data to it, and close the file:\n\n",
+      "rank": 3,
+      "score": 88.49745674784208,
+      "components": null
+    }
+  ],
+  "latency_seconds": 28.947341544000665,
+  "attempts": [
+    {
+      "payload": {
+        "question": "I use pathlib.Path.read_bytes() to load a file into memory, then wrap the result in io.BytesIO and keep its getbuffer() view. What type does the path read return, and can I resize or close the BytesIO while that view lives?",
+        "evidence": [
+          {
+            "chunk_id": "library/io#buffered-streams:160-32:0-152",
+            "document_title": "io — Core tools for working with streams",
+            "section_title": "Buffered Streams",
+            "source_url": "https://docs.python.org/release/3.12.8/library/io.html#buffered-streams",
+            "text": "Buffered I/O streams provide a higher-level interface to an I/O device than raw I/O does.\n\nclass io.BytesIO(initial_bytes=b'')\n\nA binary stream using an in-memory bytes buffer. It inherits from BufferedIOBase. The buffer is discarded when the close() method is called.\n\nThe optional argument initial_bytes is a bytes-like object that contains initial data.\n\nBytesIO provides or overrides these methods in addition to those from BufferedIOBase and IOBase:\n\ngetbuffer()\n\nReturn a readable and writable view over the contents of the buffer without copying them. Also, mutating the view will transparently update the contents of the buffer:\n\n>"
+          },
+          {
+            "chunk_id": "library/io#buffered-streams:160-32:120-274",
+            "document_title": "io — Core tools for working with streams",
+            "section_title": "Buffered Streams",
+            "source_url": "https://docs.python.org/release/3.12.8/library/io.html#buffered-streams",
+            "text": "and writable view over the contents of the buffer without copying them. Also, mutating the view will transparently update the contents of the buffer:\n\n>>> b = io.BytesIO(b\"abcdef\")\n>>> view = b.getbuffer()\n>>> view[2:4] = b\"56\"\n>>> b.getvalue()\nb'ab56ef'\n\nNote\n\nAs long as the view exists, the BytesIO object cannot be resized or closed.\n\nAdded in version 3.2.\n\ngetvalue()\n\nReturn bytes containing the entire contents of the buffer.\n\nread1(size=-1, /)\n\nIn BytesIO, this is the same as read().\n\n"
+          },
+          {
+            "chunk_id": "library/pathlib#reading-and-writing-files:160-32:196-323",
+            "document_title": "pathlib — Object-oriented filesystem paths",
+            "section_title": "Reading and writing files",
+            "source_url": "https://docs.python.org/release/3.12.8/library/pathlib.html#reading-and-writing-files",
+            "text": "().\n\nAdded in version 3.5.\n\nPath.read_bytes()\n\nReturn the binary contents of the pointed-to file as a bytes object:\n\n>>> p = Path('my_binary_file')\n>>> p.write_bytes(b'Binary file contents')\n20\n>>> p.read_bytes()\nb'Binary file contents'\n\nAdded in version 3.5.\n\nPath.write_text(data, encoding=None, errors=None, newline=None)\n\nOpen the file pointed to in text mode, write data to it, and close the file:\n\n"
+          }
+        ]
+      },
+      "raw": "{\"status\": \"answered\", \"answer\": \"The path read returns a bytes object. As long as the view exists, the BytesIO object cannot be resized or closed.\", \"claims\": [\n  {\"text\": \"The path read returns a bytes object.\", \"citation_ids\": [\"library/pathlib#reading-and-writing-files:160-32:196-323\"]},\n  {\"text\": \"As long as the view exists, the BytesIO object cannot be resized or closed.\", \"citation_ids\": [\"library/io#buffered-streams:160-32:120-274\"]}\n]}",
+      "returned_model": "llama3.2:3b"
+    }
+  ],
+  "cited_chunk_ids": [
+    "library/io#buffered-streams:160-32:120-274",
+    "library/pathlib#reading-and-writing-files:160-32:196-323"
+  ],
+  "citation_validation": "passed"
+}

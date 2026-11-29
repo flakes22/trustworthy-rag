@@ -1,0 +1,175 @@
+{
+  "question_id": "eval-038",
+  "question": "Before computing statistics.fmean, I discard values that fail math.isfinite. Which exceptional float values does that remove, does zero survive, and what if filtering leaves no measurements?",
+  "question_type": "multi_document",
+  "answerable": true,
+  "expected_answer": "NaNs and both infinities are removed. Zero is finite and survives. fmean raises StatisticsError on empty input.",
+  "required_evidence_groups": [
+    {
+      "group_id": "g1",
+      "answer_point": "isfinite excludes NaN and infinities and includes zero.",
+      "passages": [
+        {
+          "passage_id": "library/math#number-theoretic-and-representation-functions@4696-4805",
+          "doc_id": "library/math",
+          "section_anchor": "number-theoretic-and-representation-functions",
+          "char_start": 4696,
+          "char_end": 4805,
+          "text": "Return True if x is neither an infinity nor a NaN, and False otherwise. (Note that 0.0 is considered finite.)",
+          "source_url": "https://docs.python.org/release/3.12.8/library/math.html#math.isfinite",
+          "matching_chunk_ids": [
+            "library/math#number-theoretic-and-representation-functions:160-32:1145-1298"
+          ]
+        }
+      ]
+    },
+    {
+      "group_id": "g2",
+      "answer_point": "fmean raises StatisticsError on an empty dataset.",
+      "passages": [
+        {
+          "passage_id": "library/statistics#function-details@1482-1651",
+          "doc_id": "library/statistics",
+          "section_anchor": "function-details",
+          "char_start": 1482,
+          "char_end": 1651,
+          "text": "This runs faster than the mean() function and it always returns a float. The data may be a sequence or iterable. If the input dataset is empty, raises a StatisticsError.",
+          "source_url": "https://docs.python.org/release/3.12.8/library/statistics.html#statistics.fmean",
+          "matching_chunk_ids": [
+            "library/statistics#function-details:160-32:366-520"
+          ]
+        }
+      ]
+    }
+  ],
+  "supporting_doc_ids": [
+    "library/math",
+    "library/statistics"
+  ],
+  "review_status": "AI-assisted; pending manual verification",
+  "necessity_check": [
+    {
+      "doc_id": "library/math",
+      "supplies": "g1",
+      "missing_if_used_alone": "fmean raises StatisticsError on an empty dataset.",
+      "api_probe": "isfinite"
+    },
+    {
+      "doc_id": "library/statistics",
+      "supplies": "g2",
+      "missing_if_used_alone": "isfinite excludes NaN and infinities and includes zero.",
+      "api_probe": "fmean"
+    }
+  ],
+  "status": "invalid_response",
+  "error": "Response failed schema or citation checks",
+  "generation": {
+    "provider": "ollama",
+    "requested_model": "llama3.2:3b",
+    "returned_model": "llama3.2:3b",
+    "temperature": 0,
+    "seed": 42,
+    "timeout_seconds": 60,
+    "attempts": 2
+  },
+  "gate_threshold": null,
+  "gate_score": null,
+  "sources": [
+    {
+      "chunk_id": "library/math#number-theoretic-and-representation-functions:160-32:1145-1298",
+      "document_title": "math — Mathematical functions",
+      "section_title": "Number-theoretic and representation functions",
+      "source_url": "https://docs.python.org/release/3.12.8/library/math.html#number-theoretic-and-representation-functions",
+      "text": "which is False for any x and rel_tol less than 1.0. So add an appropriate positive abs_tol argument to the call.\n\nThe IEEE 754 special values of NaN, inf, and -inf will be handled according to IEEE rules. Specifically, NaN is not considered close to any other value, including NaN. inf and -inf are only considered close to themselves.\n\nAdded in version 3.5.\n\nSee also\n\nPEP 485 – A function for testing approximate equality\n\nmath.isfinite(x)\n\nReturn True if x is neither an infinity nor a NaN, and False otherwise. (Note that 0.0 is considered finite.)\n\nAdded in version 3.2.\n\nmath.isinf(x)\n\n",
+      "rank": 1,
+      "score": 34.53827540452118,
+      "components": null
+    },
+    {
+      "chunk_id": "library/statistics#function-details:160-32:366-520",
+      "document_title": "statistics — Mathematical statistics functions",
+      "section_title": "Function details",
+      "source_url": "https://docs.python.org/release/3.12.8/library/statistics.html#function-details",
+      "text": "population rather than a sample, then mean(data) is equivalent to calculating the true population mean μ.\n\nstatistics.fmean(data, weights=None)\n\nConvert data to floats and compute the arithmetic mean.\n\nThis runs faster than the mean() function and it always returns a float. The data may be a sequence or iterable. If the input dataset is empty, raises a StatisticsError.\n\n>>> fmean([3.5, 4.0, 5.25])\n4.25\n\nOptional weighting is supported. For example, a professor assigns a grade for a course by weighting quizzes at 20%, homework at 20%, a midterm exam at 30%, and a final exam at 30%:\n\n",
+      "rank": 2,
+      "score": 31.220474345486224,
+      "components": null
+    },
+    {
+      "chunk_id": "library/statistics#normaldist-objects:160-32:209-346",
+      "document_title": "statistics — Mathematical statistics functions",
+      "section_title": "NormalDist objects",
+      "source_url": "https://docs.python.org/release/3.12.8/library/statistics.html#normaldist-objects",
+      "text": "using fmean() and stdev().\n\nThe data can be any iterable and should consist of values that can be converted to type float. If data does not contain at least two elements, raises StatisticsError because it takes at least one point to estimate a central value and at least two points to estimate dispersion.\n\nsamples(n, *, seed=None)\n\nGenerates n random samples for a given mean and standard deviation. Returns a list of float values.\n\nIf seed is given, creates a new instance of the underlying random number generator. This is useful for creating reproducible results, even in a multi-threading context.\n\npdf(x)\n\n",
+      "rank": 3,
+      "score": 29.75068230860879,
+      "components": null
+    }
+  ],
+  "latency_seconds": 62.656634687000405,
+  "attempts": [
+    {
+      "payload": {
+        "question": "Before computing statistics.fmean, I discard values that fail math.isfinite. Which exceptional float values does that remove, does zero survive, and what if filtering leaves no measurements?",
+        "evidence": [
+          {
+            "chunk_id": "library/math#number-theoretic-and-representation-functions:160-32:1145-1298",
+            "document_title": "math — Mathematical functions",
+            "section_title": "Number-theoretic and representation functions",
+            "source_url": "https://docs.python.org/release/3.12.8/library/math.html#number-theoretic-and-representation-functions",
+            "text": "which is False for any x and rel_tol less than 1.0. So add an appropriate positive abs_tol argument to the call.\n\nThe IEEE 754 special values of NaN, inf, and -inf will be handled according to IEEE rules. Specifically, NaN is not considered close to any other value, including NaN. inf and -inf are only considered close to themselves.\n\nAdded in version 3.5.\n\nSee also\n\nPEP 485 – A function for testing approximate equality\n\nmath.isfinite(x)\n\nReturn True if x is neither an infinity nor a NaN, and False otherwise. (Note that 0.0 is considered finite.)\n\nAdded in version 3.2.\n\nmath.isinf(x)\n\n"
+          },
+          {
+            "chunk_id": "library/statistics#function-details:160-32:366-520",
+            "document_title": "statistics — Mathematical statistics functions",
+            "section_title": "Function details",
+            "source_url": "https://docs.python.org/release/3.12.8/library/statistics.html#function-details",
+            "text": "population rather than a sample, then mean(data) is equivalent to calculating the true population mean μ.\n\nstatistics.fmean(data, weights=None)\n\nConvert data to floats and compute the arithmetic mean.\n\nThis runs faster than the mean() function and it always returns a float. The data may be a sequence or iterable. If the input dataset is empty, raises a StatisticsError.\n\n>>> fmean([3.5, 4.0, 5.25])\n4.25\n\nOptional weighting is supported. For example, a professor assigns a grade for a course by weighting quizzes at 20%, homework at 20%, a midterm exam at 30%, and a final exam at 30%:\n\n"
+          },
+          {
+            "chunk_id": "library/statistics#normaldist-objects:160-32:209-346",
+            "document_title": "statistics — Mathematical statistics functions",
+            "section_title": "NormalDist objects",
+            "source_url": "https://docs.python.org/release/3.12.8/library/statistics.html#normaldist-objects",
+            "text": "using fmean() and stdev().\n\nThe data can be any iterable and should consist of values that can be converted to type float. If data does not contain at least two elements, raises StatisticsError because it takes at least one point to estimate a central value and at least two points to estimate dispersion.\n\nsamples(n, *, seed=None)\n\nGenerates n random samples for a given mean and standard deviation. Returns a list of float values.\n\nIf seed is given, creates a new instance of the underlying random number generator. This is useful for creating reproducible results, even in a multi-threading context.\n\npdf(x)\n\n"
+          }
+        ]
+      },
+      "raw": "{\"status\": \"answered\", \"answer\": \"The IEEE 754 special values of NaN, inf, and -inf will be handled according to IEEE rules. Specifically, NaN is not considered close to any other value, including NaN. inf and -inf are only considered close to themselves.\\n\\n0.0 is considered finite.\", \"claims\": [{\"text\": \"Which exceptional float values does that remove?\", \"citation_ids\": [\"library/math#number-theoretic-and-representation-functions:160-32:1145-1298\"]}, {\"text\": \"Does zero survive?\", \"citation_ids\": [\"library/math#number-theoretic-and-representation-functions:160-32:1145-1298\"]}, {\"text\": \"What if filtering leaves no measurements?\", \"citation_ids\": [\"library/statistics#function-details:160-32:366-520\"]}]}",
+      "returned_model": "llama3.2:3b"
+    },
+    {
+      "payload": {
+        "question": "Before computing statistics.fmean, I discard values that fail math.isfinite. Which exceptional float values does that remove, does zero survive, and what if filtering leaves no measurements?",
+        "evidence": [
+          {
+            "chunk_id": "library/math#number-theoretic-and-representation-functions:160-32:1145-1298",
+            "document_title": "math — Mathematical functions",
+            "section_title": "Number-theoretic and representation functions",
+            "source_url": "https://docs.python.org/release/3.12.8/library/math.html#number-theoretic-and-representation-functions",
+            "text": "which is False for any x and rel_tol less than 1.0. So add an appropriate positive abs_tol argument to the call.\n\nThe IEEE 754 special values of NaN, inf, and -inf will be handled according to IEEE rules. Specifically, NaN is not considered close to any other value, including NaN. inf and -inf are only considered close to themselves.\n\nAdded in version 3.5.\n\nSee also\n\nPEP 485 – A function for testing approximate equality\n\nmath.isfinite(x)\n\nReturn True if x is neither an infinity nor a NaN, and False otherwise. (Note that 0.0 is considered finite.)\n\nAdded in version 3.2.\n\nmath.isinf(x)\n\n"
+          },
+          {
+            "chunk_id": "library/statistics#function-details:160-32:366-520",
+            "document_title": "statistics — Mathematical statistics functions",
+            "section_title": "Function details",
+            "source_url": "https://docs.python.org/release/3.12.8/library/statistics.html#function-details",
+            "text": "population rather than a sample, then mean(data) is equivalent to calculating the true population mean μ.\n\nstatistics.fmean(data, weights=None)\n\nConvert data to floats and compute the arithmetic mean.\n\nThis runs faster than the mean() function and it always returns a float. The data may be a sequence or iterable. If the input dataset is empty, raises a StatisticsError.\n\n>>> fmean([3.5, 4.0, 5.25])\n4.25\n\nOptional weighting is supported. For example, a professor assigns a grade for a course by weighting quizzes at 20%, homework at 20%, a midterm exam at 30%, and a final exam at 30%:\n\n"
+          },
+          {
+            "chunk_id": "library/statistics#normaldist-objects:160-32:209-346",
+            "document_title": "statistics — Mathematical statistics functions",
+            "section_title": "NormalDist objects",
+            "source_url": "https://docs.python.org/release/3.12.8/library/statistics.html#normaldist-objects",
+            "text": "using fmean() and stdev().\n\nThe data can be any iterable and should consist of values that can be converted to type float. If data does not contain at least two elements, raises StatisticsError because it takes at least one point to estimate a central value and at least two points to estimate dispersion.\n\nsamples(n, *, seed=None)\n\nGenerates n random samples for a given mean and standard deviation. Returns a list of float values.\n\nIf seed is given, creates a new instance of the underlying random number generator. This is useful for creating reproducible results, even in a multi-threading context.\n\npdf(x)\n\n"
+          }
+        ],
+        "correction": "Answer must consist of complete cited sentences"
+      },
+      "raw": "{\"status\": \"abstained\", \"answer\": \"\", \"claims\": [{\"text\": \"The IEEE 754 special values of NaN, inf, and -inf will be handled according to IEEE rules. Specifically, NaN is not considered close to any other value, including NaN. inf and -inf are only considered close to themselves.\", \"citation_ids\": [\"library/math#number-theoretic-and-representation-functions:160-32:1145-1298\"]}], \"abstention_reason\": \"Missing information on exceptional float values removed by math.isfinite\"}",
+      "returned_model": "llama3.2:3b"
+    }
+  ],
+  "cited_chunk_ids": [],
+  "citation_validation": "schema_or_citation_rejected"
+}

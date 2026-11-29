@@ -1,0 +1,20 @@
+{
+  "question_id": "eval-019",
+  "response_sha256": "ef19ca51b2211882cd103c32395f4c3c6b14ad3d65eb64d94a2d0388063ccef0",
+  "faithfulness_prompts": [
+    {
+      "instruction": "Split the quoted claim into individual factual assertions if needed. Using ONLY the attached cited passages, mark each supported, unsupported (insufficient evidence), or contradicted (explicit conflict). Give a brief justification. Do not use a reference answer or world knowledge.",
+      "claim": "When you request the next record from a function that yields records, execution picks up where it left off, suspending at the last yield expression and returning its value to the caller. All local state is retained, including current bindings of local variables, instruction pointer, internal evaluation stack, and exception handling state.",
+      "cited_passages": {
+        "reference/expressions#generator-iterator-methods:160-32:0-158": "This subsection describes the methods of a generator iterator. They can be used to control the execution of a generator function.\n\nNote that calling any of the generator methods below when the generator is already executing raises a ValueError exception.\n\ngenerator.__next__()\n\nStarts the execution of a generator function or resumes it at the last executed yield expression. When a generator function is resumed with a __next__() method, the current yield expression always evaluates to None. The execution then continues to the next yield expression, where the generator is suspended again, and the value of the yield_list is returned to __next__()’s caller. If the generator exits without yielding another value, a StopIteration exception is raised.\n\n"
+      }
+    }
+  ],
+  "correctness_prompt": {
+    "instruction": "Compare the displayed answer with the question and reference answer. Mark correct only if it answers all essential parts without a material error. Assess correctness independently of citations.",
+    "question": "A function yielding records saved local state before handing me the first one. Where does execution pick up when I request the next record?",
+    "answer": "When you request the next record from a function that yields records, execution picks up where it left off, suspending at the last yield expression and returning its value to the caller. All local state is retained, including current bindings of local variables, instruction pointer, internal evaluation stack, and exception handling state.",
+    "reference": "The generator resumes where it left off, retaining its data values and execution position.",
+    "answerable": true
+  }
+}

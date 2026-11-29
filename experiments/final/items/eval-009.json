@@ -1,0 +1,122 @@
+{
+  "question_id": "eval-009",
+  "question": "How many arguments does a dataclass field’s default_factory receive when a default is needed?",
+  "question_type": "direct_factual",
+  "answerable": true,
+  "expected_answer": "It is called with zero arguments.",
+  "required_evidence_groups": [
+    {
+      "group_id": "g1",
+      "answer_point": "It is called with zero arguments.",
+      "passages": [
+        {
+          "passage_id": "library/dataclasses#default-factory-functions@0-174",
+          "doc_id": "library/dataclasses",
+          "section_anchor": "default-factory-functions",
+          "char_start": 0,
+          "char_end": 174,
+          "text": "If a field() specifies a default_factory, it is called with zero arguments when a default value for the field is needed. For example, to create a new instance of a list, use:",
+          "source_url": "https://docs.python.org/release/3.12.8/library/dataclasses.html#default-factory-functions",
+          "matching_chunk_ids": [
+            "library/dataclasses#default-factory-functions:160-32:0-122"
+          ]
+        }
+      ]
+    }
+  ],
+  "supporting_doc_ids": [
+    "library/dataclasses"
+  ],
+  "review_status": "AI-assisted; pending manual verification",
+  "status": "answered",
+  "answer": "If a field() specifies a default_factory, it is called with zero arguments when a default value for the field is needed.",
+  "claims": [
+    {
+      "text": "If a field() specifies a default_factory, it is called with zero arguments when a default value for the field is needed.",
+      "citation_ids": [
+        "library/dataclasses#default-factory-functions:160-32:0-122"
+      ]
+    }
+  ],
+  "abstention_reason": null,
+  "generation": {
+    "provider": "ollama",
+    "requested_model": "llama3.2:3b",
+    "returned_model": "llama3.2:3b",
+    "temperature": 0,
+    "seed": 42,
+    "timeout_seconds": 60,
+    "attempts": 1
+  },
+  "gate_threshold": null,
+  "gate_score": null,
+  "sources": [
+    {
+      "chunk_id": "library/dataclasses#default-factory-functions:160-32:0-122",
+      "document_title": "dataclasses — Data Classes",
+      "section_title": "Default factory functions",
+      "source_url": "https://docs.python.org/release/3.12.8/library/dataclasses.html#default-factory-functions",
+      "text": "If a field() specifies a default_factory, it is called with zero arguments when a default value for the field is needed. For example, to create a new instance of a list, use:\n\nmylist: list = field(default_factory=list)\n\nIf a field is excluded from __init__() (using init=False) and the field also specifies default_factory, then the default factory function will always be called from the generated __init__() function. This happens because there is no other way to give the field an initial value.",
+      "rank": 1,
+      "score": 49.33912767968482,
+      "components": null
+    },
+    {
+      "chunk_id": "library/dataclasses#mutable-default-values:160-32:285-402",
+      "document_title": "dataclasses — Data Classes",
+      "section_title": "Mutable default values",
+      "source_url": "https://docs.python.org/release/3.12.8/library/dataclasses.html#mutable-default-values",
+      "text": "Classes to detect this condition. Instead, the @dataclass decorator will raise a ValueError if it detects an unhashable default parameter. The assumption is that if a value is unhashable, it is mutable. This is a partial solution, but it does protect against many common errors.\n\nUsing default factory functions is a way to create new instances of mutable types as default values for fields:\n\n@dataclass\nclass D:\n    x: list = field(default_factory=list)\n\nassert D().x is not D().x\n\n",
+      "rank": 2,
+      "score": 45.208626707052936,
+      "components": null
+    },
+    {
+      "chunk_id": "library/dataclasses#module-contents:160-32:2190-2350",
+      "document_title": "dataclasses — Data Classes",
+      "section_title": "Module contents",
+      "source_url": "https://docs.python.org/release/3.12.8/library/dataclasses.html#module-contents",
+      "text": "used because None is a valid value for some parameters with a distinct meaning. No code should directly use the MISSING value.\n\nThe parameters to field() are:\n\ndefault: If provided, this will be the default value for this field. This is needed because the field() call itself replaces the normal position of the default value.\n\ndefault_factory: If provided, it must be a zero-argument callable that will be called when a default value is needed for this field. Among other purposes, this can be used to specify fields with mutable default values, as discussed below. It is an error to specify both default and default_factory.\n\ninit: If true (the default), this field is included as a parameter to the generated __init__() method.\n\n",
+      "rank": 3,
+      "score": 42.496541151520674,
+      "components": null
+    }
+  ],
+  "latency_seconds": 31.18821069799924,
+  "attempts": [
+    {
+      "payload": {
+        "question": "How many arguments does a dataclass field’s default_factory receive when a default is needed?",
+        "evidence": [
+          {
+            "chunk_id": "library/dataclasses#default-factory-functions:160-32:0-122",
+            "document_title": "dataclasses — Data Classes",
+            "section_title": "Default factory functions",
+            "source_url": "https://docs.python.org/release/3.12.8/library/dataclasses.html#default-factory-functions",
+            "text": "If a field() specifies a default_factory, it is called with zero arguments when a default value for the field is needed. For example, to create a new instance of a list, use:\n\nmylist: list = field(default_factory=list)\n\nIf a field is excluded from __init__() (using init=False) and the field also specifies default_factory, then the default factory function will always be called from the generated __init__() function. This happens because there is no other way to give the field an initial value."
+          },
+          {
+            "chunk_id": "library/dataclasses#mutable-default-values:160-32:285-402",
+            "document_title": "dataclasses — Data Classes",
+            "section_title": "Mutable default values",
+            "source_url": "https://docs.python.org/release/3.12.8/library/dataclasses.html#mutable-default-values",
+            "text": "Classes to detect this condition. Instead, the @dataclass decorator will raise a ValueError if it detects an unhashable default parameter. The assumption is that if a value is unhashable, it is mutable. This is a partial solution, but it does protect against many common errors.\n\nUsing default factory functions is a way to create new instances of mutable types as default values for fields:\n\n@dataclass\nclass D:\n    x: list = field(default_factory=list)\n\nassert D().x is not D().x\n\n"
+          },
+          {
+            "chunk_id": "library/dataclasses#module-contents:160-32:2190-2350",
+            "document_title": "dataclasses — Data Classes",
+            "section_title": "Module contents",
+            "source_url": "https://docs.python.org/release/3.12.8/library/dataclasses.html#module-contents",
+            "text": "used because None is a valid value for some parameters with a distinct meaning. No code should directly use the MISSING value.\n\nThe parameters to field() are:\n\ndefault: If provided, this will be the default value for this field. This is needed because the field() call itself replaces the normal position of the default value.\n\ndefault_factory: If provided, it must be a zero-argument callable that will be called when a default value is needed for this field. Among other purposes, this can be used to specify fields with mutable default values, as discussed below. It is an error to specify both default and default_factory.\n\ninit: If true (the default), this field is included as a parameter to the generated __init__() method.\n\n"
+          }
+        ]
+      },
+      "raw": "{\"status\": \"answered\", \"answer\": \"If a field() specifies a default_factory, it is called with zero arguments when a default value for the field is needed.\", \"claims\": [\n  {\"text\": \"If a field() specifies a default_factory, it is called with zero arguments when a default value for the field is needed.\", \"citation_ids\": [\"library/dataclasses#default-factory-functions:160-32:0-122\"]}\n]}",
+      "returned_model": "llama3.2:3b"
+    }
+  ],
+  "cited_chunk_ids": [
+    "library/dataclasses#default-factory-functions:160-32:0-122"
+  ],
+  "citation_validation": "passed"
+}

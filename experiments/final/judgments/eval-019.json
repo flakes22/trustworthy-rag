@@ -1,0 +1,25 @@
+{
+  "response_sha256": "ef19ca51b2211882cd103c32395f4c3c6b14ad3d65eb64d94a2d0388063ccef0",
+  "reviewer": "AI-assisted Codex review; human verification pending",
+  "correct": false,
+  "correctness_reason": "It identifies the resumption point but then says the previous yield suspends and returns its value again, confusing resumption with the next suspension.",
+  "claims": [
+    [
+      {
+        "assertion": "Execution resumes where the generator last yielded.",
+        "label": "supported",
+        "reason": "The __next__ description explicitly resumes at the last executed yield."
+      },
+      {
+        "assertion": "On resumption it suspends at the previous yield and returns that value.",
+        "label": "contradicted",
+        "reason": "The source says execution continues to the next yield, which supplies the returned value."
+      },
+      {
+        "assertion": "All local state is retained, including the listed interpreter state.",
+        "label": "unsupported",
+        "reason": "The cited passage describes control flow but does not enumerate the retained locals, instruction pointer, evaluation stack or exception state."
+      }
+    ]
+  ]
+}

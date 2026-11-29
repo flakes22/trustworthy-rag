@@ -1,0 +1,50 @@
+{
+  "question_id": "dev-012",
+  "max_cosine": 0.12015311419963837,
+  "question": "Which composer wrote the opera The Magic Flute?",
+  "status": "abstained",
+  "answer": "The available documents do not contain sufficient information to answer this question.",
+  "claims": [],
+  "abstention_reason": "Missing information about music, art, and opera.",
+  "generation": {
+    "provider": "ollama",
+    "requested_model": "llama3.2:3b",
+    "returned_model": "llama3.2:3b",
+    "temperature": 0,
+    "seed": 42,
+    "timeout_seconds": 60,
+    "attempts": 1
+  },
+  "sources": [
+    {
+      "chunk_id": "library/collections#chainmap-objects:160-32:659-781",
+      "document_title": "collections — Container datatypes",
+      "section_title": "ChainMap objects",
+      "source_url": "https://docs.python.org/release/3.12.8/library/collections.html#chainmap-objects",
+      "text": "', 'art', 'opera']\n\nThis gives the same ordering as a series of dict.update() calls starting with the last mapping:\n\n>>> combined = baseline.copy()\n>>> combined.update(adjustments)\n>>> list(combined)\n['music', 'art', 'opera']\n\nChanged in version 3.9: Added support for | and |= operators, specified in PEP 584.\n\nSee also\n\nThe MultiContext class in the Enthought CodeTools package has options to support writing to any mapping in the chain.\n\n",
+      "rank": 1,
+      "score": 17.97388851343609,
+      "components": null
+    },
+    {
+      "chunk_id": "library/collections#chainmap-objects:160-32:541-691",
+      "document_title": "collections — Container datatypes",
+      "section_title": "ChainMap objects",
+      "source_url": "https://docs.python.org/release/3.12.8/library/collections.html#chainmap-objects",
+      "text": "built-in super() function. A reference to d.parents is equivalent to: ChainMap(*d.maps[1:]).\n\nNote, the iteration order of a ChainMap is determined by scanning the mappings last to first:\n\n>>> baseline = {'music': 'bach', 'art': 'rembrandt'}\n>>> adjustments = {'art': 'van gogh', 'opera': 'carmen'}\n>>> list(ChainMap(adjustments, baseline))\n['music', 'art', 'opera']\n\nThis gives the same ordering as a series of dict.update() calls starting with the last mapping:\n\n",
+      "rank": 2,
+      "score": 17.31535775237874,
+      "components": null
+    },
+    {
+      "chunk_id": "library/zipfile#module-zipfile:160-32:393-553",
+      "document_title": "zipfile — Work with ZIP archives",
+      "section_title": "zipfile — Work with ZIP archives",
+      "source_url": "https://docs.python.org/release/3.12.8/library/zipfile.html#module-zipfile",
+      "text": ") methods of ZipFile objects. Most users of the zipfile module will not need to create these, but only use those created by this module. filename should be the full name of the archive member, and date_time should be a tuple containing six fields which describe the time of the last modification to the file; the fields are described in section ZipInfo Objects.\n\nzipfile.is_zipfile(filename)\n\nReturns True if filename is a valid ZIP file based on its magic number, otherwise returns False. filename may be a file or file-like object too.\n\nChanged in version 3.1: Support for file and file-like objects.\n\nzipfile.ZIP_STORED\n\nThe numeric constant for an uncompressed archive member.\n\n",
+      "rank": 3,
+      "score": 14.171427783133375,
+      "components": null
+    }
+  ]
+}

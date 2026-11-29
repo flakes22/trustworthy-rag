@@ -1,0 +1,65 @@
+{
+  "question_id": "dev-008",
+  "max_cosine": 0.694687008857727,
+  "question": "If I want sorted values, how does list.sort differ from sorted in what it modifies and gives back?",
+  "status": "answered",
+  "answer": "The list.sort() method modifies the sequence in place for economy of space when sorting a large sequence. To remind users that it operates by side effect, it does not return the sorted sequence (use sorted() to explicitly request a new sorted list instance). The sort() method is guaranteed to be stable.",
+  "claims": [
+    {
+      "text": "The list.sort() method modifies the sequence in place for economy of space when sorting a large sequence. To remind users that it operates by side effect, it does not return the sorted sequence (use sorted() to explicitly request a new sorted list instance). The sort() method is guaranteed to be stable.",
+      "citation_ids": [
+        "library/stdtypes#lists:160-32:429-588"
+      ]
+    },
+    {
+      "text": "The sort() method is guaranteed to be stable. A sort is stable if it guarantees not to change the relative order of elements that compare equal — this is helpful for sorting in multiple passes (for example, sort by department, then by salary grade).",
+      "citation_ids": [
+        "library/stdtypes#lists:160-32:556-667"
+      ]
+    }
+  ],
+  "abstention_reason": null,
+  "generation": {
+    "provider": "ollama",
+    "requested_model": "llama3.2:3b",
+    "returned_model": "llama3.2:3b",
+    "temperature": 0,
+    "seed": 42,
+    "timeout_seconds": 60,
+    "attempts": 1
+  },
+  "gate_threshold": null,
+  "gate_score": null,
+  "sources": [
+    {
+      "chunk_id": "library/stdtypes#lists:160-32:429-588",
+      "document_title": "Built-in Types",
+      "section_title": "Lists",
+      "source_url": "https://docs.python.org/release/3.12.8/library/stdtypes.html#lists",
+      "text": "The functools.cmp_to_key() utility is available to convert a 2.x style cmp function to a key function.\n\nreverse is a boolean value. If set to True, then the list elements are sorted as if each comparison were reversed.\n\nThis method modifies the sequence in place for economy of space when sorting a large sequence. To remind users that it operates by side effect, it does not return the sorted sequence (use sorted() to explicitly request a new sorted list instance).\n\nThe sort() method is guaranteed to be stable. A sort is stable if it guarantees not to change the relative order of elements that compare equal — this is helpful for sorting in multiple passes (for example, sort by department, then by salary grade).\n\n",
+      "rank": 1,
+      "score": 38.82118969301702,
+      "components": null
+    },
+    {
+      "chunk_id": "tutorial/datastructures#looping-techniques:160-32:276-395",
+      "document_title": "5. Data Structures",
+      "section_title": "5.6. Looping Techniques",
+      "source_url": "https://docs.python.org/release/3.12.8/tutorial/datastructures.html#looping-techniques",
+      "text": "What is your name?  It is lancelot.\nWhat is your quest?  It is the holy grail.\nWhat is your favorite color?  It is blue.\n\nTo loop over a sequence in reverse, first specify the sequence in a forward direction and then call the reversed() function.\n\n>>> for i in reversed(range(1, 10, 2)):\n...     print(i)\n...\n9\n7\n5\n3\n1\n\nTo loop over a sequence in sorted order, use the sorted() function which returns a new sorted list while leaving the source unaltered.\n\n",
+      "rank": 2,
+      "score": 30.88347804484876,
+      "components": null
+    },
+    {
+      "chunk_id": "library/stdtypes#lists:160-32:556-667",
+      "document_title": "Built-in Types",
+      "section_title": "Lists",
+      "source_url": "https://docs.python.org/release/3.12.8/library/stdtypes.html#lists",
+      "text": "change the relative order of elements that compare equal — this is helpful for sorting in multiple passes (for example, sort by department, then by salary grade).\n\nFor sorting examples and a brief sorting tutorial, see Sorting Techniques.\n\nCPython implementation detail: While a list is being sorted, the effect of attempting to mutate, or even inspect, the list is undefined. The C implementation of Python makes the list appear empty for the duration, and raises ValueError if it can detect that the list has been mutated during a sort.",
+      "rank": 3,
+      "score": 30.113229177458646,
+      "components": null
+    }
+  ]
+}

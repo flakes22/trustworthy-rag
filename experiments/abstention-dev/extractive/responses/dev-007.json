@@ -1,0 +1,53 @@
+{
+  "question_id": "dev-007",
+  "max_cosine": 0.4930993318557739,
+  "question": "I made two cursors over a stream using itertools.tee. If one drains nearly everything before the other starts, what resource problem can occur and what alternative is suggested?",
+  "status": "abstained",
+  "answer": "The available documents do not contain sufficient information to answer this question.",
+  "claims": [],
+  "abstention_reason": "Missing information on resource problem and alternative suggested when one iterator uses most or all of the data before another iterator starts.",
+  "generation": {
+    "provider": "ollama",
+    "requested_model": "llama3.2:3b",
+    "returned_model": "llama3.2:3b",
+    "temperature": 0,
+    "seed": 42,
+    "timeout_seconds": 60,
+    "attempts": 1
+  },
+  "abstention_origin": "model",
+  "gate_threshold": null,
+  "gate_score": null,
+  "sources": [
+    {
+      "chunk_id": "library/itertools#itertool-functions:160-32:4647-4787",
+      "document_title": "itertools — Functions creating iterators for efficient looping",
+      "section_title": "Itertool Functions",
+      "source_url": "https://docs.python.org/release/3.12.8/library/itertools.html#itertool-functions",
+      "text": "1,4,6,3,8]) → 1 4\n    for x in iterable:\n        if not predicate(x):\n            break\n        yield x\n\nNote, the element that first fails the predicate condition is consumed from the input iterator and there is no way to access it. This could be an issue if an application wants to further consume the input iterator after takewhile has been run to exhaustion. To work around this problem, consider using more-iterools before_and_after() instead.\n\nitertools.tee(iterable, n=2)\n\nReturn n independent iterators from a single iterable.\n\nRoughly equivalent to:\n\n",
+      "rank": 1,
+      "score": 42.70566814642102,
+      "components": null
+    },
+    {
+      "chunk_id": "library/itertools#itertool-functions:160-32:4975-5130",
+      "document_title": "itertools — Functions creating iterators for efficient looping",
+      "section_title": "Itertool Functions",
+      "source_url": "https://docs.python.org/release/3.12.8/library/itertools.html#itertool-functions",
+      "text": "            link[0] = next(self.iterator)\n            link[1] = [None, None]\n        value, self.link = link\n        return value\n\ntee iterators are not threadsafe. A RuntimeError may be raised when simultaneously using iterators returned by the same tee() call, even if the original iterable is threadsafe.\n\nThis itertool may require significant auxiliary storage (depending on how much temporary data needs to be stored). In general, if one iterator uses most or all of the data before another iterator starts, it is faster to use list() instead of tee().\n\nitertools.zip_longest(*iterables, fillvalue=None)\n\n",
+      "rank": 2,
+      "score": 40.553948430313405,
+      "components": null
+    },
+    {
+      "chunk_id": "tutorial/datastructures#looping-techniques:160-32:276-395",
+      "document_title": "5. Data Structures",
+      "section_title": "5.6. Looping Techniques",
+      "source_url": "https://docs.python.org/release/3.12.8/tutorial/datastructures.html#looping-techniques",
+      "text": "What is your name?  It is lancelot.\nWhat is your quest?  It is the holy grail.\nWhat is your favorite color?  It is blue.\n\nTo loop over a sequence in reverse, first specify the sequence in a forward direction and then call the reversed() function.\n\n>>> for i in reversed(range(1, 10, 2)):\n...     print(i)\n...\n9\n7\n5\n3\n1\n\nTo loop over a sequence in sorted order, use the sorted() function which returns a new sorted list while leaving the source unaltered.\n\n",
+      "rank": 3,
+      "score": 33.8148147157622,
+      "components": null
+    }
+  ]
+}

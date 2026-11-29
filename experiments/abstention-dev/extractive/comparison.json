@@ -1,0 +1,365 @@
+{
+  "candidate_threshold": 0.49114973843097687,
+  "metrics": {
+    "prompt": {
+      "correct_abstention": {
+        "count": 2,
+        "total": 4,
+        "rate": 0.5
+      },
+      "false_abstention": {
+        "count": 1,
+        "total": 11,
+        "rate": 0.09090909090909091
+      },
+      "coverage": {
+        "count": 2,
+        "total": 15,
+        "rate": 0.13333333333333333
+      },
+      "supported_answer_rate": {
+        "count": 1,
+        "total": 2,
+        "rate": 0.5
+      },
+      "outcomes": {
+        "answered": 2,
+        "invalid_response": 10,
+        "abstained": 3
+      }
+    },
+    "prompt_with_gate": {
+      "correct_abstention": {
+        "count": 3,
+        "total": 4,
+        "rate": 0.75
+      },
+      "false_abstention": {
+        "count": 2,
+        "total": 11,
+        "rate": 0.18181818181818182
+      },
+      "coverage": {
+        "count": 2,
+        "total": 15,
+        "rate": 0.13333333333333333
+      },
+      "supported_answer_rate": {
+        "count": 1,
+        "total": 2,
+        "rate": 0.5
+      },
+      "outcomes": {
+        "answered": 2,
+        "invalid_response": 8,
+        "abstained": 5
+      }
+    }
+  },
+  "per_question": {
+    "prompt": [
+      {
+        "question_id": "dev-001",
+        "answerable": true,
+        "max_cosine": 0.5904906988143921,
+        "status": "answered",
+        "reason": null,
+        "error": null,
+        "origin": null,
+        "supported": true
+      },
+      {
+        "question_id": "dev-002",
+        "answerable": true,
+        "max_cosine": 0.6849891543388367,
+        "status": "invalid_response",
+        "reason": null,
+        "error": "Response failed schema or citation checks",
+        "origin": null,
+        "supported": null
+      },
+      {
+        "question_id": "dev-003",
+        "answerable": true,
+        "max_cosine": 0.7076178789138794,
+        "status": "invalid_response",
+        "reason": null,
+        "error": "Response failed schema or citation checks",
+        "origin": null,
+        "supported": null
+      },
+      {
+        "question_id": "dev-004",
+        "answerable": true,
+        "max_cosine": 0.6774262189865112,
+        "status": "invalid_response",
+        "reason": null,
+        "error": "Response failed schema or citation checks",
+        "origin": null,
+        "supported": null
+      },
+      {
+        "question_id": "dev-005",
+        "answerable": true,
+        "max_cosine": 0.4771086573600769,
+        "status": "invalid_response",
+        "reason": null,
+        "error": "Response failed schema or citation checks",
+        "origin": null,
+        "supported": null
+      },
+      {
+        "question_id": "dev-006",
+        "answerable": true,
+        "max_cosine": 0.6453330516815186,
+        "status": "invalid_response",
+        "reason": null,
+        "error": "Response failed schema or citation checks",
+        "origin": null,
+        "supported": null
+      },
+      {
+        "question_id": "dev-007",
+        "answerable": true,
+        "max_cosine": 0.4930993318557739,
+        "status": "abstained",
+        "reason": "Missing information on resource problem and alternative suggested when one iterator uses most or all of the data before another iterator starts.",
+        "error": null,
+        "origin": "model",
+        "supported": null
+      },
+      {
+        "question_id": "dev-008",
+        "answerable": true,
+        "max_cosine": 0.694687008857727,
+        "status": "answered",
+        "reason": null,
+        "error": null,
+        "origin": null,
+        "supported": false
+      },
+      {
+        "question_id": "dev-009",
+        "answerable": true,
+        "max_cosine": 0.816094696521759,
+        "status": "invalid_response",
+        "reason": null,
+        "error": "Response failed schema or citation checks",
+        "origin": null,
+        "supported": null
+      },
+      {
+        "question_id": "dev-010",
+        "answerable": true,
+        "max_cosine": 0.6431745886802673,
+        "status": "invalid_response",
+        "reason": null,
+        "error": "Response failed schema or citation checks",
+        "origin": null,
+        "supported": null
+      },
+      {
+        "question_id": "dev-011",
+        "answerable": true,
+        "max_cosine": 0.6898569464683533,
+        "status": "invalid_response",
+        "reason": null,
+        "error": "Response failed schema or citation checks",
+        "origin": null,
+        "supported": null
+      },
+      {
+        "question_id": "dev-012",
+        "answerable": false,
+        "max_cosine": 0.12015311419963837,
+        "status": "invalid_response",
+        "reason": null,
+        "error": "Response failed schema or citation checks",
+        "origin": null,
+        "supported": null
+      },
+      {
+        "question_id": "dev-013",
+        "answerable": false,
+        "max_cosine": 0.277701199054718,
+        "status": "abstained",
+        "reason": "Missing essential part: The question is about volleyball, not Python data structures.",
+        "error": null,
+        "origin": "model",
+        "supported": null
+      },
+      {
+        "question_id": "dev-014",
+        "answerable": false,
+        "max_cosine": 0.6214644312858582,
+        "status": "invalid_response",
+        "reason": null,
+        "error": "Response failed schema or citation checks",
+        "origin": null,
+        "supported": null
+      },
+      {
+        "question_id": "dev-015",
+        "answerable": false,
+        "max_cosine": 0.4892001450061798,
+        "status": "abstained",
+        "reason": "Missing information on tomllib exception handling for invalid TOML.",
+        "error": null,
+        "origin": "model",
+        "supported": null
+      }
+    ],
+    "prompt_with_gate": [
+      {
+        "question_id": "dev-001",
+        "answerable": true,
+        "max_cosine": 0.5904906988143921,
+        "status": "answered",
+        "reason": null,
+        "error": null,
+        "origin": null,
+        "supported": true
+      },
+      {
+        "question_id": "dev-002",
+        "answerable": true,
+        "max_cosine": 0.6849891543388367,
+        "status": "invalid_response",
+        "reason": null,
+        "error": "Response failed schema or citation checks",
+        "origin": null,
+        "supported": null
+      },
+      {
+        "question_id": "dev-003",
+        "answerable": true,
+        "max_cosine": 0.7076178789138794,
+        "status": "invalid_response",
+        "reason": null,
+        "error": "Response failed schema or citation checks",
+        "origin": null,
+        "supported": null
+      },
+      {
+        "question_id": "dev-004",
+        "answerable": true,
+        "max_cosine": 0.6774262189865112,
+        "status": "invalid_response",
+        "reason": null,
+        "error": "Response failed schema or citation checks",
+        "origin": null,
+        "supported": null
+      },
+      {
+        "question_id": "dev-005",
+        "answerable": true,
+        "max_cosine": 0.4771086573600769,
+        "status": "abstained",
+        "reason": "Maximum dense similarity fell below the development cutoff.",
+        "error": null,
+        "origin": "retrieval_gate",
+        "supported": null
+      },
+      {
+        "question_id": "dev-006",
+        "answerable": true,
+        "max_cosine": 0.6453330516815186,
+        "status": "invalid_response",
+        "reason": null,
+        "error": "Response failed schema or citation checks",
+        "origin": null,
+        "supported": null
+      },
+      {
+        "question_id": "dev-007",
+        "answerable": true,
+        "max_cosine": 0.4930993318557739,
+        "status": "abstained",
+        "reason": "Missing information on resource problem and alternative suggested when one iterator uses most or all of the data before another iterator starts.",
+        "error": null,
+        "origin": "model",
+        "supported": null
+      },
+      {
+        "question_id": "dev-008",
+        "answerable": true,
+        "max_cosine": 0.694687008857727,
+        "status": "answered",
+        "reason": null,
+        "error": null,
+        "origin": null,
+        "supported": false
+      },
+      {
+        "question_id": "dev-009",
+        "answerable": true,
+        "max_cosine": 0.816094696521759,
+        "status": "invalid_response",
+        "reason": null,
+        "error": "Response failed schema or citation checks",
+        "origin": null,
+        "supported": null
+      },
+      {
+        "question_id": "dev-010",
+        "answerable": true,
+        "max_cosine": 0.6431745886802673,
+        "status": "invalid_response",
+        "reason": null,
+        "error": "Response failed schema or citation checks",
+        "origin": null,
+        "supported": null
+      },
+      {
+        "question_id": "dev-011",
+        "answerable": true,
+        "max_cosine": 0.6898569464683533,
+        "status": "invalid_response",
+        "reason": null,
+        "error": "Response failed schema or citation checks",
+        "origin": null,
+        "supported": null
+      },
+      {
+        "question_id": "dev-012",
+        "answerable": false,
+        "max_cosine": 0.12015311419963837,
+        "status": "abstained",
+        "reason": "Maximum dense similarity fell below the development cutoff.",
+        "error": null,
+        "origin": "retrieval_gate",
+        "supported": null
+      },
+      {
+        "question_id": "dev-013",
+        "answerable": false,
+        "max_cosine": 0.277701199054718,
+        "status": "abstained",
+        "reason": "Maximum dense similarity fell below the development cutoff.",
+        "error": null,
+        "origin": "retrieval_gate",
+        "supported": null
+      },
+      {
+        "question_id": "dev-014",
+        "answerable": false,
+        "max_cosine": 0.6214644312858582,
+        "status": "invalid_response",
+        "reason": null,
+        "error": "Response failed schema or citation checks",
+        "origin": null,
+        "supported": null
+      },
+      {
+        "question_id": "dev-015",
+        "answerable": false,
+        "max_cosine": 0.4892001450061798,
+        "status": "abstained",
+        "reason": "Maximum dense similarity fell below the development cutoff.",
+        "error": null,
+        "origin": "retrieval_gate",
+        "supported": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "question_id": "eval-006",
+  "response_sha256": "7569be649174bdb9482c7e4bc657abeea192afac0cd874ba32e0173f27766d2d",
+  "faithfulness_prompts": [
+    {
+      "instruction": "Split the quoted claim into individual factual assertions if needed. Using ONLY the attached cited passages, mark each supported, unsupported (insufficient evidence), or contradicted (explicit conflict). Give a brief justification. Do not use a reference answer or world knowledge.",
+      "claim": "Put item into the queue. The method never blocks and always succeeds (except for potential low-level errors such as failure to allocate memory). The optional args block and timeout are ignored and only provided for compatibility with Queue.put().",
+      "cited_passages": {
+        "library/queue#simplequeue-objects:160-32:77-162": "’t guarantee that a subsequent call to get() will not block.\n\nSimpleQueue.put(item, block=True, timeout=None)\n\nPut item into the queue. The method never blocks and always succeeds (except for potential low-level errors such as failure to allocate memory). The optional args block and timeout are ignored and only provided for compatibility with Queue.put().\n\n"
+      }
+    }
+  ],
+  "correctness_prompt": {
+    "instruction": "Compare the displayed answer with the question and reference answer. Mark correct only if it answers all essential parts without a material error. Assess correctness independently of citations.",
+    "question": "What effect do block and timeout have on SimpleQueue.put()?",
+    "answer": "The optional args block and timeout are ignored and only provided for compatibility with Queue.put().",
+    "reference": "It ignores both arguments. The method does not block.",
+    "answerable": true
+  }
+}

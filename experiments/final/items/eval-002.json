@@ -1,0 +1,142 @@
+{
+  "question_id": "eval-002",
+  "question": "Which way does deque.rotate move elements when n is negative?",
+  "question_type": "direct_factual",
+  "answerable": true,
+  "expected_answer": "It rotates the deque to the left.",
+  "required_evidence_groups": [
+    {
+      "group_id": "g1",
+      "answer_point": "It rotates the deque to the left.",
+      "passages": [
+        {
+          "passage_id": "library/collections#deque-objects@2696-2772",
+          "doc_id": "library/collections",
+          "section_anchor": "deque-objects",
+          "char_start": 2696,
+          "char_end": 2772,
+          "text": "Rotate the deque n steps to the right. If n is negative, rotate to the left.",
+          "source_url": "https://docs.python.org/release/3.12.8/library/collections.html#collections.deque.rotate",
+          "matching_chunk_ids": [
+            "library/collections#deque-objects:160-32:612-745"
+          ]
+        }
+      ]
+    }
+  ],
+  "supporting_doc_ids": [
+    "library/collections"
+  ],
+  "review_status": "AI-assisted; pending manual verification",
+  "status": "invalid_response",
+  "error": "Response failed schema or citation checks",
+  "generation": {
+    "provider": "ollama",
+    "requested_model": "llama3.2:3b",
+    "returned_model": "llama3.2:3b",
+    "temperature": 0,
+    "seed": 42,
+    "timeout_seconds": 60,
+    "attempts": 2
+  },
+  "gate_threshold": null,
+  "gate_score": null,
+  "sources": [
+    {
+      "chunk_id": "library/collections#deque-objects:160-32:612-745",
+      "document_title": "collections — Container datatypes",
+      "section_title": "deque objects",
+      "source_url": "https://docs.python.org/release/3.12.8/library/collections.html#deque-objects",
+      "text": "occurrence of value. If not found, raises a ValueError.\n\nreverse()\n\nReverse the elements of the deque in-place and then return None.\n\nAdded in version 3.2.\n\nrotate(n=1)\n\nRotate the deque n steps to the right. If n is negative, rotate to the left.\n\nWhen the deque is not empty, rotating one step to the right is equivalent to d.appendleft(d.pop()), and rotating one step to the left is equivalent to d.append(d.popleft()).\n\nDeque objects also provide one read-only attribute:\n\nmaxlen\n\n",
+      "rank": 1,
+      "score": 40.87031100593046,
+      "components": null
+    },
+    {
+      "chunk_id": "library/collections#deque-recipes:160-32:375-484",
+      "document_title": "collections — Container datatypes",
+      "section_title": "deque Recipes",
+      "source_url": "https://docs.python.org/release/3.12.8/library/collections.html#deque-recipes",
+      "text": ")\n                iterators.rotate(-1)\n        except StopIteration:\n            # Remove an exhausted iterator.\n            iterators.popleft()\n\nThe rotate() method provides a way to implement deque slicing and deletion. For example, a pure Python implementation of del d[n] relies on the rotate() method to position elements to be popped:\n\ndef delete_nth(d, n):\n    d.rotate(-n)\n    d.popleft()\n    d.rotate(n)\n\n",
+      "rank": 2,
+      "score": 31.79490131544302,
+      "components": null
+    },
+    {
+      "chunk_id": "library/collections#deque-objects:160-32:713-859",
+      "document_title": "collections — Container datatypes",
+      "section_title": "deque objects",
+      "source_url": "https://docs.python.org/release/3.12.8/library/collections.html#deque-objects",
+      "text": "the left is equivalent to d.append(d.popleft()).\n\nDeque objects also provide one read-only attribute:\n\nmaxlen\n\nMaximum size of a deque or None if unbounded.\n\nAdded in version 3.1.\n\nIn addition to the above, deques support iteration, pickling, len(d), reversed(d), copy.copy(d), copy.deepcopy(d), membership testing with the in operator, and subscript references such as d[0] to access the first element. Indexed access is O(1) at both ends but slows to O(n) in the middle. For fast random access, use lists instead.\n\n",
+      "rank": 3,
+      "score": 26.19585972758691,
+      "components": null
+    }
+  ],
+  "latency_seconds": 61.958086764001564,
+  "attempts": [
+    {
+      "payload": {
+        "question": "Which way does deque.rotate move elements when n is negative?",
+        "evidence": [
+          {
+            "chunk_id": "library/collections#deque-objects:160-32:612-745",
+            "document_title": "collections — Container datatypes",
+            "section_title": "deque objects",
+            "source_url": "https://docs.python.org/release/3.12.8/library/collections.html#deque-objects",
+            "text": "occurrence of value. If not found, raises a ValueError.\n\nreverse()\n\nReverse the elements of the deque in-place and then return None.\n\nAdded in version 3.2.\n\nrotate(n=1)\n\nRotate the deque n steps to the right. If n is negative, rotate to the left.\n\nWhen the deque is not empty, rotating one step to the right is equivalent to d.appendleft(d.pop()), and rotating one step to the left is equivalent to d.append(d.popleft()).\n\nDeque objects also provide one read-only attribute:\n\nmaxlen\n\n"
+          },
+          {
+            "chunk_id": "library/collections#deque-recipes:160-32:375-484",
+            "document_title": "collections — Container datatypes",
+            "section_title": "deque Recipes",
+            "source_url": "https://docs.python.org/release/3.12.8/library/collections.html#deque-recipes",
+            "text": ")\n                iterators.rotate(-1)\n        except StopIteration:\n            # Remove an exhausted iterator.\n            iterators.popleft()\n\nThe rotate() method provides a way to implement deque slicing and deletion. For example, a pure Python implementation of del d[n] relies on the rotate() method to position elements to be popped:\n\ndef delete_nth(d, n):\n    d.rotate(-n)\n    d.popleft()\n    d.rotate(n)\n\n"
+          },
+          {
+            "chunk_id": "library/collections#deque-objects:160-32:713-859",
+            "document_title": "collections — Container datatypes",
+            "section_title": "deque objects",
+            "source_url": "https://docs.python.org/release/3.12.8/library/collections.html#deque-objects",
+            "text": "the left is equivalent to d.append(d.popleft()).\n\nDeque objects also provide one read-only attribute:\n\nmaxlen\n\nMaximum size of a deque or None if unbounded.\n\nAdded in version 3.1.\n\nIn addition to the above, deques support iteration, pickling, len(d), reversed(d), copy.copy(d), copy.deepcopy(d), membership testing with the in operator, and subscript references such as d[0] to access the first element. Indexed access is O(1) at both ends but slows to O(n) in the middle. For fast random access, use lists instead.\n\n"
+          }
+        ]
+      },
+      "raw": "{\"status\": \"answered\", \"answer\": \"rotate moves elements to the left when n is negative.\", \"claims\": [{\"text\": \"rotate(n=1)\\nRotate the deque n steps to the right. If n is negative, rotate to the left.\\n\\nWhen the deque is not empty, rotating one step to the right is equivalent to d.appendleft(d.pop()), and rotating one step to the left is equivalent to d.append(d.popleft()).\\n\\nDeque objects also provide one read-only attribute:\\n\\nmaxlen\\n\\n\", \"citation_ids\": [\"library/collections#deque-objects:160-32:612-745\"]}]}",
+      "returned_model": "llama3.2:3b"
+    },
+    {
+      "payload": {
+        "question": "Which way does deque.rotate move elements when n is negative?",
+        "evidence": [
+          {
+            "chunk_id": "library/collections#deque-objects:160-32:612-745",
+            "document_title": "collections — Container datatypes",
+            "section_title": "deque objects",
+            "source_url": "https://docs.python.org/release/3.12.8/library/collections.html#deque-objects",
+            "text": "occurrence of value. If not found, raises a ValueError.\n\nreverse()\n\nReverse the elements of the deque in-place and then return None.\n\nAdded in version 3.2.\n\nrotate(n=1)\n\nRotate the deque n steps to the right. If n is negative, rotate to the left.\n\nWhen the deque is not empty, rotating one step to the right is equivalent to d.appendleft(d.pop()), and rotating one step to the left is equivalent to d.append(d.popleft()).\n\nDeque objects also provide one read-only attribute:\n\nmaxlen\n\n"
+          },
+          {
+            "chunk_id": "library/collections#deque-recipes:160-32:375-484",
+            "document_title": "collections — Container datatypes",
+            "section_title": "deque Recipes",
+            "source_url": "https://docs.python.org/release/3.12.8/library/collections.html#deque-recipes",
+            "text": ")\n                iterators.rotate(-1)\n        except StopIteration:\n            # Remove an exhausted iterator.\n            iterators.popleft()\n\nThe rotate() method provides a way to implement deque slicing and deletion. For example, a pure Python implementation of del d[n] relies on the rotate() method to position elements to be popped:\n\ndef delete_nth(d, n):\n    d.rotate(-n)\n    d.popleft()\n    d.rotate(n)\n\n"
+          },
+          {
+            "chunk_id": "library/collections#deque-objects:160-32:713-859",
+            "document_title": "collections — Container datatypes",
+            "section_title": "deque objects",
+            "source_url": "https://docs.python.org/release/3.12.8/library/collections.html#deque-objects",
+            "text": "the left is equivalent to d.append(d.popleft()).\n\nDeque objects also provide one read-only attribute:\n\nmaxlen\n\nMaximum size of a deque or None if unbounded.\n\nAdded in version 3.1.\n\nIn addition to the above, deques support iteration, pickling, len(d), reversed(d), copy.copy(d), copy.deepcopy(d), membership testing with the in operator, and subscript references such as d[0] to access the first element. Indexed access is O(1) at both ends but slows to O(n) in the middle. For fast random access, use lists instead.\n\n"
+          }
+        ],
+        "correction": "Answer must consist of complete cited sentences"
+      },
+      "raw": "{\"status\": \"abstained\", \"answer\": \"\", \"claims\": [{\"text\": \"rotate() method provides a way to implement deque slicing and deletion.\", \"citation_ids\": []}, {\"text\": \"When the deque is not empty, rotating one step to the right is equivalent to d.appendleft(d.pop()), and rotating one step to the left is equivalent to d.append(d.popleft()).\", \"citation_ids\": []}], \"abstention_reason\": \"Missing information on how elements are moved when n is negative in deque.rotate.\"}",
+      "returned_model": "llama3.2:3b"
+    }
+  ],
+  "cited_chunk_ids": [],
+  "citation_validation": "schema_or_citation_rejected"
+}

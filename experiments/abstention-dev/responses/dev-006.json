@@ -1,0 +1,50 @@
+{
+  "question_id": "dev-006",
+  "max_cosine": 0.6453330516815186,
+  "question": "My clock shows the same local time twice after the clocks move back. For a datetime.time, which fold value identifies the later occurrence?",
+  "status": "abstained",
+  "answer": "The available documents do not contain sufficient information to answer this question.",
+  "claims": [],
+  "abstention_reason": "Missing information about 'fold value identifies the later occurrence'.",
+  "generation": {
+    "provider": "ollama",
+    "requested_model": "llama3.2:3b",
+    "returned_model": "llama3.2:3b",
+    "temperature": 0,
+    "seed": 42,
+    "timeout_seconds": 60,
+    "attempts": 1
+  },
+  "sources": [
+    {
+      "chunk_id": "library/datetime#tzinfo-objects:160-32:4163-4311",
+      "document_title": "datetime — Basic date and time types",
+      "section_title": "tzinfo Objects",
+      "source_url": "https://docs.python.org/release/3.12.8/library/datetime.html#tzinfo-objects",
+      "text": "clock leaps from 1:59 (daylight time) back to 1:00 (standard time) again. Local times of the form 1:MM are ambiguous. astimezone() mimics the local clock’s behavior by mapping two adjacent UTC hours into the same local hour then. In the Eastern example, UTC times of the form 5:MM and 6:MM both map to 1:MM when converted to Eastern, but earlier times have the fold attribute set to 0 and the later times have it set to 1. For example, at the Fall back transition of 2016, we get:\n\n>>> u0 = datetime(2016, 11, 6, 4, tzinfo=timezone.utc)\n>>",
+      "rank": 1,
+      "score": 53.94494689292555,
+      "components": null
+    },
+    {
+      "chunk_id": "library/datetime#time-objects:160-32:301-442",
+      "document_title": "datetime — Basic date and time types",
+      "section_title": "time Objects",
+      "source_url": "https://docs.python.org/release/3.12.8/library/datetime.html#time-objects",
+      "text": ").\n\ntime.tzinfo\n\nThe object passed as the tzinfo argument to the time constructor, or None if none was passed.\n\ntime.fold\n\nIn [0, 1]. Used to disambiguate wall times during a repeated interval. (A repeated interval occurs when clocks are rolled back at the end of daylight saving time or when the UTC offset for the current zone is decreased for political reasons.) The values 0 and 1 represent, respectively, the earlier and later of the two moments with the same wall time representation.\n\nAdded in version 3.6.\n\ntime objects support equality and order comparisons, where a is considered less than b when a precedes b in time.\n\n",
+      "rank": 2,
+      "score": 51.973861614688104,
+      "components": null
+    },
+    {
+      "chunk_id": "library/datetime#datetime-objects:160-32:2617-2764",
+      "document_title": "datetime — Basic date and time types",
+      "section_title": "datetime Objects",
+      "source_url": "https://docs.python.org/release/3.12.8/library/datetime.html#datetime-objects",
+      "text": ".\n\ndatetime.second\n\nIn range(60).\n\ndatetime.microsecond\n\nIn range(1000000).\n\ndatetime.tzinfo\n\nThe object passed as the tzinfo argument to the datetime constructor, or None if none was passed.\n\ndatetime.fold\n\nIn [0, 1]. Used to disambiguate wall times during a repeated interval. (A repeated interval occurs when clocks are rolled back at the end of daylight saving time or when the UTC offset for the current zone is decreased for political reasons.) The values 0 and 1 represent, respectively, the earlier and later of the two moments with the same wall time representation.\n\nAdded in version 3.6.\n\nSupported operations:\n\n",
+      "rank": 3,
+      "score": 49.712384560936535,
+      "components": null
+    }
+  ]
+}

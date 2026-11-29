@@ -1,0 +1,127 @@
+{
+  "question_id": "eval-049",
+  "question": "What integer does pickle.HIGHEST_PROTOCOL have in Python 3.12.8?",
+  "question_type": "unanswerable",
+  "answerable": false,
+  "expected_answer": null,
+  "required_evidence_groups": [],
+  "supporting_doc_ids": [],
+  "review_status": "AI-assisted; pending manual verification",
+  "unanswerable_kind": "in_domain_missing",
+  "unanswerable_reason": "Several pages mention pickling. None gives the value of the version-specific HIGHEST_PROTOCOL constant.",
+  "absence_search_terms": [
+    "pickle",
+    "HIGHEST_PROTOCOL"
+  ],
+  "status": "invalid_response",
+  "error": "Response failed schema or citation checks",
+  "generation": {
+    "provider": "ollama",
+    "requested_model": "llama3.2:3b",
+    "returned_model": "llama3.2:3b",
+    "temperature": 0,
+    "seed": 42,
+    "timeout_seconds": 60,
+    "attempts": 2
+  },
+  "gate_threshold": null,
+  "gate_score": null,
+  "sources": [
+    {
+      "chunk_id": "tutorial/inputoutput#saving-structured-data-with-json:160-32:451-565",
+      "document_title": "7. Input and Output",
+      "section_title": "7.2.2. Saving structured data with json",
+      "source_url": "https://docs.python.org/release/3.12.8/tutorial/inputoutput.html#saving-structured-data-with-json",
+      "text": "in JSON requires a bit of extra effort. The reference for the json module contains an explanation of this.\n\nSee also\n\npickle - the pickle module\n\nContrary to JSON, pickle is a protocol which allows the serialization of arbitrarily complex Python objects. As such, it is specific to Python and cannot be used to communicate with applications written in other languages. It is also insecure by default: deserializing pickle data coming from an untrusted source can execute arbitrary code, if the data was crafted by a skilled attacker.",
+      "rank": 1,
+      "score": 19.319843351115544,
+      "components": null
+    },
+    {
+      "chunk_id": "reference/compound_stmts#function-definitions:160-32:614-739",
+      "document_title": "8. Compound statements",
+      "section_title": "8.7. Function definitions",
+      "source_url": "https://docs.python.org/release/3.12.8/reference/compound_stmts.html#function-definitions",
+      "text": "type_params__ attribute. See Generic functions for more.\n\nChanged in version 3.12: Type parameter lists are new in Python 3.12.\n\nWhen one or more parameters have the form parameter = expression, the function is said to have “default parameter values.” For a parameter with a default value, the corresponding argument may be omitted from a call, in which case the parameter’s default value is substituted. If a parameter has a default value, all following parameters up until the “*” must also have a default value — this is a syntactic restriction that is not expressed by the grammar.\n\n",
+      "rank": 2,
+      "score": 15.831509702280018,
+      "components": null
+    },
+    {
+      "chunk_id": "library/functions#built-in-functions:160-32:10482-10626",
+      "document_title": "Built-in Functions",
+      "section_title": "Built-in Functions",
+      "source_url": "https://docs.python.org/release/3.12.8/library/functions.html#built-in-functions",
+      "text": "to all instances of Python classes. When the constructor is called, it returns a new featureless object. The constructor does not accept any arguments.\n\nNote\n\nobject instances do not have __dict__ attributes, so you can’t assign arbitrary attributes to an instance of object.\n\noct(x)\n\nConvert an integer number to an octal string prefixed with “0o”. The result is a valid Python expression. If x is not a Python int object, it has to define an __index__() method that returns an integer. For example:\n\n>>> oct(8)\n'0o10'\n>>> oct(-56)\n'-0o70'\n\n",
+      "rank": 3,
+      "score": 15.643818909810474,
+      "components": null
+    }
+  ],
+  "latency_seconds": 78.31937128400023,
+  "attempts": [
+    {
+      "payload": {
+        "question": "What integer does pickle.HIGHEST_PROTOCOL have in Python 3.12.8?",
+        "evidence": [
+          {
+            "chunk_id": "tutorial/inputoutput#saving-structured-data-with-json:160-32:451-565",
+            "document_title": "7. Input and Output",
+            "section_title": "7.2.2. Saving structured data with json",
+            "source_url": "https://docs.python.org/release/3.12.8/tutorial/inputoutput.html#saving-structured-data-with-json",
+            "text": "in JSON requires a bit of extra effort. The reference for the json module contains an explanation of this.\n\nSee also\n\npickle - the pickle module\n\nContrary to JSON, pickle is a protocol which allows the serialization of arbitrarily complex Python objects. As such, it is specific to Python and cannot be used to communicate with applications written in other languages. It is also insecure by default: deserializing pickle data coming from an untrusted source can execute arbitrary code, if the data was crafted by a skilled attacker."
+          },
+          {
+            "chunk_id": "reference/compound_stmts#function-definitions:160-32:614-739",
+            "document_title": "8. Compound statements",
+            "section_title": "8.7. Function definitions",
+            "source_url": "https://docs.python.org/release/3.12.8/reference/compound_stmts.html#function-definitions",
+            "text": "type_params__ attribute. See Generic functions for more.\n\nChanged in version 3.12: Type parameter lists are new in Python 3.12.\n\nWhen one or more parameters have the form parameter = expression, the function is said to have “default parameter values.” For a parameter with a default value, the corresponding argument may be omitted from a call, in which case the parameter’s default value is substituted. If a parameter has a default value, all following parameters up until the “*” must also have a default value — this is a syntactic restriction that is not expressed by the grammar.\n\n"
+          },
+          {
+            "chunk_id": "library/functions#built-in-functions:160-32:10482-10626",
+            "document_title": "Built-in Functions",
+            "section_title": "Built-in Functions",
+            "source_url": "https://docs.python.org/release/3.12.8/library/functions.html#built-in-functions",
+            "text": "to all instances of Python classes. When the constructor is called, it returns a new featureless object. The constructor does not accept any arguments.\n\nNote\n\nobject instances do not have __dict__ attributes, so you can’t assign arbitrary attributes to an instance of object.\n\noct(x)\n\nConvert an integer number to an octal string prefixed with “0o”. The result is a valid Python expression. If x is not a Python int object, it has to define an __index__() method that returns an integer. For example:\n\n>>> oct(8)\n'0o10'\n>>> oct(-56)\n'-0o70'\n\n"
+          }
+        ]
+      },
+      "raw": "{\"status\": \"abstained\", \"answer\": \"\", \"claims\": [{\"text\": \"The pickle module is a protocol which allows the serialization of arbitrarily complex Python objects.\", \"citation_ids\": []}, {\"text\": \"pickle.HIGHEST_PROTOCOL has not been explicitly stated in the provided documentation.\", \"citation_ids\": []}], \"abstention_reason\": \"Missing information on pickle.HIGHEST_PROTOCOL\"}",
+      "returned_model": "llama3.2:3b"
+    },
+    {
+      "payload": {
+        "question": "What integer does pickle.HIGHEST_PROTOCOL have in Python 3.12.8?",
+        "evidence": [
+          {
+            "chunk_id": "tutorial/inputoutput#saving-structured-data-with-json:160-32:451-565",
+            "document_title": "7. Input and Output",
+            "section_title": "7.2.2. Saving structured data with json",
+            "source_url": "https://docs.python.org/release/3.12.8/tutorial/inputoutput.html#saving-structured-data-with-json",
+            "text": "in JSON requires a bit of extra effort. The reference for the json module contains an explanation of this.\n\nSee also\n\npickle - the pickle module\n\nContrary to JSON, pickle is a protocol which allows the serialization of arbitrarily complex Python objects. As such, it is specific to Python and cannot be used to communicate with applications written in other languages. It is also insecure by default: deserializing pickle data coming from an untrusted source can execute arbitrary code, if the data was crafted by a skilled attacker."
+          },
+          {
+            "chunk_id": "reference/compound_stmts#function-definitions:160-32:614-739",
+            "document_title": "8. Compound statements",
+            "section_title": "8.7. Function definitions",
+            "source_url": "https://docs.python.org/release/3.12.8/reference/compound_stmts.html#function-definitions",
+            "text": "type_params__ attribute. See Generic functions for more.\n\nChanged in version 3.12: Type parameter lists are new in Python 3.12.\n\nWhen one or more parameters have the form parameter = expression, the function is said to have “default parameter values.” For a parameter with a default value, the corresponding argument may be omitted from a call, in which case the parameter’s default value is substituted. If a parameter has a default value, all following parameters up until the “*” must also have a default value — this is a syntactic restriction that is not expressed by the grammar.\n\n"
+          },
+          {
+            "chunk_id": "library/functions#built-in-functions:160-32:10482-10626",
+            "document_title": "Built-in Functions",
+            "section_title": "Built-in Functions",
+            "source_url": "https://docs.python.org/release/3.12.8/library/functions.html#built-in-functions",
+            "text": "to all instances of Python classes. When the constructor is called, it returns a new featureless object. The constructor does not accept any arguments.\n\nNote\n\nobject instances do not have __dict__ attributes, so you can’t assign arbitrary attributes to an instance of object.\n\noct(x)\n\nConvert an integer number to an octal string prefixed with “0o”. The result is a valid Python expression. If x is not a Python int object, it has to define an __index__() method that returns an integer. For example:\n\n>>> oct(8)\n'0o10'\n>>> oct(-56)\n'-0o70'\n\n"
+          }
+        ],
+        "correction": "Invalid abstention"
+      },
+      "raw": "{\"status\": \"abstained\", \"answer\": \"\", \"claims\": [{\"text\": \"The reference for the json module contains an explanation of this.\", \"citation_ids\": []}, {\"text\": \"pickle - the pickle module\\n\\nContrary to JSON, pickle is a protocol which allows the serialization of arbitrarily complex Python objects. As such, it is specific to Python and cannot be used to communicate with applications written in other languages. It is also insecure by default: deserializing pickle data coming from an untrusted source can execute arbitrary code, if the data was crafted by a skilled attacker.\", \"citation_ids\": []}, {\"text\": \"Changed in version 3.12: Type parameter lists are new in Python 3.12.\\n\\nWhen one or more parameters have the form parameter = expression, the function is said to have \\u201cdefault parameter values.\\u201d For a parameter with a default value, the corresponding argument may be omitted from a call, in which case the parameter\\u2019s default value is substituted. If a parameter has a default value, all following parameters up until the \\u201c*\\u201d must also have a default value \\u2014 this is a syntactic restriction that is not expressed by the grammar.\\n\\n\", \"citation_ids\": []}, {\"text\": \"to all instances of Python classes. When the constructor is called, it returns a new featureless object. The constructor does not accept any arguments.\\n\\nNote\\n\\nobject instances do not have __dict__ attributes, so you can\\u2019t assign arbitrary attributes to an instance of object.\\n\\noct(x)\\n\\nConvert an integer number to an octal string prefixed with \\u201c0o\\u201d. The result is a valid Python expression. If x is not a Python int object, it has to define an __index__() method that returns an integer. For example:\\n\\n>>> oct(8)\\n'0o10'\\n>>> oct(-56)\\n'-0o70'\\n\\n\", \"citation_ids\": []}], \"abstention_reason\": \"The missing part is the value of pickle.HIGHEST_PROTOCOL in Python 3.12.8.\"}",
+      "returned_model": "llama3.2:3b"
+    }
+  ],
+  "cited_chunk_ids": [],
+  "citation_validation": "schema_or_citation_rejected"
+}

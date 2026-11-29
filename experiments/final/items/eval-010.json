@@ -1,0 +1,160 @@
+{
+  "question_id": "eval-010",
+  "question": "Which item does dict.popitem() remove, and what happens for an empty dictionary?",
+  "question_type": "direct_factual",
+  "answerable": true,
+  "expected_answer": "It removes and returns the last inserted key/value pair. An empty dictionary raises KeyError.",
+  "required_evidence_groups": [
+    {
+      "group_id": "g1",
+      "answer_point": "Pop and return in LIFO order.",
+      "passages": [
+        {
+          "passage_id": "library/stdtypes#mapping-types-dict@5036-5128",
+          "doc_id": "library/stdtypes",
+          "section_anchor": "mapping-types-dict",
+          "char_start": 5036,
+          "char_end": 5128,
+          "text": "Remove and return a (key, value) pair from the dictionary. Pairs are returned in LIFO order.",
+          "source_url": "https://docs.python.org/release/3.12.8/library/stdtypes.html#dict.popitem",
+          "matching_chunk_ids": [
+            "library/stdtypes#mapping-types-dict:160-32:1390-1549"
+          ]
+        }
+      ]
+    },
+    {
+      "group_id": "g2",
+      "answer_point": "Empty dictionary raises KeyError.",
+      "passages": [
+        {
+          "passage_id": "library/stdtypes#mapping-types-dict@5130-5291",
+          "doc_id": "library/stdtypes",
+          "section_anchor": "mapping-types-dict",
+          "char_start": 5130,
+          "char_end": 5291,
+          "text": "popitem() is useful to destructively iterate over a dictionary, as often used in set algorithms. If the dictionary is empty, calling popitem() raises a KeyError.",
+          "source_url": "https://docs.python.org/release/3.12.8/library/stdtypes.html#dict.popitem",
+          "matching_chunk_ids": [
+            "library/stdtypes#mapping-types-dict:160-32:1390-1549"
+          ]
+        }
+      ]
+    }
+  ],
+  "supporting_doc_ids": [
+    "library/stdtypes"
+  ],
+  "review_status": "AI-assisted; pending manual verification",
+  "status": "invalid_response",
+  "error": "Response failed schema or citation checks",
+  "generation": {
+    "provider": "ollama",
+    "requested_model": "llama3.2:3b",
+    "returned_model": "llama3.2:3b",
+    "temperature": 0,
+    "seed": 42,
+    "timeout_seconds": 60,
+    "attempts": 2
+  },
+  "gate_threshold": null,
+  "gate_score": null,
+  "sources": [
+    {
+      "chunk_id": "library/stdtypes#mapping-types-dict:160-32:1390-1549",
+      "document_title": "Built-in Types",
+      "section_title": "Mapping Types — dict",
+      "source_url": "https://docs.python.org/release/3.12.8/library/stdtypes.html#mapping-types-dict",
+      "text": "its value, else return default. If default is not given and key is not in the dictionary, a KeyError is raised.\n\npopitem()\n\nRemove and return a (key, value) pair from the dictionary. Pairs are returned in LIFO order.\n\npopitem() is useful to destructively iterate over a dictionary, as often used in set algorithms. If the dictionary is empty, calling popitem() raises a KeyError.\n\nChanged in version 3.7: LIFO order is now guaranteed. In prior versions, popitem() would return an arbitrary key/value pair.\n\nreversed(d)\n\nReturn a reverse iterator over the keys of the dictionary. This is a shortcut for reversed(d.keys()).\n\n",
+      "rank": 1,
+      "score": 37.595962238293275,
+      "components": null
+    },
+    {
+      "chunk_id": "library/stdtypes#mapping-types-dict:160-32:1289-1422",
+      "document_title": "Built-in Types",
+      "section_title": "Mapping Types — dict",
+      "source_url": "https://docs.python.org/release/3.12.8/library/stdtypes.html#mapping-types-dict",
+      "text": "key is in the dictionary, else default. If default is not given, it defaults to None, so that this method never raises a KeyError.\n\nitems()\n\nReturn a new view of the dictionary’s items ((key, value) pairs). See the documentation of view objects.\n\nkeys()\n\nReturn a new view of the dictionary’s keys. See the documentation of view objects.\n\npop(key[, default])\n\nIf key is in the dictionary, remove it and return its value, else return default. If default is not given and key is not in the dictionary, a KeyError is raised.\n\npopitem()\n\n",
+      "rank": 2,
+      "score": 31.563510008105794,
+      "components": null
+    },
+    {
+      "chunk_id": "library/collections#ordereddict-objects:160-32:239-330",
+      "document_title": "collections — Container datatypes",
+      "section_title": "OrderedDict objects",
+      "source_url": "https://docs.python.org/release/3.12.8/library/collections.html#ordereddict-objects",
+      "text": "od.popitem(last=True) with d.popitem() which is guaranteed to pop the rightmost (last) item.\n\nA regular dict can emulate OrderedDict’s od.popitem(last=False) with (k := next(iter(d)), d.pop(k)) which will return and remove the leftmost (first) item if it exists.\n\n",
+      "rank": 3,
+      "score": 29.296856587550085,
+      "components": null
+    }
+  ],
+  "latency_seconds": 60.16268021900032,
+  "attempts": [
+    {
+      "payload": {
+        "question": "Which item does dict.popitem() remove, and what happens for an empty dictionary?",
+        "evidence": [
+          {
+            "chunk_id": "library/stdtypes#mapping-types-dict:160-32:1390-1549",
+            "document_title": "Built-in Types",
+            "section_title": "Mapping Types — dict",
+            "source_url": "https://docs.python.org/release/3.12.8/library/stdtypes.html#mapping-types-dict",
+            "text": "its value, else return default. If default is not given and key is not in the dictionary, a KeyError is raised.\n\npopitem()\n\nRemove and return a (key, value) pair from the dictionary. Pairs are returned in LIFO order.\n\npopitem() is useful to destructively iterate over a dictionary, as often used in set algorithms. If the dictionary is empty, calling popitem() raises a KeyError.\n\nChanged in version 3.7: LIFO order is now guaranteed. In prior versions, popitem() would return an arbitrary key/value pair.\n\nreversed(d)\n\nReturn a reverse iterator over the keys of the dictionary. This is a shortcut for reversed(d.keys()).\n\n"
+          },
+          {
+            "chunk_id": "library/stdtypes#mapping-types-dict:160-32:1289-1422",
+            "document_title": "Built-in Types",
+            "section_title": "Mapping Types — dict",
+            "source_url": "https://docs.python.org/release/3.12.8/library/stdtypes.html#mapping-types-dict",
+            "text": "key is in the dictionary, else default. If default is not given, it defaults to None, so that this method never raises a KeyError.\n\nitems()\n\nReturn a new view of the dictionary’s items ((key, value) pairs). See the documentation of view objects.\n\nkeys()\n\nReturn a new view of the dictionary’s keys. See the documentation of view objects.\n\npop(key[, default])\n\nIf key is in the dictionary, remove it and return its value, else return default. If default is not given and key is not in the dictionary, a KeyError is raised.\n\npopitem()\n\n"
+          },
+          {
+            "chunk_id": "library/collections#ordereddict-objects:160-32:239-330",
+            "document_title": "collections — Container datatypes",
+            "section_title": "OrderedDict objects",
+            "source_url": "https://docs.python.org/release/3.12.8/library/collections.html#ordereddict-objects",
+            "text": "od.popitem(last=True) with d.popitem() which is guaranteed to pop the rightmost (last) item.\n\nA regular dict can emulate OrderedDict’s od.popitem(last=False) with (k := next(iter(d)), d.pop(k)) which will return and remove the leftmost (first) item if it exists.\n\n"
+          }
+        ]
+      },
+      "raw": "{\"status\": \"answered\", \"answer\": \"Remove a (key, value) pair from the dictionary.\", \"claims\": [\n  {\"text\": \"Remove and return a (key, value) pair from the dictionary. Pairs are returned in LIFO order.\", \"citation_ids\": [\"library/stdtypes#mapping-types-dict:160-32:1390-1549\"]}\n]}",
+      "returned_model": "llama3.2:3b"
+    },
+    {
+      "payload": {
+        "question": "Which item does dict.popitem() remove, and what happens for an empty dictionary?",
+        "evidence": [
+          {
+            "chunk_id": "library/stdtypes#mapping-types-dict:160-32:1390-1549",
+            "document_title": "Built-in Types",
+            "section_title": "Mapping Types — dict",
+            "source_url": "https://docs.python.org/release/3.12.8/library/stdtypes.html#mapping-types-dict",
+            "text": "its value, else return default. If default is not given and key is not in the dictionary, a KeyError is raised.\n\npopitem()\n\nRemove and return a (key, value) pair from the dictionary. Pairs are returned in LIFO order.\n\npopitem() is useful to destructively iterate over a dictionary, as often used in set algorithms. If the dictionary is empty, calling popitem() raises a KeyError.\n\nChanged in version 3.7: LIFO order is now guaranteed. In prior versions, popitem() would return an arbitrary key/value pair.\n\nreversed(d)\n\nReturn a reverse iterator over the keys of the dictionary. This is a shortcut for reversed(d.keys()).\n\n"
+          },
+          {
+            "chunk_id": "library/stdtypes#mapping-types-dict:160-32:1289-1422",
+            "document_title": "Built-in Types",
+            "section_title": "Mapping Types — dict",
+            "source_url": "https://docs.python.org/release/3.12.8/library/stdtypes.html#mapping-types-dict",
+            "text": "key is in the dictionary, else default. If default is not given, it defaults to None, so that this method never raises a KeyError.\n\nitems()\n\nReturn a new view of the dictionary’s items ((key, value) pairs). See the documentation of view objects.\n\nkeys()\n\nReturn a new view of the dictionary’s keys. See the documentation of view objects.\n\npop(key[, default])\n\nIf key is in the dictionary, remove it and return its value, else return default. If default is not given and key is not in the dictionary, a KeyError is raised.\n\npopitem()\n\n"
+          },
+          {
+            "chunk_id": "library/collections#ordereddict-objects:160-32:239-330",
+            "document_title": "collections — Container datatypes",
+            "section_title": "OrderedDict objects",
+            "source_url": "https://docs.python.org/release/3.12.8/library/collections.html#ordereddict-objects",
+            "text": "od.popitem(last=True) with d.popitem() which is guaranteed to pop the rightmost (last) item.\n\nA regular dict can emulate OrderedDict’s od.popitem(last=False) with (k := next(iter(d)), d.pop(k)) which will return and remove the leftmost (first) item if it exists.\n\n"
+          }
+        ],
+        "correction": "Answer must consist of complete cited sentences"
+      },
+      "raw": "{\"status\": \"answered\", \"answer\": \"dict.popitem() removes a (key, value) pair from the dictionary. If the dictionary is empty, calling popitem() raises a KeyError.\", \"claims\": [{\"text\": \"Remove and return a (key, value) pair from the dictionary.\", \"citation_ids\": [\"library/stdtypes#mapping-types-dict:160-32:1390-1549\"]}, {\"text\": \"If default is not given and key is not in the dictionary, a KeyError is raised.\", \"citation_ids\": [\"library/stdtypes#mapping-types-dict:160-32:1289-1422\"]}]}",
+      "returned_model": "llama3.2:3b"
+    }
+  ],
+  "cited_chunk_ids": [],
+  "citation_validation": "schema_or_citation_rejected"
+}

@@ -1,0 +1,114 @@
+{
+  "question_id": "eval-016",
+  "question": "My helper appends to a list parameter. I omit that argument on a second call and see entries from the first call. How can the parameter default explain this?",
+  "question_type": "paraphrased",
+  "answerable": true,
+  "expected_answer": "The default list is evaluated once, so calls that omit the argument reuse the same mutable list.",
+  "required_evidence_groups": [
+    {
+      "group_id": "g1",
+      "answer_point": "The default list is evaluated once, so calls that omit the argument reuse the same mutable list.",
+      "passages": [
+        {
+          "passage_id": "tutorial/controlflow#default-argument-values@1132-1407",
+          "doc_id": "tutorial/controlflow",
+          "section_anchor": "default-argument-values",
+          "char_start": 1132,
+          "char_end": 1407,
+          "text": "Important warning: The default value is evaluated only once. This makes a difference when the default is a mutable object such as a list, dictionary, or instances of most classes. For example, the following function accumulates the arguments passed to it on subsequent calls:",
+          "source_url": "https://docs.python.org/release/3.12.8/tutorial/controlflow.html#default-argument-values",
+          "matching_chunk_ids": [
+            "tutorial/controlflow#default-argument-values:160-32:232-387"
+          ]
+        }
+      ]
+    }
+  ],
+  "supporting_doc_ids": [
+    "tutorial/controlflow"
+  ],
+  "review_status": "AI-assisted; pending manual verification",
+  "status": "abstained",
+  "answer": "The available documents do not contain sufficient information to answer this question.",
+  "claims": [],
+  "abstention_reason": "Missing essential part: explanation of how default parameter value explains the behavior of appending to a list parameter.",
+  "generation": {
+    "provider": "ollama",
+    "requested_model": "llama3.2:3b",
+    "returned_model": "llama3.2:3b",
+    "temperature": 0,
+    "seed": 42,
+    "timeout_seconds": 60,
+    "attempts": 1
+  },
+  "abstention_origin": "model",
+  "gate_threshold": null,
+  "gate_score": null,
+  "sources": [
+    {
+      "chunk_id": "reference/compound_stmts#function-definitions:160-32:614-739",
+      "document_title": "8. Compound statements",
+      "section_title": "8.7. Function definitions",
+      "source_url": "https://docs.python.org/release/3.12.8/reference/compound_stmts.html#function-definitions",
+      "text": "type_params__ attribute. See Generic functions for more.\n\nChanged in version 3.12: Type parameter lists are new in Python 3.12.\n\nWhen one or more parameters have the form parameter = expression, the function is said to have “default parameter values.” For a parameter with a default value, the corresponding argument may be omitted from a call, in which case the parameter’s default value is substituted. If a parameter has a default value, all following parameters up until the “*” must also have a default value — this is a syntactic restriction that is not expressed by the grammar.\n\n",
+      "rank": 1,
+      "score": 39.4891063129307,
+      "components": null
+    },
+    {
+      "chunk_id": "reference/compound_stmts#function-definitions:160-32:707-850",
+      "document_title": "8. Compound statements",
+      "section_title": "8.7. Function definitions",
+      "source_url": "https://docs.python.org/release/3.12.8/reference/compound_stmts.html#function-definitions",
+      "text": ", all following parameters up until the “*” must also have a default value — this is a syntactic restriction that is not expressed by the grammar.\n\nDefault parameter values are evaluated from left to right when the function definition is executed. This means that the expression is evaluated once, when the function is defined, and that the same “pre-computed” value is used for each call. This is especially important to understand when a default parameter value is a mutable object, such as a list or a dictionary: if the function modifies the object (e.g. by appending an item to a list), the default parameter value is in effect modified. This is generally not what was intended. ",
+      "rank": 2,
+      "score": 39.184796861247534,
+      "components": null
+    },
+    {
+      "chunk_id": "library/bisect#module-bisect:160-32:125-275",
+      "document_title": "bisect — Array bisection algorithm",
+      "section_title": "bisect — Array bisection algorithm",
+      "source_url": "https://docs.python.org/release/3.12.8/library/bisect.html#module-bisect",
+      "text": ", the functions only call the __lt__() method and will return an insertion point between values in an array.\n\nThe following functions are provided:\n\nbisect.bisect_left(a, x, lo=0, hi=len(a), *, key=None)\n\nLocate the insertion point for x in a to maintain sorted order. The parameters lo and hi may be used to specify a subset of the list which should be considered; by default the entire list is used. If x is already present in a, the insertion point will be before (to the left of) any existing entries. The return value is suitable for use as the first parameter to list.insert() assuming that a is already sorted.\n\n",
+      "rank": 3,
+      "score": 39.16195828944181,
+      "components": null
+    }
+  ],
+  "latency_seconds": 26.682548420001694,
+  "attempts": [
+    {
+      "payload": {
+        "question": "My helper appends to a list parameter. I omit that argument on a second call and see entries from the first call. How can the parameter default explain this?",
+        "evidence": [
+          {
+            "chunk_id": "reference/compound_stmts#function-definitions:160-32:614-739",
+            "document_title": "8. Compound statements",
+            "section_title": "8.7. Function definitions",
+            "source_url": "https://docs.python.org/release/3.12.8/reference/compound_stmts.html#function-definitions",
+            "text": "type_params__ attribute. See Generic functions for more.\n\nChanged in version 3.12: Type parameter lists are new in Python 3.12.\n\nWhen one or more parameters have the form parameter = expression, the function is said to have “default parameter values.” For a parameter with a default value, the corresponding argument may be omitted from a call, in which case the parameter’s default value is substituted. If a parameter has a default value, all following parameters up until the “*” must also have a default value — this is a syntactic restriction that is not expressed by the grammar.\n\n"
+          },
+          {
+            "chunk_id": "reference/compound_stmts#function-definitions:160-32:707-850",
+            "document_title": "8. Compound statements",
+            "section_title": "8.7. Function definitions",
+            "source_url": "https://docs.python.org/release/3.12.8/reference/compound_stmts.html#function-definitions",
+            "text": ", all following parameters up until the “*” must also have a default value — this is a syntactic restriction that is not expressed by the grammar.\n\nDefault parameter values are evaluated from left to right when the function definition is executed. This means that the expression is evaluated once, when the function is defined, and that the same “pre-computed” value is used for each call. This is especially important to understand when a default parameter value is a mutable object, such as a list or a dictionary: if the function modifies the object (e.g. by appending an item to a list), the default parameter value is in effect modified. This is generally not what was intended. "
+          },
+          {
+            "chunk_id": "library/bisect#module-bisect:160-32:125-275",
+            "document_title": "bisect — Array bisection algorithm",
+            "section_title": "bisect — Array bisection algorithm",
+            "source_url": "https://docs.python.org/release/3.12.8/library/bisect.html#module-bisect",
+            "text": ", the functions only call the __lt__() method and will return an insertion point between values in an array.\n\nThe following functions are provided:\n\nbisect.bisect_left(a, x, lo=0, hi=len(a), *, key=None)\n\nLocate the insertion point for x in a to maintain sorted order. The parameters lo and hi may be used to specify a subset of the list which should be considered; by default the entire list is used. If x is already present in a, the insertion point will be before (to the left of) any existing entries. The return value is suitable for use as the first parameter to list.insert() assuming that a is already sorted.\n\n"
+          }
+        ]
+      },
+      "raw": "{\"status\": \"abstained\", \"answer\": \"\", \"claims\": [], \"abstention_reason\": \"Missing essential part: explanation of how default parameter value explains the behavior of appending to a list parameter.\"}",
+      "returned_model": "llama3.2:3b"
+    }
+  ],
+  "cited_chunk_ids": [],
+  "citation_validation": "not_applicable"
+}

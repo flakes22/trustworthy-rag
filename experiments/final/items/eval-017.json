@@ -1,0 +1,114 @@
+{
+  "question_id": "eval-017",
+  "question": "I have staged several cleanups in an ExitStack. How can I hand them to the caller without running them during the handoff?",
+  "question_type": "paraphrased",
+  "answerable": true,
+  "expected_answer": "Return stack.pop_all(). It transfers the callbacks to a new stack without invoking them; they run when the new stack is closed.",
+  "required_evidence_groups": [
+    {
+      "group_id": "g1",
+      "answer_point": "Return stack.pop_all(). It transfers the callbacks to a new stack without invoking them; they run when the new stack is closed.",
+      "passages": [
+        {
+          "passage_id": "library/contextlib#utilities@17049-17308",
+          "doc_id": "library/contextlib",
+          "section_anchor": "utilities",
+          "char_start": 17049,
+          "char_end": 17308,
+          "text": "pop_all()\n\nTransfers the callback stack to a fresh ExitStack instance and returns it. No callbacks are invoked by this operation - instead, they will now be invoked when the new stack is closed (either explicitly or implicitly at the end of a with statement).",
+          "source_url": "https://docs.python.org/release/3.12.8/library/contextlib.html#contextlib.ExitStack.pop_all",
+          "matching_chunk_ids": [
+            "library/contextlib#utilities:160-32:4064-4170"
+          ]
+        }
+      ]
+    }
+  ],
+  "supporting_doc_ids": [
+    "library/contextlib"
+  ],
+  "review_status": "AI-assisted; pending manual verification",
+  "status": "abstained",
+  "answer": "The available documents do not contain sufficient information to answer this question.",
+  "claims": [],
+  "abstention_reason": "Missing essential part: 'handoff' in the context of ExitStack cleanups.",
+  "generation": {
+    "provider": "ollama",
+    "requested_model": "llama3.2:3b",
+    "returned_model": "llama3.2:3b",
+    "temperature": 0,
+    "seed": 42,
+    "timeout_seconds": 60,
+    "attempts": 1
+  },
+  "abstention_origin": "model",
+  "gate_threshold": null,
+  "gate_score": null,
+  "sources": [
+    {
+      "chunk_id": "tutorial/modules#modules:160-32:82-192",
+      "document_title": "6. Modules",
+      "section_title": "6. Modules",
+      "source_url": "https://docs.python.org/release/3.12.8/tutorial/modules.html#modules",
+      "text": "into several files for easier maintenance. You may also want to use a handy function that you’ve written in several programs without copying its definition into each program.\n\nTo support this, Python has a way to put definitions in a file and use them in a script or in an interactive instance of the interpreter. Such a file is called a module; definitions from a module can be imported into other modules or into the main module (the collection of variables that you have access to in a script executed at the top level and in calculator mode).\n\n",
+      "rank": 1,
+      "score": 31.602785779324268,
+      "components": null
+    },
+    {
+      "chunk_id": "reference/simple_stmts#assignment-statements:160-32:1324-1481",
+      "document_title": "7. Simple statements",
+      "section_title": "7.2. Assignment statements",
+      "source_url": "https://docs.python.org/release/3.12.8/reference/simple_stmts.html#assignment-statements",
+      "text": ", the syntax for targets is taken to be the same as for expressions, and invalid syntax is rejected during the code generation phase, causing less detailed error messages.\n\nAlthough the definition of assignment implies that overlaps between the left-hand side and the right-hand side are ‘simultaneous’ (for example a, b = b, a swaps two variables), overlaps within the collection of assigned-to variables occur left-to-right, sometimes resulting in confusion. For instance, the following program prints [0, 2]:\n\nx = [0, 1]\ni = 0\ni, x[i] = 1, 2         # i is updated, then x[i] is updated\nprint(x)\n\nSee also\n\nPEP 3132 - Extended Iterable Unpacking\n\n",
+      "rank": 2,
+      "score": 30.314653696036483,
+      "components": null
+    },
+    {
+      "chunk_id": "library/bisect#searching-sorted-lists:160-32:0-139",
+      "document_title": "bisect — Array bisection algorithm",
+      "section_title": "Searching Sorted Lists",
+      "source_url": "https://docs.python.org/release/3.12.8/library/bisect.html#searching-sorted-lists",
+      "text": "The above bisect functions are useful for finding insertion points but can be tricky or awkward to use for common searching tasks. The following five functions show how to transform them into the standard lookups for sorted lists:\n\ndef index(a, x):\n    'Locate the leftmost value exactly equal to x'\n    i = bisect_left(a, x)\n    if i != len(a) and a[i] == x:\n        return i\n    raise ValueError\n\ndef find_lt(a, x):\n    'Find rightmost value less than x'\n    i = bisect_left(a, x)\n    if i:\n        return a[i-1]\n    raise ValueError\n\n",
+      "rank": 3,
+      "score": 30.022429220980705,
+      "components": null
+    }
+  ],
+  "latency_seconds": 26.571428315999583,
+  "attempts": [
+    {
+      "payload": {
+        "question": "I have staged several cleanups in an ExitStack. How can I hand them to the caller without running them during the handoff?",
+        "evidence": [
+          {
+            "chunk_id": "tutorial/modules#modules:160-32:82-192",
+            "document_title": "6. Modules",
+            "section_title": "6. Modules",
+            "source_url": "https://docs.python.org/release/3.12.8/tutorial/modules.html#modules",
+            "text": "into several files for easier maintenance. You may also want to use a handy function that you’ve written in several programs without copying its definition into each program.\n\nTo support this, Python has a way to put definitions in a file and use them in a script or in an interactive instance of the interpreter. Such a file is called a module; definitions from a module can be imported into other modules or into the main module (the collection of variables that you have access to in a script executed at the top level and in calculator mode).\n\n"
+          },
+          {
+            "chunk_id": "reference/simple_stmts#assignment-statements:160-32:1324-1481",
+            "document_title": "7. Simple statements",
+            "section_title": "7.2. Assignment statements",
+            "source_url": "https://docs.python.org/release/3.12.8/reference/simple_stmts.html#assignment-statements",
+            "text": ", the syntax for targets is taken to be the same as for expressions, and invalid syntax is rejected during the code generation phase, causing less detailed error messages.\n\nAlthough the definition of assignment implies that overlaps between the left-hand side and the right-hand side are ‘simultaneous’ (for example a, b = b, a swaps two variables), overlaps within the collection of assigned-to variables occur left-to-right, sometimes resulting in confusion. For instance, the following program prints [0, 2]:\n\nx = [0, 1]\ni = 0\ni, x[i] = 1, 2         # i is updated, then x[i] is updated\nprint(x)\n\nSee also\n\nPEP 3132 - Extended Iterable Unpacking\n\n"
+          },
+          {
+            "chunk_id": "library/bisect#searching-sorted-lists:160-32:0-139",
+            "document_title": "bisect — Array bisection algorithm",
+            "section_title": "Searching Sorted Lists",
+            "source_url": "https://docs.python.org/release/3.12.8/library/bisect.html#searching-sorted-lists",
+            "text": "The above bisect functions are useful for finding insertion points but can be tricky or awkward to use for common searching tasks. The following five functions show how to transform them into the standard lookups for sorted lists:\n\ndef index(a, x):\n    'Locate the leftmost value exactly equal to x'\n    i = bisect_left(a, x)\n    if i != len(a) and a[i] == x:\n        return i\n    raise ValueError\n\ndef find_lt(a, x):\n    'Find rightmost value less than x'\n    i = bisect_left(a, x)\n    if i:\n        return a[i-1]\n    raise ValueError\n\n"
+          }
+        ]
+      },
+      "raw": "{\"status\": \"abstained\", \"answer\": \"\", \"claims\": [], \"abstention_reason\": \"Missing essential part: 'handoff' in the context of ExitStack cleanups.\"}",
+      "returned_model": "llama3.2:3b"
+    }
+  ],
+  "cited_chunk_ids": [],
+  "citation_validation": "not_applicable"
+}

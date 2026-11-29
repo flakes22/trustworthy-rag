@@ -1,0 +1,20 @@
+{
+  "question_id": "eval-003",
+  "response_sha256": "d27f4f4a86401b830a89e1f2b0bcd3729a1d3fc2daf8c078f8d536895f2ae9a9",
+  "faithfulness_prompts": [
+    {
+      "instruction": "Split the quoted claim into individual factual assertions if needed. Using ONLY the attached cited passages, mark each supported, unsupported (insufficient evidence), or contradicted (explicit conflict). Give a brief justification. Do not use a reference answer or world knowledge.",
+      "claim": "Calling getinfo() for a name not currently contained in the archive will raise a KeyError.",
+      "cited_passages": {
+        "library/zipfile#zipfile-objects:160-32:1088-1205": "name. Calling getinfo() for a name not currently contained in the archive will raise a KeyError.\n\nZipFile.infolist()\n\nReturn a list containing a ZipInfo object for each member of the archive. The objects are in the same order as their entries in the actual ZIP file on disk if an existing archive was opened.\n\nZipFile.namelist()\n\nReturn a list of archive members by name.\n\nZipFile.open(name, mode='r', pwd=None, *, force_zip64=False)\n\n"
+      }
+    }
+  ],
+  "correctness_prompt": {
+    "instruction": "Compare the displayed answer with the question and reference answer. Mark correct only if it answers all essential parts without a material error. Assess correctness independently of citations.",
+    "question": "Which exception does ZipFile.getinfo raise for a member name missing from an open archive?",
+    "answer": "Calling getinfo() for a name not currently contained in the archive will raise a KeyError.",
+    "reference": "It raises KeyError.",
+    "answerable": true
+  }
+}

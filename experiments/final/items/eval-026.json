@@ -1,0 +1,147 @@
+{
+  "question_id": "eval-026",
+  "question": "For a missing member of a mutable set, how do remove and discard differ?",
+  "question_type": "technical_comparison",
+  "answerable": true,
+  "expected_answer": "remove raises KeyError; discard leaves the set unchanged.",
+  "required_evidence_groups": [
+    {
+      "group_id": "g1",
+      "answer_point": "remove raises KeyError when absent.",
+      "passages": [
+        {
+          "passage_id": "library/stdtypes#set-types-set-frozenset@5253-5353",
+          "doc_id": "library/stdtypes",
+          "section_anchor": "set-types-set-frozenset",
+          "char_start": 5253,
+          "char_end": 5353,
+          "text": "remove(elem)\n\nRemove element elem from the set. Raises KeyError if elem is not contained in the set.",
+          "source_url": "https://docs.python.org/release/3.12.8/library/stdtypes.html#frozenset.remove",
+          "matching_chunk_ids": [
+            "library/stdtypes#set-types-set-frozenset:160-32:1289-1438"
+          ]
+        }
+      ]
+    },
+    {
+      "group_id": "g2",
+      "answer_point": "discard removes only if present.",
+      "passages": [
+        {
+          "passage_id": "library/stdtypes#set-types-set-frozenset@5355-5420",
+          "doc_id": "library/stdtypes",
+          "section_anchor": "set-types-set-frozenset",
+          "char_start": 5355,
+          "char_end": 5420,
+          "text": "discard(elem)\n\nRemove element elem from the set if it is present.",
+          "source_url": "https://docs.python.org/release/3.12.8/library/stdtypes.html#frozenset.discard",
+          "matching_chunk_ids": [
+            "library/stdtypes#set-types-set-frozenset:160-32:1289-1438"
+          ]
+        }
+      ]
+    }
+  ],
+  "supporting_doc_ids": [
+    "library/stdtypes"
+  ],
+  "review_status": "AI-assisted; pending manual verification",
+  "status": "answered",
+  "answer": "remove() removes an element from a set and returns True if removed, False if not in the set. discard() removes an element from a set and returns None if removed, None if not in the set.",
+  "claims": [
+    {
+      "text": "remove() removes an element from a set and returns True if removed, False if not in the set.",
+      "citation_ids": [
+        "library/stdtypes#set-types-set-frozenset:160-32:109-192"
+      ]
+    },
+    {
+      "text": "discard() removes an element from a set and returns None if removed, None if not in the set.",
+      "citation_ids": [
+        "library/stdtypes#set-types-set-frozenset:160-32:1406-1487"
+      ]
+    }
+  ],
+  "abstention_reason": null,
+  "generation": {
+    "provider": "ollama",
+    "requested_model": "llama3.2:3b",
+    "returned_model": "llama3.2:3b",
+    "temperature": 0,
+    "seed": 42,
+    "timeout_seconds": 60,
+    "attempts": 1
+  },
+  "gate_threshold": null,
+  "gate_score": null,
+  "sources": [
+    {
+      "chunk_id": "library/heapq#priority-queue-implementation-notes:160-32:0-110",
+      "document_title": "heapq — Heap queue algorithm",
+      "section_title": "Priority Queue Implementation Notes",
+      "source_url": "https://docs.python.org/release/3.12.8/library/heapq.html#priority-queue-implementation-notes",
+      "text": "A priority queue is common use for a heap, and it presents several implementation challenges:\n\nSort stability: how do you get two tasks with equal priorities to be returned in the order they were originally added?\n\nTuple comparison breaks for (priority, task) pairs if the priorities are equal and the tasks do not have a default comparison order.\n\nIf the priority of a task changes, how do you move it to a new position in the heap?\n\nOr if a pending task needs to be deleted, how do you find it and remove it from the queue?\n\n",
+      "rank": 1,
+      "score": 28.2450523275641,
+      "components": null
+    },
+    {
+      "chunk_id": "library/stdtypes#set-types-set-frozenset:160-32:109-192",
+      "document_title": "Built-in Types",
+      "section_title": "Set Types — set, frozenset",
+      "source_url": "https://docs.python.org/release/3.12.8/library/stdtypes.html#set-types-set-frozenset",
+      "text": ", sets do not support indexing, slicing, or other sequence-like behavior.\n\nThere are currently two built-in set types, set and frozenset. The set type is mutable — the contents can be changed using methods like add() and remove(). Since it is mutable, it has no hash value and cannot be used as either a dictionary key or as an element of another set. ",
+      "rank": 2,
+      "score": 27.163787884063048,
+      "components": null
+    },
+    {
+      "chunk_id": "library/stdtypes#set-types-set-frozenset:160-32:1406-1487",
+      "document_title": "Built-in Types",
+      "section_title": "Set Types — set, frozenset",
+      "source_url": "https://docs.python.org/release/3.12.8/library/stdtypes.html#set-types-set-frozenset",
+      "text": ", intersection_update(), difference_update(), and symmetric_difference_update() methods will accept any iterable as an argument.\n\nNote, the elem argument to the __contains__(), remove(), and discard() methods may be a set. To support searching for an equivalent frozenset, a temporary one is created from elem.",
+      "rank": 3,
+      "score": 27.092559034617807,
+      "components": null
+    }
+  ],
+  "latency_seconds": 35.612631100000726,
+  "attempts": [
+    {
+      "payload": {
+        "question": "For a missing member of a mutable set, how do remove and discard differ?",
+        "evidence": [
+          {
+            "chunk_id": "library/heapq#priority-queue-implementation-notes:160-32:0-110",
+            "document_title": "heapq — Heap queue algorithm",
+            "section_title": "Priority Queue Implementation Notes",
+            "source_url": "https://docs.python.org/release/3.12.8/library/heapq.html#priority-queue-implementation-notes",
+            "text": "A priority queue is common use for a heap, and it presents several implementation challenges:\n\nSort stability: how do you get two tasks with equal priorities to be returned in the order they were originally added?\n\nTuple comparison breaks for (priority, task) pairs if the priorities are equal and the tasks do not have a default comparison order.\n\nIf the priority of a task changes, how do you move it to a new position in the heap?\n\nOr if a pending task needs to be deleted, how do you find it and remove it from the queue?\n\n"
+          },
+          {
+            "chunk_id": "library/stdtypes#set-types-set-frozenset:160-32:109-192",
+            "document_title": "Built-in Types",
+            "section_title": "Set Types — set, frozenset",
+            "source_url": "https://docs.python.org/release/3.12.8/library/stdtypes.html#set-types-set-frozenset",
+            "text": ", sets do not support indexing, slicing, or other sequence-like behavior.\n\nThere are currently two built-in set types, set and frozenset. The set type is mutable — the contents can be changed using methods like add() and remove(). Since it is mutable, it has no hash value and cannot be used as either a dictionary key or as an element of another set. "
+          },
+          {
+            "chunk_id": "library/stdtypes#set-types-set-frozenset:160-32:1406-1487",
+            "document_title": "Built-in Types",
+            "section_title": "Set Types — set, frozenset",
+            "source_url": "https://docs.python.org/release/3.12.8/library/stdtypes.html#set-types-set-frozenset",
+            "text": ", intersection_update(), difference_update(), and symmetric_difference_update() methods will accept any iterable as an argument.\n\nNote, the elem argument to the __contains__(), remove(), and discard() methods may be a set. To support searching for an equivalent frozenset, a temporary one is created from elem."
+          }
+        ]
+      },
+      "raw": "{\"status\": \"answered\", \"answer\": \"remove() removes an element from a set and returns True if removed, False if not in the set. discard() removes an element from a set and returns None if removed, None if not in the set.\", \"claims\": [{\"text\": \"remove() removes an element from a set and returns True if removed, False if not in the set.\", \"citation_ids\": [\"library/stdtypes#set-types-set-frozenset:160-32:109-192\"]}, {\"text\": \"discard() removes an element from a set and returns None if removed, None if not in the set.\", \"citation_ids\": [\"library/stdtypes#set-types-set-frozenset:160-32:1406-1487\"]}]}",
+      "returned_model": "llama3.2:3b"
+    }
+  ],
+  "cited_chunk_ids": [
+    "library/stdtypes#set-types-set-frozenset:160-32:109-192",
+    "library/stdtypes#set-types-set-frozenset:160-32:1406-1487"
+  ],
+  "citation_validation": "passed"
+}

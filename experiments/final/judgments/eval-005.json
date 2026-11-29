@@ -1,0 +1,22 @@
+{
+  "response_sha256": "20c0348ab9d0e35119da4fc042b36f5a5e03e18fdc804324c586d813b6edf3f0",
+  "reviewer": "AI-assisted Codex review; human verification pending",
+  "correct": true,
+  "correctness_reason": "The answer explicitly excludes InitVar.",
+  "claims": [
+    [
+      {
+        "assertion": "pseudo-fields which are ClassVar or InitVar.",
+        "label": "supported",
+        "reason": "The opening fragment identifies ClassVar and InitVar as pseudo-fields."
+      }
+    ],
+    [
+      {
+        "assertion": "Does not return pseudo-fields which are ClassVar or InitVar.",
+        "label": "supported",
+        "reason": "The fields paragraph explicitly excludes both pseudo-field types."
+      }
+    ]
+  ]
+}

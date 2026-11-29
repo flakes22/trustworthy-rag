@@ -1,0 +1,50 @@
+{
+  "question_id": "dev-010",
+  "max_cosine": 0.6431745886802673,
+  "question": "My program builds a parent directory with Path.mkdir and creates a scratch directory there with tempfile.mkdtemp. Which mkdir flag creates missing ancestors, and who deletes the scratch directory afterward?",
+  "status": "invalid_response",
+  "error": "Response failed schema or citation checks",
+  "generation": {
+    "provider": "ollama",
+    "requested_model": "llama3.2:3b",
+    "returned_model": "llama3.2:3b",
+    "temperature": 0,
+    "seed": 42,
+    "timeout_seconds": 60,
+    "attempts": 2
+  },
+  "gate_threshold": null,
+  "gate_score": null,
+  "sources": [
+    {
+      "chunk_id": "library/tempfile#module-tempfile:160-32:2559-2699",
+      "document_title": "tempfile — Generate temporary files and directories",
+      "section_title": "tempfile — Generate temporary files and directories",
+      "source_url": "https://docs.python.org/release/3.12.8/library/tempfile.html#module-tempfile",
+      "text": "return value. Prior to this, only str was allowed. suffix and prefix now accept and default to None to cause an appropriate default value to be used.\n\nChanged in version 3.6: The dir parameter now accepts a path-like object.\n\ntempfile.mkdtemp(suffix=None, prefix=None, dir=None)\n\nCreates a temporary directory in the most secure manner possible. There are no race conditions in the directory’s creation. The directory is readable, writable, and searchable only by the creating user ID.\n\nThe user of mkdtemp() is responsible for deleting the temporary directory and its contents when done with it.\n\n",
+      "rank": 1,
+      "score": 74.12372483730267,
+      "components": null
+    },
+    {
+      "chunk_id": "library/pathlib#creating-files-and-directories:160-32:197-353",
+      "document_title": "pathlib — Object-oriented filesystem paths",
+      "section_title": "Creating files and directories",
+      "source_url": "https://docs.python.org/release/3.12.8/library/pathlib.html#creating-files-and-directories",
+      "text": "created as needed; they are created with the default permissions without taking mode into account (mimicking the POSIX mkdir -p command).\n\nIf parents is false (the default), a missing parent raises FileNotFoundError.\n\nIf exist_ok is false (the default), FileExistsError is raised if the target directory already exists.\n\nIf exist_ok is true, FileExistsError will not be raised unless the given path already exists in the file system and is not a directory (same behavior as the POSIX mkdir -p command).\n\nChanged in version 3.5: The exist_ok parameter was added.\n\nPath.symlink_to(target, target_is_directory=False)\n\n",
+      "rank": 2,
+      "score": 67.42152839484666,
+      "components": null
+    },
+    {
+      "chunk_id": "library/pathlib#creating-files-and-directories:160-32:105-229",
+      "document_title": "pathlib — Object-oriented filesystem paths",
+      "section_title": "Creating files and directories",
+      "source_url": "https://docs.python.org/release/3.12.8/library/pathlib.html#creating-files-and-directories",
+      "text": "methods are often used to create files.\n\nPath.mkdir(mode=0o777, parents=False, exist_ok=False)\n\nCreate a new directory at this given path. If mode is given, it is combined with the process’s umask value to determine the file mode and access flags. If the path already exists, FileExistsError is raised.\n\nIf parents is true, any missing parents of this path are created as needed; they are created with the default permissions without taking mode into account (mimicking the POSIX mkdir -p command).\n\n",
+      "rank": 3,
+      "score": 62.35827522373529,
+      "components": null
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "question_id": "eval-046",
+  "question": "What is the default value of cached_statements for sqlite3.connect in Python 3.12.8?",
+  "question_type": "unanswerable",
+  "answerable": false,
+  "expected_answer": null,
+  "required_evidence_groups": [],
+  "supporting_doc_ids": [],
+  "review_status": "AI-assisted; pending manual verification",
+  "unanswerable_kind": "in_domain_missing",
+  "unanswerable_reason": "There is a sqlite3.connect example, but no sqlite3 reference page or default statement-cache size.",
+  "absence_search_terms": [
+    "sqlite3.connect",
+    "cached_statements"
+  ],
+  "status": "abstained",
+  "answer": "The available documents do not contain sufficient information to answer this question.",
+  "claims": [],
+  "abstention_reason": "Missing information on default value of cached_statements for sqlite3.connect in Python 3.12.8.",
+  "generation": {
+    "provider": "ollama",
+    "requested_model": "llama3.2:3b",
+    "returned_model": "llama3.2:3b",
+    "temperature": 0,
+    "seed": 42,
+    "timeout_seconds": 60,
+    "attempts": 2
+  },
+  "abstention_origin": "model",
+  "gate_threshold": null,
+  "gate_score": null,
+  "sources": [
+    {
+      "chunk_id": "library/collections#namedtuple-factory-function-for-tuples-with-named-fields:160-32:740-897",
+      "document_title": "collections — Container datatypes",
+      "section_title": "namedtuple() Factory Function for Tuples with Named Fields",
+      "source_url": "https://docs.python.org/release/3.12.8/library/collections.html#namedtuple-factory-function-for-tuples-with-named-fields",
+      "text": "by name\n33\n>>> p                       # readable __repr__ with a name=value style\nPoint(x=11, y=22)\n\nNamed tuples are especially useful for assigning field names to result tuples returned by the csv or sqlite3 modules:\n\nEmployeeRecord = namedtuple('EmployeeRecord', 'name, age, title, department, paygrade')\n\nimport csv\nfor emp in map(EmployeeRecord._make, csv.reader(open(\"employees.csv\", \"rb\"))):\n    print(emp.name, emp.title)\n\nimport sqlite3\nconn = sqlite3.connect('/companydata')\n",
+      "rank": 1,
+      "score": 34.00864106467584,
+      "components": null
+    },
+    {
+      "chunk_id": "library/collections#namedtuple-factory-function-for-tuples-with-named-fields:160-32:865-1024",
+      "document_title": "collections — Container datatypes",
+      "section_title": "namedtuple() Factory Function for Tuples with Named Fields",
+      "source_url": "https://docs.python.org/release/3.12.8/library/collections.html#namedtuple-factory-function-for-tuples-with-named-fields",
+      "text": "    print(emp.name, emp.title)\n\nimport sqlite3\nconn = sqlite3.connect('/companydata')\ncursor = conn.cursor()\ncursor.execute('SELECT name, age, title, department, paygrade FROM employees')\nfor emp in map(EmployeeRecord._make, cursor.fetchall()):\n    print(emp.name, emp.title)\n\nIn addition to the methods inherited from tuples, named tuples support three additional methods and two attributes. To prevent conflicts with field names, the method and attribute names start with an underscore.\n\nclassmethod somenamedtuple._make(iterable)\n\n",
+      "rank": 2,
+      "score": 30.113634608354936,
+      "components": null
+    },
+    {
+      "chunk_id": "reference/compound_stmts#function-definitions:160-32:614-739",
+      "document_title": "8. Compound statements",
+      "section_title": "8.7. Function definitions",
+      "source_url": "https://docs.python.org/release/3.12.8/reference/compound_stmts.html#function-definitions",
+      "text": "type_params__ attribute. See Generic functions for more.\n\nChanged in version 3.12: Type parameter lists are new in Python 3.12.\n\nWhen one or more parameters have the form parameter = expression, the function is said to have “default parameter values.” For a parameter with a default value, the corresponding argument may be omitted from a call, in which case the parameter’s default value is substituted. If a parameter has a default value, all following parameters up until the “*” must also have a default value — this is a syntactic restriction that is not expressed by the grammar.\n\n",
+      "rank": 3,
+      "score": 29.476553702039887,
+      "components": null
+    }
+  ],
+  "latency_seconds": 48.90939121500014,
+  "attempts": [
+    {
+      "payload": {
+        "question": "What is the default value of cached_statements for sqlite3.connect in Python 3.12.8?",
+        "evidence": [
+          {
+            "chunk_id": "library/collections#namedtuple-factory-function-for-tuples-with-named-fields:160-32:740-897",
+            "document_title": "collections — Container datatypes",
+            "section_title": "namedtuple() Factory Function for Tuples with Named Fields",
+            "source_url": "https://docs.python.org/release/3.12.8/library/collections.html#namedtuple-factory-function-for-tuples-with-named-fields",
+            "text": "by name\n33\n>>> p                       # readable __repr__ with a name=value style\nPoint(x=11, y=22)\n\nNamed tuples are especially useful for assigning field names to result tuples returned by the csv or sqlite3 modules:\n\nEmployeeRecord = namedtuple('EmployeeRecord', 'name, age, title, department, paygrade')\n\nimport csv\nfor emp in map(EmployeeRecord._make, csv.reader(open(\"employees.csv\", \"rb\"))):\n    print(emp.name, emp.title)\n\nimport sqlite3\nconn = sqlite3.connect('/companydata')\n"
+          },
+          {
+            "chunk_id": "library/collections#namedtuple-factory-function-for-tuples-with-named-fields:160-32:865-1024",
+            "document_title": "collections — Container datatypes",
+            "section_title": "namedtuple() Factory Function for Tuples with Named Fields",
+            "source_url": "https://docs.python.org/release/3.12.8/library/collections.html#namedtuple-factory-function-for-tuples-with-named-fields",
+            "text": "    print(emp.name, emp.title)\n\nimport sqlite3\nconn = sqlite3.connect('/companydata')\ncursor = conn.cursor()\ncursor.execute('SELECT name, age, title, department, paygrade FROM employees')\nfor emp in map(EmployeeRecord._make, cursor.fetchall()):\n    print(emp.name, emp.title)\n\nIn addition to the methods inherited from tuples, named tuples support three additional methods and two attributes. To prevent conflicts with field names, the method and attribute names start with an underscore.\n\nclassmethod somenamedtuple._make(iterable)\n\n"
+          },
+          {
+            "chunk_id": "reference/compound_stmts#function-definitions:160-32:614-739",
+            "document_title": "8. Compound statements",
+            "section_title": "8.7. Function definitions",
+            "source_url": "https://docs.python.org/release/3.12.8/reference/compound_stmts.html#function-definitions",
+            "text": "type_params__ attribute. See Generic functions for more.\n\nChanged in version 3.12: Type parameter lists are new in Python 3.12.\n\nWhen one or more parameters have the form parameter = expression, the function is said to have “default parameter values.” For a parameter with a default value, the corresponding argument may be omitted from a call, in which case the parameter’s default value is substituted. If a parameter has a default value, all following parameters up until the “*” must also have a default value — this is a syntactic restriction that is not expressed by the grammar.\n\n"
+          }
+        ]
+      },
+      "raw": "{\"status\": \"abstained\", \"answer\": \"\", \"claims\": [{\"text\": \"The default value of cached_statements for sqlite3.connect in Python 3.12.8 is not explicitly stated in the provided documentation.\", \"citation_ids\": []}], \"abstention_reason\": \"Missing essential part: The default value of cached_statements for sqlite3.connect in Python 3.12.8 is not mentioned in the provided documentation.\"}",
+      "returned_model": "llama3.2:3b"
+    },
+    {
+      "payload": {
+        "question": "What is the default value of cached_statements for sqlite3.connect in Python 3.12.8?",
+        "evidence": [
+          {
+            "chunk_id": "library/collections#namedtuple-factory-function-for-tuples-with-named-fields:160-32:740-897",
+            "document_title": "collections — Container datatypes",
+            "section_title": "namedtuple() Factory Function for Tuples with Named Fields",
+            "source_url": "https://docs.python.org/release/3.12.8/library/collections.html#namedtuple-factory-function-for-tuples-with-named-fields",
+            "text": "by name\n33\n>>> p                       # readable __repr__ with a name=value style\nPoint(x=11, y=22)\n\nNamed tuples are especially useful for assigning field names to result tuples returned by the csv or sqlite3 modules:\n\nEmployeeRecord = namedtuple('EmployeeRecord', 'name, age, title, department, paygrade')\n\nimport csv\nfor emp in map(EmployeeRecord._make, csv.reader(open(\"employees.csv\", \"rb\"))):\n    print(emp.name, emp.title)\n\nimport sqlite3\nconn = sqlite3.connect('/companydata')\n"
+          },
+          {
+            "chunk_id": "library/collections#namedtuple-factory-function-for-tuples-with-named-fields:160-32:865-1024",
+            "document_title": "collections — Container datatypes",
+            "section_title": "namedtuple() Factory Function for Tuples with Named Fields",
+            "source_url": "https://docs.python.org/release/3.12.8/library/collections.html#namedtuple-factory-function-for-tuples-with-named-fields",
+            "text": "    print(emp.name, emp.title)\n\nimport sqlite3\nconn = sqlite3.connect('/companydata')\ncursor = conn.cursor()\ncursor.execute('SELECT name, age, title, department, paygrade FROM employees')\nfor emp in map(EmployeeRecord._make, cursor.fetchall()):\n    print(emp.name, emp.title)\n\nIn addition to the methods inherited from tuples, named tuples support three additional methods and two attributes. To prevent conflicts with field names, the method and attribute names start with an underscore.\n\nclassmethod somenamedtuple._make(iterable)\n\n"
+          },
+          {
+            "chunk_id": "reference/compound_stmts#function-definitions:160-32:614-739",
+            "document_title": "8. Compound statements",
+            "section_title": "8.7. Function definitions",
+            "source_url": "https://docs.python.org/release/3.12.8/reference/compound_stmts.html#function-definitions",
+            "text": "type_params__ attribute. See Generic functions for more.\n\nChanged in version 3.12: Type parameter lists are new in Python 3.12.\n\nWhen one or more parameters have the form parameter = expression, the function is said to have “default parameter values.” For a parameter with a default value, the corresponding argument may be omitted from a call, in which case the parameter’s default value is substituted. If a parameter has a default value, all following parameters up until the “*” must also have a default value — this is a syntactic restriction that is not expressed by the grammar.\n\n"
+          }
+        ],
+        "correction": "Invalid abstention"
+      },
+      "raw": "{\"status\": \"abstained\", \"answer\": \"\", \"claims\": [], \"abstention_reason\": \"Missing information on default value of cached_statements for sqlite3.connect in Python 3.12.8.\"}",
+      "returned_model": "llama3.2:3b"
+    }
+  ],
+  "cited_chunk_ids": [],
+  "citation_validation": "not_applicable"
+}

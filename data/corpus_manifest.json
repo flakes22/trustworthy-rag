@@ -1,0 +1,367 @@
+{
+  "archive_url": "https://www.python.org/ftp/python/doc/3.12.8/python-3.12.8-docs-html.zip",
+  "archive_sha256": "cdcdd1b87b4f36c31f96553730589d679bcc859381cf651f6896931ee2df5097",
+  "documents_sha256": "7ffb4f234efa8541eab42d2e0300956f5fb9c7b39d1d57a2bbf2758751f0cd71",
+  "documents": [
+    {
+      "doc_id": "library/argparse",
+      "title": "argparse — Parser for command-line options, arguments and subcommands",
+      "source_url": "https://docs.python.org/release/3.12.8/library/argparse.html",
+      "documentation_version": "3.12.8",
+      "retrieval_date": "2026-11-29",
+      "content_hash": "225abea434e97fce00101bd16b7d3d67b7ce65d3056715177930faf9dff36d2e",
+      "words": 9067
+    },
+    {
+      "doc_id": "library/bisect",
+      "title": "bisect — Array bisection algorithm",
+      "source_url": "https://docs.python.org/release/3.12.8/library/bisect.html",
+      "documentation_version": "3.12.8",
+      "retrieval_date": "2026-11-29",
+      "content_hash": "baf03e5ffc75d1aa1d5d7b65438a722522c906a28ef93d69ef5a72ca47a22c52",
+      "words": 1222
+    },
+    {
+      "doc_id": "library/collections.abc",
+      "title": "collections.abc — Abstract Base Classes for Containers",
+      "source_url": "https://docs.python.org/release/3.12.8/library/collections.abc.html",
+      "documentation_version": "3.12.8",
+      "retrieval_date": "2026-11-29",
+      "content_hash": "4c56e6f9f2902bb6a7c54d90bfc741a4d886d5d7a672df2df2071d7a4c7a374b",
+      "words": 1754
+    },
+    {
+      "doc_id": "library/collections",
+      "title": "collections — Container datatypes",
+      "source_url": "https://docs.python.org/release/3.12.8/library/collections.html",
+      "documentation_version": "3.12.8",
+      "retrieval_date": "2026-11-29",
+      "content_hash": "f5022f9180ba8d26b16edc771cc4449de3001ac0e4f01ca38d6f85e6dc5f991b",
+      "words": 6345
+    },
+    {
+      "doc_id": "library/contextlib",
+      "title": "contextlib — Utilities for with-statement contexts",
+      "source_url": "https://docs.python.org/release/3.12.8/library/contextlib.html",
+      "documentation_version": "3.12.8",
+      "retrieval_date": "2026-11-29",
+      "content_hash": "64b40d198df950dfcbea838d8de16e8818322358132ca5dc1ae8521d20c44d57",
+      "words": 4342
+    },
+    {
+      "doc_id": "library/copy",
+      "title": "copy — Shallow and deep copy operations",
+      "source_url": "https://docs.python.org/release/3.12.8/library/copy.html",
+      "documentation_version": "3.12.8",
+      "retrieval_date": "2026-11-29",
+      "content_hash": "f2b6c748c62cf32628964eb05fb7df245d29b8f52dac5a7db201a0e5f094f634",
+      "words": 461
+    },
+    {
+      "doc_id": "library/csv",
+      "title": "csv — CSV File Reading and Writing",
+      "source_url": "https://docs.python.org/release/3.12.8/library/csv.html",
+      "documentation_version": "3.12.8",
+      "retrieval_date": "2026-11-29",
+      "content_hash": "0dadd60ece0cae2366f164a380a8516b20c1d6f3e2a2b41fefe248ea63a1c76d",
+      "words": 2844
+    },
+    {
+      "doc_id": "library/dataclasses",
+      "title": "dataclasses — Data Classes",
+      "source_url": "https://docs.python.org/release/3.12.8/library/dataclasses.html",
+      "documentation_version": "3.12.8",
+      "retrieval_date": "2026-11-29",
+      "content_hash": "0c6991d28679014cceeec2c3c3d701b649122ac24881a05c307771364e803e86",
+      "words": 4200
+    },
+    {
+      "doc_id": "library/datetime",
+      "title": "datetime — Basic date and time types",
+      "source_url": "https://docs.python.org/release/3.12.8/library/datetime.html",
+      "documentation_version": "3.12.8",
+      "retrieval_date": "2026-11-29",
+      "content_hash": "362cb94a1056e83299e8ab2d3ed73bed66ca739c6cc774932d3c0ec694493a03",
+      "words": 12608
+    },
+    {
+      "doc_id": "library/decimal",
+      "title": "decimal — Decimal fixed-point and floating-point arithmetic",
+      "source_url": "https://docs.python.org/release/3.12.8/library/decimal.html",
+      "documentation_version": "3.12.8",
+      "retrieval_date": "2026-11-29",
+      "content_hash": "be9d60c1696e140a1f213f2d389237ddecfdb564ed405de5e47fdb881b5ccff4",
+      "words": 9773
+    },
+    {
+      "doc_id": "library/enum",
+      "title": "enum — Support for enumerations",
+      "source_url": "https://docs.python.org/release/3.12.8/library/enum.html",
+      "documentation_version": "3.12.8",
+      "retrieval_date": "2026-11-29",
+      "content_hash": "d9950433b19b1cde7276172de1fb0deee320fe9522a5665190df2f31d739ca78",
+      "words": 3577
+    },
+    {
+      "doc_id": "library/exceptions",
+      "title": "Built-in Exceptions",
+      "source_url": "https://docs.python.org/release/3.12.8/library/exceptions.html",
+      "documentation_version": "3.12.8",
+      "retrieval_date": "2026-11-29",
+      "content_hash": "d1a213eb6741cd23f340c4dfca17831fb3ba0f59200976fbee55b6df7a4826fe",
+      "words": 4777
+    },
+    {
+      "doc_id": "library/fractions",
+      "title": "fractions — Rational numbers",
+      "source_url": "https://docs.python.org/release/3.12.8/library/fractions.html",
+      "documentation_version": "3.12.8",
+      "retrieval_date": "2026-11-29",
+      "content_hash": "f2b3a9870ccf0cf4493f679aef9a8c4bfda419f9e535d293103897f240691b03",
+      "words": 863
+    },
+    {
+      "doc_id": "library/functions",
+      "title": "Built-in Functions",
+      "source_url": "https://docs.python.org/release/3.12.8/library/functions.html",
+      "documentation_version": "3.12.8",
+      "retrieval_date": "2026-11-29",
+      "content_hash": "a1cedc3a7e9d8de7074d32fcfd20cb539617c74d442f2f0a909bed69382441d4",
+      "words": 11555
+    },
+    {
+      "doc_id": "library/functools",
+      "title": "functools — Higher-order functions and operations on callable objects",
+      "source_url": "https://docs.python.org/release/3.12.8/library/functools.html",
+      "documentation_version": "3.12.8",
+      "retrieval_date": "2026-11-29",
+      "content_hash": "6ccfead376d8893b7cc6b9a618b06ce8a3ed04007c0a92da8316eeecc8eda0fb",
+      "words": 3512
+    },
+    {
+      "doc_id": "library/heapq",
+      "title": "heapq — Heap queue algorithm",
+      "source_url": "https://docs.python.org/release/3.12.8/library/heapq.html",
+      "documentation_version": "3.12.8",
+      "retrieval_date": "2026-11-29",
+      "content_hash": "257e2c4cae95f65b08b2edfc37b83354f9e5c5066bf36e46d968fd8d7f96b3ba",
+      "words": 2054
+    },
+    {
+      "doc_id": "library/io",
+      "title": "io — Core tools for working with streams",
+      "source_url": "https://docs.python.org/release/3.12.8/library/io.html",
+      "documentation_version": "3.12.8",
+      "retrieval_date": "2026-11-29",
+      "content_hash": "070ac11cdb42509d66df8fb0284330a70a3ee74d1b30621247a2e1d1401555a5",
+      "words": 5718
+    },
+    {
+      "doc_id": "library/itertools",
+      "title": "itertools — Functions creating iterators for efficient looping",
+      "source_url": "https://docs.python.org/release/3.12.8/library/itertools.html",
+      "documentation_version": "3.12.8",
+      "retrieval_date": "2026-11-29",
+      "content_hash": "63a5de3cc23a5b63c3e088883f61e10bb87e69c180780ab4d55eef2808e1c9e5",
+      "words": 4961
+    },
+    {
+      "doc_id": "library/json",
+      "title": "json — JSON encoder and decoder",
+      "source_url": "https://docs.python.org/release/3.12.8/library/json.html",
+      "documentation_version": "3.12.8",
+      "retrieval_date": "2026-11-29",
+      "content_hash": "38b84c2c598910304949d55a9d1b5830adc4f3df435d7a439642116465a1ee42",
+      "words": 3371
+    },
+    {
+      "doc_id": "library/math",
+      "title": "math — Mathematical functions",
+      "source_url": "https://docs.python.org/release/3.12.8/library/math.html",
+      "documentation_version": "3.12.8",
+      "retrieval_date": "2026-11-29",
+      "content_hash": "e6cd788ce410ce037147624bb44c6ab971c2e424628098c01241dde87d5edbf4",
+      "words": 3003
+    },
+    {
+      "doc_id": "library/multiprocessing",
+      "title": "multiprocessing — Process-based parallelism",
+      "source_url": "https://docs.python.org/release/3.12.8/library/multiprocessing.html",
+      "documentation_version": "3.12.8",
+      "retrieval_date": "2026-11-29",
+      "content_hash": "260ecb370ec82b40080154e7d6d9ee53c698e2c5913b3292eb8a553b85e5bf87",
+      "words": 15041
+    },
+    {
+      "doc_id": "library/operator",
+      "title": "operator — Standard operators as functions",
+      "source_url": "https://docs.python.org/release/3.12.8/library/operator.html",
+      "documentation_version": "3.12.8",
+      "retrieval_date": "2026-11-29",
+      "content_hash": "949ae3e412fa46785c6766638579a817942360ac1a45de536c83918fa666d0a6",
+      "words": 1812
+    },
+    {
+      "doc_id": "library/pathlib",
+      "title": "pathlib — Object-oriented filesystem paths",
+      "source_url": "https://docs.python.org/release/3.12.8/library/pathlib.html",
+      "documentation_version": "3.12.8",
+      "retrieval_date": "2026-11-29",
+      "content_hash": "30c847c3e59ee44d094e4e1fa357822f370dd17566a119da26c97ebc0081bc5f",
+      "words": 5526
+    },
+    {
+      "doc_id": "library/queue",
+      "title": "queue — A synchronized queue class",
+      "source_url": "https://docs.python.org/release/3.12.8/library/queue.html",
+      "documentation_version": "3.12.8",
+      "retrieval_date": "2026-11-29",
+      "content_hash": "b0ccff591d1ef4aaec7e3a66794ee8febe9e5c7f7657cf738c65fb2158d8d035",
+      "words": 1321
+    },
+    {
+      "doc_id": "library/re",
+      "title": "re — Regular expression operations",
+      "source_url": "https://docs.python.org/release/3.12.8/library/re.html",
+      "documentation_version": "3.12.8",
+      "retrieval_date": "2026-11-29",
+      "content_hash": "42f4cee313c13f2a3dfc54c7fa776271d1e1e3b52dec192600bcb75c0c61eeab",
+      "words": 9527
+    },
+    {
+      "doc_id": "library/statistics",
+      "title": "statistics — Mathematical statistics functions",
+      "source_url": "https://docs.python.org/release/3.12.8/library/statistics.html",
+      "documentation_version": "3.12.8",
+      "retrieval_date": "2026-11-29",
+      "content_hash": "7336031ae8aebdd9c530283cb07d9b3f5df681590f5d54bac7ea3e783263a2d5",
+      "words": 5252
+    },
+    {
+      "doc_id": "library/stdtypes",
+      "title": "Built-in Types",
+      "source_url": "https://docs.python.org/release/3.12.8/library/stdtypes.html",
+      "documentation_version": "3.12.8",
+      "retrieval_date": "2026-11-29",
+      "content_hash": "99f714005222ca58c514377e038a1591f8073f1ab7a2490b4cbffd34040aa5f2",
+      "words": 24761
+    },
+    {
+      "doc_id": "library/tempfile",
+      "title": "tempfile — Generate temporary files and directories",
+      "source_url": "https://docs.python.org/release/3.12.8/library/tempfile.html",
+      "documentation_version": "3.12.8",
+      "retrieval_date": "2026-11-29",
+      "content_hash": "0f9fd28bd78406cfdf111cd4cc09b8b61bc0b7a2ed2912b0568cb34ab41495d2",
+      "words": 2644
+    },
+    {
+      "doc_id": "library/threading",
+      "title": "threading — Thread-based parallelism",
+      "source_url": "https://docs.python.org/release/3.12.8/library/threading.html",
+      "documentation_version": "3.12.8",
+      "retrieval_date": "2026-11-29",
+      "content_hash": "da5b522e235b91f37ad9321368c2e3619c77a4b3f56d20368774efaf51c86462",
+      "words": 6094
+    },
+    {
+      "doc_id": "library/zipfile",
+      "title": "zipfile — Work with ZIP archives",
+      "source_url": "https://docs.python.org/release/3.12.8/library/zipfile.html",
+      "documentation_version": "3.12.8",
+      "retrieval_date": "2026-11-29",
+      "content_hash": "44101a9a0a5a455e278481dc4fc6361afb4ba12e0bd0abb789e767fcdde1fcdd",
+      "words": 4047
+    },
+    {
+      "doc_id": "reference/compound_stmts",
+      "title": "8. Compound statements",
+      "source_url": "https://docs.python.org/release/3.12.8/reference/compound_stmts.html",
+      "documentation_version": "3.12.8",
+      "retrieval_date": "2026-11-29",
+      "content_hash": "1a19579b2c2f2de3bd7a1b050f50f6cab6400d9d4704b2e3899d7442bc0dc4d8",
+      "words": 8019
+    },
+    {
+      "doc_id": "reference/datamodel",
+      "title": "3. Data model",
+      "source_url": "https://docs.python.org/release/3.12.8/reference/datamodel.html",
+      "documentation_version": "3.12.8",
+      "retrieval_date": "2026-11-29",
+      "content_hash": "3fc363731eb41b9ac6f5eb78105eda8ba47fa6e7e1edddad1b4fc70ff3ff6389",
+      "words": 17122
+    },
+    {
+      "doc_id": "reference/expressions",
+      "title": "6. Expressions",
+      "source_url": "https://docs.python.org/release/3.12.8/reference/expressions.html",
+      "documentation_version": "3.12.8",
+      "retrieval_date": "2026-11-29",
+      "content_hash": "a32227743c2bb6566f146e93838a744282d26cb76742580085075a65aed593ed",
+      "words": 10162
+    },
+    {
+      "doc_id": "reference/simple_stmts",
+      "title": "7. Simple statements",
+      "source_url": "https://docs.python.org/release/3.12.8/reference/simple_stmts.html",
+      "documentation_version": "3.12.8",
+      "retrieval_date": "2026-11-29",
+      "content_hash": "2fe427b5770ea11bb74d8aa0f49214274bde9dc506e5f97a6c6b0022037740b6",
+      "words": 5037
+    },
+    {
+      "doc_id": "tutorial/classes",
+      "title": "9. Classes",
+      "source_url": "https://docs.python.org/release/3.12.8/tutorial/classes.html",
+      "documentation_version": "3.12.8",
+      "retrieval_date": "2026-11-29",
+      "content_hash": "69eef01f92a7202802672b9e88f5361e99f0762d51cc6db1ccdcfb0d35027939",
+      "words": 5189
+    },
+    {
+      "doc_id": "tutorial/controlflow",
+      "title": "4. More Control Flow Tools",
+      "source_url": "https://docs.python.org/release/3.12.8/tutorial/controlflow.html",
+      "documentation_version": "3.12.8",
+      "retrieval_date": "2026-11-29",
+      "content_hash": "fc4038294943e65d15ddd32f6d50fb6e526588d2e24676316103d7262097c56b",
+      "words": 5622
+    },
+    {
+      "doc_id": "tutorial/datastructures",
+      "title": "5. Data Structures",
+      "source_url": "https://docs.python.org/release/3.12.8/tutorial/datastructures.html",
+      "documentation_version": "3.12.8",
+      "retrieval_date": "2026-11-29",
+      "content_hash": "446880fabcd52572b2c181cb8f8f8535ea4ede0e7303eb646f5b9dec0e67a38f",
+      "words": 3707
+    },
+    {
+      "doc_id": "tutorial/errors",
+      "title": "8. Errors and Exceptions",
+      "source_url": "https://docs.python.org/release/3.12.8/tutorial/errors.html",
+      "documentation_version": "3.12.8",
+      "retrieval_date": "2026-11-29",
+      "content_hash": "bdf4011a4ff6a30e700dd63b3873efb30e3895ac8cc3abf227d2f028b86755ed",
+      "words": 3060
+    },
+    {
+      "doc_id": "tutorial/inputoutput",
+      "title": "7. Input and Output",
+      "source_url": "https://docs.python.org/release/3.12.8/tutorial/inputoutput.html",
+      "documentation_version": "3.12.8",
+      "retrieval_date": "2026-11-29",
+      "content_hash": "452e0ecfc2a2e503310a4a780a5cc6287f14408d8adad72a613013b1568683f7",
+      "words": 2976
+    },
+    {
+      "doc_id": "tutorial/modules",
+      "title": "6. Modules",
+      "source_url": "https://docs.python.org/release/3.12.8/tutorial/modules.html",
+      "documentation_version": "3.12.8",
+      "retrieval_date": "2026-11-29",
+      "content_hash": "765e6d0fd9d97a553b23da7d81ec6d401d79608f2ea1549997c701f918d1d759",
+      "words": 3414
+    }
+  ]
+}

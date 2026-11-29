@@ -1,0 +1,122 @@
+{
+  "question_id": "eval-013",
+  "question": "What is the direct base class of GeneratorExit, and when is it raised?",
+  "question_type": "direct_factual",
+  "answerable": true,
+  "expected_answer": "It inherits directly from BaseException and is raised when a generator or coroutine is closed.",
+  "required_evidence_groups": [
+    {
+      "group_id": "g1",
+      "answer_point": "It inherits directly from BaseException and is raised when a generator or coroutine is closed.",
+      "passages": [
+        {
+          "passage_id": "library/exceptions#concrete-exceptions@952-1143",
+          "doc_id": "library/exceptions",
+          "section_anchor": "concrete-exceptions",
+          "char_start": 952,
+          "char_end": 1143,
+          "text": "Raised when a generator or coroutine is closed; see generator.close() and coroutine.close(). It directly inherits from BaseException instead of Exception since it is technically not an error.",
+          "source_url": "https://docs.python.org/release/3.12.8/library/exceptions.html#GeneratorExit",
+          "matching_chunk_ids": [
+            "library/exceptions#concrete-exceptions:160-32:97-252"
+          ]
+        }
+      ]
+    }
+  ],
+  "supporting_doc_ids": [
+    "library/exceptions"
+  ],
+  "review_status": "AI-assisted; pending manual verification",
+  "status": "answered",
+  "answer": "Raised when a generator or coroutine is closed; see generator.close() and coroutine.close(). It directly inherits from BaseException instead of Exception since it is technically not an error.",
+  "claims": [
+    {
+      "text": "Raised when a generator or coroutine is closed; see generator.close() and coroutine.close(). It directly inherits from BaseException instead of Exception since it is technically not an error.",
+      "citation_ids": [
+        "library/exceptions#concrete-exceptions:160-32:97-252"
+      ]
+    }
+  ],
+  "abstention_reason": null,
+  "generation": {
+    "provider": "ollama",
+    "requested_model": "llama3.2:3b",
+    "returned_model": "llama3.2:3b",
+    "temperature": 0,
+    "seed": 42,
+    "timeout_seconds": 60,
+    "attempts": 1
+  },
+  "gate_threshold": null,
+  "gate_score": null,
+  "sources": [
+    {
+      "chunk_id": "library/exceptions#concrete-exceptions:160-32:2297-2426",
+      "document_title": "Built-in Exceptions",
+      "section_title": "Concrete exceptions",
+      "source_url": "https://docs.python.org/release/3.12.8/library/exceptions.html#concrete-exceptions",
+      "text": "’, 1, 5)).\n\nChanged in version 3.10: Added the end_lineno and end_offset attributes.\n\nexception IndentationError\n\nBase class for syntax errors related to incorrect indentation. This is a subclass of SyntaxError.\n\nexception TabError\n\nRaised when indentation contains an inconsistent use of tabs and spaces. This is a subclass of IndentationError.\n\nexception SystemError\n\nRaised when the interpreter finds an internal error, but the situation does not look so serious to cause it to abandon all hope. The associated value is a string indicating what went wrong (in low-level terms).\n\n",
+      "rank": 1,
+      "score": 27.62957584898758,
+      "components": null
+    },
+    {
+      "chunk_id": "library/exceptions#concrete-exceptions:160-32:97-252",
+      "document_title": "Built-in Exceptions",
+      "section_title": "Concrete exceptions",
+      "source_url": "https://docs.python.org/release/3.12.8/library/exceptions.html#concrete-exceptions",
+      "text": "and the object that was accessed for said attribute, respectively.\n\nChanged in version 3.10: Added the name and obj attributes.\n\nexception EOFError\n\nRaised when the input() function hits an end-of-file condition (EOF) without reading any data. (N.B.: the io.IOBase.read() and io.IOBase.readline() methods return an empty string when they hit EOF.)\n\nexception FloatingPointError\n\nNot currently used.\n\nexception GeneratorExit\n\nRaised when a generator or coroutine is closed; see generator.close() and coroutine.close(). It directly inherits from BaseException instead of Exception since it is technically not an error.\n\nexception ImportError\n\n",
+      "rank": 2,
+      "score": 27.27414302428567,
+      "components": null
+    },
+    {
+      "chunk_id": "tutorial/errors#handling-exceptions:160-32:810-934",
+      "document_title": "8. Errors and Exceptions",
+      "section_title": "8.3. Handling Exceptions",
+      "source_url": "https://docs.python.org/release/3.12.8/tutorial/errors.html#handling-exceptions",
+      "text": "exception’s __str__() output is printed as the last part (‘detail’) of the message for unhandled exceptions.\n\nBaseException is the common base class of all exceptions. One of its subclasses, Exception, is the base class of all the non-fatal exceptions. Exceptions which are not subclasses of Exception are not typically handled, because they are used to indicate that the program should terminate. They include SystemExit which is raised by sys.exit() and KeyboardInterrupt which is raised when a user wishes to interrupt the program.\n\n",
+      "rank": 3,
+      "score": 26.428029460130507,
+      "components": null
+    }
+  ],
+  "latency_seconds": 30.824236881000616,
+  "attempts": [
+    {
+      "payload": {
+        "question": "What is the direct base class of GeneratorExit, and when is it raised?",
+        "evidence": [
+          {
+            "chunk_id": "library/exceptions#concrete-exceptions:160-32:2297-2426",
+            "document_title": "Built-in Exceptions",
+            "section_title": "Concrete exceptions",
+            "source_url": "https://docs.python.org/release/3.12.8/library/exceptions.html#concrete-exceptions",
+            "text": "’, 1, 5)).\n\nChanged in version 3.10: Added the end_lineno and end_offset attributes.\n\nexception IndentationError\n\nBase class for syntax errors related to incorrect indentation. This is a subclass of SyntaxError.\n\nexception TabError\n\nRaised when indentation contains an inconsistent use of tabs and spaces. This is a subclass of IndentationError.\n\nexception SystemError\n\nRaised when the interpreter finds an internal error, but the situation does not look so serious to cause it to abandon all hope. The associated value is a string indicating what went wrong (in low-level terms).\n\n"
+          },
+          {
+            "chunk_id": "library/exceptions#concrete-exceptions:160-32:97-252",
+            "document_title": "Built-in Exceptions",
+            "section_title": "Concrete exceptions",
+            "source_url": "https://docs.python.org/release/3.12.8/library/exceptions.html#concrete-exceptions",
+            "text": "and the object that was accessed for said attribute, respectively.\n\nChanged in version 3.10: Added the name and obj attributes.\n\nexception EOFError\n\nRaised when the input() function hits an end-of-file condition (EOF) without reading any data. (N.B.: the io.IOBase.read() and io.IOBase.readline() methods return an empty string when they hit EOF.)\n\nexception FloatingPointError\n\nNot currently used.\n\nexception GeneratorExit\n\nRaised when a generator or coroutine is closed; see generator.close() and coroutine.close(). It directly inherits from BaseException instead of Exception since it is technically not an error.\n\nexception ImportError\n\n"
+          },
+          {
+            "chunk_id": "tutorial/errors#handling-exceptions:160-32:810-934",
+            "document_title": "8. Errors and Exceptions",
+            "section_title": "8.3. Handling Exceptions",
+            "source_url": "https://docs.python.org/release/3.12.8/tutorial/errors.html#handling-exceptions",
+            "text": "exception’s __str__() output is printed as the last part (‘detail’) of the message for unhandled exceptions.\n\nBaseException is the common base class of all exceptions. One of its subclasses, Exception, is the base class of all the non-fatal exceptions. Exceptions which are not subclasses of Exception are not typically handled, because they are used to indicate that the program should terminate. They include SystemExit which is raised by sys.exit() and KeyboardInterrupt which is raised when a user wishes to interrupt the program.\n\n"
+          }
+        ]
+      },
+      "raw": "{\"status\": \"answered\", \"answer\": \"Raised when a generator or coroutine is closed; see generator.close() and coroutine.close(). It directly inherits from BaseException instead of Exception since it is technically not an error.\", \"claims\": [{\"text\": \"Raised when a generator or coroutine is closed; see generator.close() and coroutine.close(). It directly inherits from BaseException instead of Exception since it is technically not an error.\", \"citation_ids\": [\"library/exceptions#concrete-exceptions:160-32:97-252\"]}]}",
+      "returned_model": "llama3.2:3b"
+    }
+  ],
+  "cited_chunk_ids": [
+    "library/exceptions#concrete-exceptions:160-32:97-252"
+  ],
+  "citation_validation": "passed"
+}

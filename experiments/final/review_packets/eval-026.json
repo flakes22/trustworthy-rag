@@ -1,0 +1,27 @@
+{
+  "question_id": "eval-026",
+  "response_sha256": "bb66dd748a7780ce131df0af7af1a6b7d0e72f4cb49642b7251ba3a4a8da83bf",
+  "faithfulness_prompts": [
+    {
+      "instruction": "Split the quoted claim into individual factual assertions if needed. Using ONLY the attached cited passages, mark each supported, unsupported (insufficient evidence), or contradicted (explicit conflict). Give a brief justification. Do not use a reference answer or world knowledge.",
+      "claim": "remove() removes an element from a set and returns True if removed, False if not in the set.",
+      "cited_passages": {
+        "library/stdtypes#set-types-set-frozenset:160-32:109-192": ", sets do not support indexing, slicing, or other sequence-like behavior.\n\nThere are currently two built-in set types, set and frozenset. The set type is mutable — the contents can be changed using methods like add() and remove(). Since it is mutable, it has no hash value and cannot be used as either a dictionary key or as an element of another set. "
+      }
+    },
+    {
+      "instruction": "Split the quoted claim into individual factual assertions if needed. Using ONLY the attached cited passages, mark each supported, unsupported (insufficient evidence), or contradicted (explicit conflict). Give a brief justification. Do not use a reference answer or world knowledge.",
+      "claim": "discard() removes an element from a set and returns None if removed, None if not in the set.",
+      "cited_passages": {
+        "library/stdtypes#set-types-set-frozenset:160-32:1406-1487": ", intersection_update(), difference_update(), and symmetric_difference_update() methods will accept any iterable as an argument.\n\nNote, the elem argument to the __contains__(), remove(), and discard() methods may be a set. To support searching for an equivalent frozenset, a temporary one is created from elem."
+      }
+    }
+  ],
+  "correctness_prompt": {
+    "instruction": "Compare the displayed answer with the question and reference answer. Mark correct only if it answers all essential parts without a material error. Assess correctness independently of citations.",
+    "question": "For a missing member of a mutable set, how do remove and discard differ?",
+    "answer": "remove() removes an element from a set and returns True if removed, False if not in the set. discard() removes an element from a set and returns None if removed, None if not in the set.",
+    "reference": "remove raises KeyError; discard leaves the set unchanged.",
+    "answerable": true
+  }
+}

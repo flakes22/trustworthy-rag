@@ -1,0 +1,63 @@
+{
+  "question": "What does ZipFile.testzip return if it finds a bad archive member, and what if all checks pass?",
+  "status": "answered",
+  "answer": "Return the name of the first bad file, or else return None.",
+  "claims": [
+    {
+      "text": "Read all the files in the archive and check their CRC’s and file headers. Return the name of the first bad file, or else return None.",
+      "citation_ids": [
+        "library/zipfile#zipfile-objects:160-32:2333-2492"
+      ]
+    }
+  ],
+  "abstention_reason": null,
+  "generation": {
+    "provider": "ollama",
+    "requested_model": "llama3.2:3b",
+    "returned_model": "llama3.2:3b",
+    "temperature": 0,
+    "seed": 42,
+    "timeout_seconds": 60,
+    "attempts": 1
+  },
+  "sources": [
+    {
+      "chunk_id": "library/zipfile#zipfile-objects:160-32:2333-2492",
+      "document_title": "zipfile — Work with ZIP archives",
+      "section_title": "ZipFile Objects",
+      "source_url": "https://docs.python.org/release/3.12.8/library/zipfile.html#zipfile-objects",
+      "text": "ZIP_STORED, ZIP_DEFLATED, ZIP_BZIP2 or ZIP_LZMA will raise a NotImplementedError. An error will also be raised if the corresponding compression module is not available.\n\nChanged in version 3.6: Calling read() on a closed ZipFile will raise a ValueError. Previously, a RuntimeError was raised.\n\nZipFile.testzip()\n\nRead all the files in the archive and check their CRC’s and file headers. Return the name of the first bad file, or else return None.\n\nChanged in version 3.6: Calling testzip() on a closed ZipFile will raise a ValueError. Previously, a RuntimeError was raised.\n\n",
+      "rank": 1,
+      "score": 47.31035223723738,
+      "components": null
+    },
+    {
+      "chunk_id": "library/zipfile#zipfile-objects:160-32:2460-2591",
+      "document_title": "zipfile — Work with ZIP archives",
+      "section_title": "ZipFile Objects",
+      "source_url": "https://docs.python.org/release/3.12.8/library/zipfile.html#zipfile-objects",
+      "text": ".6: Calling testzip() on a closed ZipFile will raise a ValueError. Previously, a RuntimeError was raised.\n\nZipFile.write(filename, arcname=None, compress_type=None, compresslevel=None)\n\nWrite the file named filename to the archive, giving it the archive name arcname (by default, this will be the same as filename, but without a drive letter and with leading path separators removed). If given, compress_type overrides the value given for the compression parameter to the constructor for the new entry. ",
+      "rank": 2,
+      "score": 38.13723407598252,
+      "components": null
+    },
+    {
+      "chunk_id": "library/zipfile#zipfile-objects:160-32:172-261",
+      "document_title": "zipfile — Work with ZIP archives",
+      "section_title": "ZipFile Objects",
+      "source_url": "https://docs.python.org/release/3.12.8/library/zipfile.html#zipfile-objects",
+      "text": "file, then additional files are added to it. If file does not refer to a ZIP file, then a new ZIP archive is appended to the file. This is meant for adding a ZIP archive to another file (such as python.exe). If mode is 'a' and the file does not exist at all, it is created. If mode is 'r' or 'a', the file should be seekable.\n\n",
+      "rank": 3,
+      "score": 26.66651563244203,
+      "components": null
+    }
+  ],
+  "retrieval": {
+    "mode": "bm25",
+    "chunk_size": 160,
+    "overlap": 32,
+    "candidate_depth": null,
+    "rrf_c": null,
+    "top_k": 3
+  }
+}

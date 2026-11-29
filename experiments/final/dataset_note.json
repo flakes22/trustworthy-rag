@@ -1,0 +1,13 @@
+{
+  "historical_eval_sha256": "7fc583e28fb9c0ae568a8dfb1140e07c5ee684ba36f8dfdeb613cf01176723d5",
+  "current_eval_sha256": "2836e5523ce663f75605c4a9f4b706854be6c27c3d1444fea021a9d280b6edd8",
+  "question_id": "eval-044",
+  "finding": "The historical review CSV and the current absence reason/probes describe shogi, while the current question asks about country size. Kept the supplied unanswerable label. Geographical ranking is outside the corpus scope. Phrase probes alone cannot prove absence.",
+  "corpus_probes": {
+    "largest country": [],
+    "largest nation": [],
+    "by land area": [],
+    "by total area": [],
+    "russia": []
+  }
+}

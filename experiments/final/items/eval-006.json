@@ -1,0 +1,122 @@
+{
+  "question_id": "eval-006",
+  "question": "What effect do block and timeout have on SimpleQueue.put()?",
+  "question_type": "direct_factual",
+  "answerable": true,
+  "expected_answer": "It ignores both arguments. The method does not block.",
+  "required_evidence_groups": [
+    {
+      "group_id": "g1",
+      "answer_point": "It ignores both arguments. The method does not block.",
+      "passages": [
+        {
+          "passage_id": "library/queue#simplequeue-objects@422-668",
+          "doc_id": "library/queue",
+          "section_anchor": "simplequeue-objects",
+          "char_start": 422,
+          "char_end": 668,
+          "text": "Put item into the queue. The method never blocks and always succeeds (except for potential low-level errors such as failure to allocate memory). The optional args block and timeout are ignored and only provided for compatibility with Queue.put().",
+          "source_url": "https://docs.python.org/release/3.12.8/library/queue.html#queue.SimpleQueue.put",
+          "matching_chunk_ids": [
+            "library/queue#simplequeue-objects:160-32:77-162"
+          ]
+        }
+      ]
+    }
+  ],
+  "supporting_doc_ids": [
+    "library/queue"
+  ],
+  "review_status": "AI-assisted; pending manual verification",
+  "status": "answered",
+  "answer": "The optional args block and timeout are ignored and only provided for compatibility with Queue.put().",
+  "claims": [
+    {
+      "text": "Put item into the queue. The method never blocks and always succeeds (except for potential low-level errors such as failure to allocate memory). The optional args block and timeout are ignored and only provided for compatibility with Queue.put().",
+      "citation_ids": [
+        "library/queue#simplequeue-objects:160-32:77-162"
+      ]
+    }
+  ],
+  "abstention_reason": null,
+  "generation": {
+    "provider": "ollama",
+    "requested_model": "llama3.2:3b",
+    "returned_model": "llama3.2:3b",
+    "temperature": 0,
+    "seed": 42,
+    "timeout_seconds": 60,
+    "attempts": 1
+  },
+  "gate_threshold": null,
+  "gate_score": null,
+  "sources": [
+    {
+      "chunk_id": "library/queue#simplequeue-objects:160-32:77-162",
+      "document_title": "queue — A synchronized queue class",
+      "section_title": "SimpleQueue Objects",
+      "source_url": "https://docs.python.org/release/3.12.8/library/queue.html#simplequeue-objects",
+      "text": "’t guarantee that a subsequent call to get() will not block.\n\nSimpleQueue.put(item, block=True, timeout=None)\n\nPut item into the queue. The method never blocks and always succeeds (except for potential low-level errors such as failure to allocate memory). The optional args block and timeout are ignored and only provided for compatibility with Queue.put().\n\n",
+      "rank": 1,
+      "score": 44.387867091811906,
+      "components": null
+    },
+    {
+      "chunk_id": "library/queue#simplequeue-objects:160-32:0-109",
+      "document_title": "queue — A synchronized queue class",
+      "section_title": "SimpleQueue Objects",
+      "source_url": "https://docs.python.org/release/3.12.8/library/queue.html#simplequeue-objects",
+      "text": "SimpleQueue objects provide the public methods described below.\n\nSimpleQueue.qsize()\n\nReturn the approximate size of the queue. Note, qsize() > 0 doesn’t guarantee that a subsequent get() will not block.\n\nSimpleQueue.empty()\n\nReturn True if the queue is empty, False otherwise. If empty() returns False it doesn’t guarantee that a subsequent call to get() will not block.\n\nSimpleQueue.put(item, block=True, timeout=None)\n\n",
+      "rank": 2,
+      "score": 38.12019875307074,
+      "components": null
+    },
+    {
+      "chunk_id": "library/queue#simplequeue-objects:160-32:130-280",
+      "document_title": "queue — A synchronized queue class",
+      "section_title": "SimpleQueue Objects",
+      "source_url": "https://docs.python.org/release/3.12.8/library/queue.html#simplequeue-objects",
+      "text": "such as failure to allocate memory). The optional args block and timeout are ignored and only provided for compatibility with Queue.put().\n\nCPython implementation detail: This method has a C implementation which is reentrant. That is, a put() or get() call can be interrupted by another put() call in the same thread without deadlocking or corrupting internal state inside the queue. This makes it appropriate for use in destructors such as __del__ methods or weakref callbacks.\n\nSimpleQueue.put_nowait(item)\n\nEquivalent to put(item, block=False), provided for compatibility with Queue.put_nowait().\n\n",
+      "rank": 3,
+      "score": 35.24599039034439,
+      "components": null
+    }
+  ],
+  "latency_seconds": 27.20217382299961,
+  "attempts": [
+    {
+      "payload": {
+        "question": "What effect do block and timeout have on SimpleQueue.put()?",
+        "evidence": [
+          {
+            "chunk_id": "library/queue#simplequeue-objects:160-32:77-162",
+            "document_title": "queue — A synchronized queue class",
+            "section_title": "SimpleQueue Objects",
+            "source_url": "https://docs.python.org/release/3.12.8/library/queue.html#simplequeue-objects",
+            "text": "’t guarantee that a subsequent call to get() will not block.\n\nSimpleQueue.put(item, block=True, timeout=None)\n\nPut item into the queue. The method never blocks and always succeeds (except for potential low-level errors such as failure to allocate memory). The optional args block and timeout are ignored and only provided for compatibility with Queue.put().\n\n"
+          },
+          {
+            "chunk_id": "library/queue#simplequeue-objects:160-32:0-109",
+            "document_title": "queue — A synchronized queue class",
+            "section_title": "SimpleQueue Objects",
+            "source_url": "https://docs.python.org/release/3.12.8/library/queue.html#simplequeue-objects",
+            "text": "SimpleQueue objects provide the public methods described below.\n\nSimpleQueue.qsize()\n\nReturn the approximate size of the queue. Note, qsize() > 0 doesn’t guarantee that a subsequent get() will not block.\n\nSimpleQueue.empty()\n\nReturn True if the queue is empty, False otherwise. If empty() returns False it doesn’t guarantee that a subsequent call to get() will not block.\n\nSimpleQueue.put(item, block=True, timeout=None)\n\n"
+          },
+          {
+            "chunk_id": "library/queue#simplequeue-objects:160-32:130-280",
+            "document_title": "queue — A synchronized queue class",
+            "section_title": "SimpleQueue Objects",
+            "source_url": "https://docs.python.org/release/3.12.8/library/queue.html#simplequeue-objects",
+            "text": "such as failure to allocate memory). The optional args block and timeout are ignored and only provided for compatibility with Queue.put().\n\nCPython implementation detail: This method has a C implementation which is reentrant. That is, a put() or get() call can be interrupted by another put() call in the same thread without deadlocking or corrupting internal state inside the queue. This makes it appropriate for use in destructors such as __del__ methods or weakref callbacks.\n\nSimpleQueue.put_nowait(item)\n\nEquivalent to put(item, block=False), provided for compatibility with Queue.put_nowait().\n\n"
+          }
+        ]
+      },
+      "raw": "{\"status\": \"answered\", \"answer\": \"The optional args block and timeout are ignored and only provided for compatibility with Queue.put().\", \"claims\": [\n  {\"text\": \"Put item into the queue. The method never blocks and always succeeds (except for potential low-level errors such as failure to allocate memory). The optional args block and timeout are ignored and only provided for compatibility with Queue.put().\", \"citation_ids\": [\"library/queue#simplequeue-objects:160-32:77-162\"]}\n]}",
+      "returned_model": "llama3.2:3b"
+    }
+  ],
+  "cited_chunk_ids": [
+    "library/queue#simplequeue-objects:160-32:77-162"
+  ],
+  "citation_validation": "passed"
+}

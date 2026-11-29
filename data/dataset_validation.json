@@ -1,0 +1,242 @@
+{
+  "review_status": "AI-assisted; pending manual verification",
+  "sha256": {
+    "documents.jsonl": "7ffb4f234efa8541eab42d2e0300956f5fb9c7b39d1d57a2bbf2758751f0cd71",
+    "chunks.jsonl": "ad2ade7dbd8a6b017cff08bd8f66c6ad8938bf2ba8be5a75a512e1830b9ebd41",
+    "eval.jsonl": "2836e5523ce663f75605c4a9f4b706854be6c27c3d1444fea021a9d280b6edd8",
+    "dev.jsonl": "467c043fb2825ac6fa2b39c2650f2373d0aec5fb5a579e49110d792f64dc30b9"
+  },
+  "splits": {
+    "eval": {
+      "questions": 50,
+      "distribution": {
+        "direct_factual": 15,
+        "paraphrased": 10,
+        "technical_comparison": 5,
+        "multi_document": 10,
+        "unanswerable": 10
+      },
+      "unanswerable_kinds": {
+        "out_of_domain": 4,
+        "in_domain_missing": 6
+      },
+      "answerable": 40,
+      "supporting_documents": 30,
+      "required_groups": 56,
+      "labeled_passages": 58,
+      "passages_with_multiple_containing_chunks": 8,
+      "multi_document_checks": {
+        "eval-031": {
+          "api_probes": [
+            "DictReader",
+            "most_common"
+          ],
+          "pages_mentioning_both": []
+        },
+        "eval-032": {
+          "api_probes": [
+            "finditer",
+            "pairwise"
+          ],
+          "pages_mentioning_both": []
+        },
+        "eval-033": {
+          "api_probes": [
+            "parse_float",
+            "quantize"
+          ],
+          "pages_mentioning_both": []
+        },
+        "eval-034": {
+          "api_probes": [
+            "task_done",
+            "is_alive"
+          ],
+          "pages_mentioning_both": [
+            "library/multiprocessing"
+          ]
+        },
+        "eval-035": {
+          "api_probes": [
+            "SpooledTemporaryFile",
+            "ZipFile.open"
+          ],
+          "pages_mentioning_both": []
+        },
+        "eval-036": {
+          "api_probes": [
+            "heapq.merge",
+            "groupby"
+          ],
+          "pages_mentioning_both": []
+        },
+        "eval-037": {
+          "api_probes": [
+            "asdict",
+            "__deepcopy__"
+          ],
+          "pages_mentioning_both": []
+        },
+        "eval-038": {
+          "api_probes": [
+            "isfinite",
+            "fmean"
+          ],
+          "pages_mentioning_both": []
+        },
+        "eval-039": {
+          "api_probes": [
+            "bisect_left",
+            "median_low"
+          ],
+          "pages_mentioning_both": []
+        },
+        "eval-040": {
+          "api_probes": [
+            "read_bytes",
+            "getbuffer"
+          ],
+          "pages_mentioning_both": []
+        }
+      },
+      "absence_checks": {
+        "eval-041": {
+          "penalty mark": [],
+          "penalty spot": [],
+          "goal line": []
+        },
+        "eval-042": {
+          "water lilies": [],
+          "nymphéas": []
+        },
+        "eval-043": {
+          "ganymede": []
+        },
+        "eval-044": {
+          "shogi": [],
+          "before promotion": []
+        },
+        "eval-045": {
+          "cache": [
+            "library/bisect",
+            "library/collections",
+            "library/functions",
+            "library/functools",
+            "library/itertools",
+            "library/multiprocessing",
+            "library/pathlib",
+            "library/re",
+            "library/stdtypes",
+            "library/tempfile",
+            "reference/compound_stmts",
+            "reference/datamodel",
+            "tutorial/modules"
+          ],
+          "re.compile": [
+            "library/re"
+          ],
+          "_MAXCACHE": []
+        },
+        "eval-046": {
+          "sqlite3.connect": [
+            "library/collections"
+          ],
+          "cached_statements": []
+        },
+        "eval-047": {
+          "deflate": [
+            "library/zipfile"
+          ],
+          "compressobj": [],
+          "wbits": []
+        },
+        "eval-048": {
+          "zoneinfo": [
+            "library/datetime"
+          ],
+          "reset_tzpath": [],
+          "TZPATH": []
+        },
+        "eval-049": {
+          "pickle": [
+            "library/copy",
+            "library/datetime",
+            "library/decimal",
+            "library/json",
+            "library/multiprocessing",
+            "tutorial/inputoutput"
+          ],
+          "HIGHEST_PROTOCOL": []
+        },
+        "eval-050": {
+          "deque": [
+            "library/collections",
+            "library/itertools",
+            "library/queue",
+            "library/stdtypes",
+            "reference/compound_stmts",
+            "reference/expressions",
+            "tutorial/datastructures"
+          ],
+          "block length": [],
+          "BLOCKLEN": []
+        }
+      }
+    },
+    "dev": {
+      "questions": 15,
+      "distribution": {
+        "direct_factual": 4,
+        "paraphrased": 3,
+        "technical_comparison": 2,
+        "multi_document": 2,
+        "unanswerable": 4
+      },
+      "unanswerable_kinds": {
+        "out_of_domain": 2,
+        "in_domain_missing": 2
+      },
+      "answerable": 11,
+      "supporting_documents": 11,
+      "required_groups": 13,
+      "labeled_passages": 13,
+      "passages_with_multiple_containing_chunks": 2,
+      "multi_document_checks": {
+        "dev-010": {
+          "api_probes": [
+            "Path.mkdir",
+            "mkdtemp"
+          ],
+          "pages_mentioning_both": []
+        },
+        "dev-011": {
+          "api_probes": [
+            "cached_property",
+            "RLock"
+          ],
+          "pages_mentioning_both": []
+        }
+      },
+      "absence_checks": {
+        "dev-012": {
+          "magic flute": [],
+          "zauberflöte": []
+        },
+        "dev-013": {
+          "volleyball": []
+        },
+        "dev-014": {
+          "random characters": [
+            "library/tempfile"
+          ],
+          "_RandomNameSequence": [],
+          "number of random characters": []
+        },
+        "dev-015": {
+          "tomllib": [],
+          "TOMLDecodeError": []
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "question_id": "dev-015",
+  "max_cosine": 0.4892001450061798,
+  "question": "In Python 3.12.8, which exception does tomllib.loads raise for invalid TOML?",
+  "status": "abstained",
+  "answer": "The available documents do not contain sufficient information to answer this question.",
+  "claims": [],
+  "abstention_reason": "The available documents do not contain sufficient information to answer the question about which exception tomllib.loads raises for invalid TOML.",
+  "generation": {
+    "provider": "ollama",
+    "requested_model": "llama3.2:3b",
+    "returned_model": "llama3.2:3b",
+    "temperature": 0,
+    "seed": 42,
+    "timeout_seconds": 60,
+    "attempts": 1
+  },
+  "sources": [
+    {
+      "chunk_id": "tutorial/errors#handling-exceptions:160-32:1085-1229",
+      "document_title": "8. Errors and Exceptions",
+      "section_title": "8.3. Handling Exceptions",
+      "source_url": "https://docs.python.org/release/3.12.8/tutorial/errors.html#handling-exceptions",
+      "text": "integer.\")\nexcept Exception as err:\n    print(f\"Unexpected {err=}, {type(err)=}\")\n    raise\n\nThe try … except statement has an optional else clause, which, when present, must follow all except clauses. It is useful for code that must be executed if the try clause does not raise an exception. For example:\n\nfor arg in sys.argv[1:]:\n    try:\n        f = open(arg, 'r')\n    except OSError:\n        print('cannot open', arg)\n    else:\n        print(arg, 'has', len(f.readlines()), 'lines')\n",
+      "rank": 1,
+      "score": 19.666021299697253,
+      "components": null
+    },
+    {
+      "chunk_id": "library/json#repeated-names-within-an-object:160-32:0-122",
+      "document_title": "json — JSON encoder and decoder",
+      "section_title": "Repeated Names Within an Object",
+      "source_url": "https://docs.python.org/release/3.12.8/library/json.html#repeated-names-within-an-object",
+      "text": "The RFC specifies that the names within a JSON object should be unique, but does not mandate how repeated names in JSON objects should be handled. By default, this module does not raise an exception; instead, it ignores all but the last name-value pair for a given name:\n\n>>> weird_json = '{\"x\": 1, \"x\": 2, \"x\": 3}'\n>>> json.loads(weird_json)\n{'x': 3}\n\nThe object_pairs_hook parameter can be used to alter this behavior.",
+      "rank": 2,
+      "score": 18.767724828052568,
+      "components": null
+    },
+    {
+      "chunk_id": "library/functools#module-functools:160-32:867-981",
+      "document_title": "functools — Higher-order functions and operations on callable objects",
+      "section_title": "functools — Higher-order functions and operations on callable objects",
+      "source_url": "https://docs.python.org/release/3.12.8/library/functools.html#module-functools",
+      "text": "). See How do I cache method calls? for more details on how this differs from cached_property().\n\nAdded in version 3.8.\n\nChanged in version 3.12: Prior to Python 3.12, cached_property included an undocumented lock to ensure that in multi-threaded usage the getter function was guaranteed to run only once per instance. However, the lock was per-property, not per-instance, which could result in unacceptably high lock contention. In Python 3.12+ this locking is removed.\n\n",
+      "rank": 3,
+      "score": 17.619388365460285,
+      "components": null
+    }
+  ]
+}

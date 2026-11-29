@@ -1,0 +1,27 @@
+{
+  "question_id": "eval-031",
+  "response_sha256": "0805d186d79e18d1cf98dd7670b0ddecad62bf1a750e53aebb8cb1405911d27d",
+  "faithfulness_prompts": [
+    {
+      "instruction": "Split the quoted claim into individual factual assertions if needed. Using ONLY the attached cited passages, mark each supported, unsupported (insufficient evidence), or contradicted (explicit conflict). Give a brief justification. Do not use a reference answer or world knowledge.",
+      "claim": "The header contributes to the count because it is considered as a row in the CSV file.",
+      "cited_passages": {
+        "library/csv#module-contents:160-32:1042-1154": "Create an object that operates like a regular reader but maps the information in each row to a dict whose keys are given by the optional fieldnames parameter.\n\nThe fieldnames parameter is a sequence. If fieldnames is omitted, the values in the first row of file f will be used as the fieldnames and will be omitted from the results. If fieldnames is provided, they will be used and the first row will be included in the results. Regardless of how the fieldnames are determined, the dictionary preserves their original ordering.\n\n"
+      }
+    },
+    {
+      "instruction": "Split the quoted claim into individual factual assertions if needed. Using ONLY the attached cited passages, mark each supported, unsupported (insufficient evidence), or contradicted (explicit conflict). Give a brief justification. Do not use a reference answer or world knowledge.",
+      "claim": "Elements with equal counts are ordered in the order first encountered.",
+      "cited_passages": {
+        "library/collections#counter-objects:160-32:659-810": "times as its count. Elements are returned in the order first encountered. If an element’s count is less than one, elements() will ignore it.\n\n>>> c = Counter(a=4, b=2, c=0, d=-2)\n>>> sorted(c.elements())\n['a', 'a', 'a', 'a', 'b', 'b']\n\nmost_common([n])\n\nReturn a list of the n most common elements and their counts from the most common to the least. If n is omitted or None, most_common() returns all elements in the counter. Elements with equal counts are ordered in the order first encountered:\n\n"
+      }
+    }
+  ],
+  "correctness_prompt": {
+    "instruction": "Compare the displayed answer with the question and reference answer. Mark correct only if it answers all essential parts without a material error. Assess correctness independently of citations.",
+    "question": "A CSV report starts with column names. I omit fieldnames in DictReader and count a column’s values with Counter. Does the header contribute a count, and how does most_common() order tied values?",
+    "answer": "The header contributes to the count because it is considered as a row in the CSV file. Elements with equal counts are ordered in the order first encountered.",
+    "reference": "The first row supplies field names and is omitted from the data, so it contributes no count. Counter reports tied values in first-encounter order.",
+    "answerable": true
+  }
+}

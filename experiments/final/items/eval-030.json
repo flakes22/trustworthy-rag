@@ -1,0 +1,158 @@
+{
+  "question_id": "eval-030",
+  "question": "If an exception is raised inside a try block, which of its else and finally suites runs? How does that compare with normal completion?",
+  "question_type": "technical_comparison",
+  "answerable": true,
+  "expected_answer": "The else suite runs on normal completion without an exception. The finally suite runs whether or not an exception was raised.",
+  "required_evidence_groups": [
+    {
+      "group_id": "g1",
+      "answer_point": "else is for successful completion.",
+      "passages": [
+        {
+          "passage_id": "tutorial/errors#handling-exceptions@4575-4787",
+          "doc_id": "tutorial/errors",
+          "section_anchor": "handling-exceptions",
+          "char_start": 4575,
+          "char_end": 4787,
+          "text": "The try … except statement has an optional else clause, which, when present, must follow all except clauses. It is useful for code that must be executed if the try clause does not raise an exception. For example:",
+          "source_url": "https://docs.python.org/release/3.12.8/tutorial/errors.html#handling-exceptions",
+          "matching_chunk_ids": [
+            "tutorial/errors#handling-exceptions:160-32:1085-1229"
+          ]
+        }
+      ]
+    },
+    {
+      "group_id": "g2",
+      "answer_point": "finally runs in both cases.",
+      "passages": [
+        {
+          "passage_id": "tutorial/errors#defining-clean-up-actions@351-621",
+          "doc_id": "tutorial/errors",
+          "section_anchor": "defining-clean-up-actions",
+          "char_start": 351,
+          "char_end": 621,
+          "text": "If a finally clause is present, the finally clause will execute as the last task before the try statement completes. The finally clause runs whether or not the try statement produces an exception. The following points discuss more complex cases when an exception occurs:",
+          "source_url": "https://docs.python.org/release/3.12.8/tutorial/errors.html#defining-clean-up-actions",
+          "matching_chunk_ids": [
+            "tutorial/errors#defining-clean-up-actions:160-32:0-142"
+          ]
+        }
+      ]
+    }
+  ],
+  "supporting_doc_ids": [
+    "tutorial/errors"
+  ],
+  "review_status": "AI-assisted; pending manual verification",
+  "status": "invalid_response",
+  "error": "Response failed schema or citation checks",
+  "generation": {
+    "provider": "ollama",
+    "requested_model": "llama3.2:3b",
+    "returned_model": "llama3.2:3b",
+    "temperature": 0,
+    "seed": 42,
+    "timeout_seconds": 60,
+    "attempts": 2
+  },
+  "gate_threshold": null,
+  "gate_score": null,
+  "sources": [
+    {
+      "chunk_id": "tutorial/errors#defining-clean-up-actions:160-32:110-270",
+      "document_title": "8. Errors and Exceptions",
+      "section_title": "8.7. Defining Clean-up Actions",
+      "source_url": "https://docs.python.org/release/3.12.8/tutorial/errors.html#defining-clean-up-actions",
+      "text": "before the try statement completes. The finally clause runs whether or not the try statement produces an exception. The following points discuss more complex cases when an exception occurs:\n\nIf an exception occurs during execution of the try clause, the exception may be handled by an except clause. If the exception is not handled by an except clause, the exception is re-raised after the finally clause has been executed.\n\nAn exception could occur during execution of an except or else clause. Again, the exception is re-raised after the finally clause has been executed.\n\nIf the finally clause executes a break, continue or return statement, exceptions are not re-raised.\n\nIf the try statement reaches a break, continue or return statement, the finally clause will execute just prior to the break, continue or return statement’s execution.\n\n",
+      "rank": 1,
+      "score": 36.70338733522474,
+      "components": null
+    },
+    {
+      "chunk_id": "tutorial/controlflow#else-clauses-on-loops:160-32:353-454",
+      "document_title": "4. More Control Flow Tools",
+      "section_title": "4.5. else Clauses on Loops",
+      "source_url": "https://docs.python.org/release/3.12.8/tutorial/controlflow.html#else-clauses-on-loops",
+      "text": "number of times. If the condition is ever true, a break will happen. If the condition is never true, the else clause outside the loop will execute.\n\nWhen used with a loop, the else clause has more in common with the else clause of a try statement than it does with that of if statements: a try statement’s else clause runs when no exception occurs, and a loop’s else clause runs when no break occurs. For more on the try statement and exceptions, see Handling Exceptions.",
+      "rank": 2,
+      "score": 36.5696566326832,
+      "components": null
+    },
+    {
+      "chunk_id": "reference/compound_stmts#finally-clause:160-32:0-151",
+      "document_title": "8. Compound statements",
+      "section_title": "8.4.4. finally clause",
+      "source_url": "https://docs.python.org/release/3.12.8/reference/compound_stmts.html#finally-clause",
+      "text": "If finally is present, it specifies a ‘cleanup’ handler. The try clause is executed, including any except and else clauses. If an exception occurs in any of the clauses and is not handled, the exception is temporarily saved. The finally clause is executed. If there is a saved exception it is re-raised at the end of the finally clause. If the finally clause raises another exception, the saved exception is set as the context of the new exception. If the finally clause executes a return, break or continue statement, the saved exception is discarded:\n\n>>> def f():\n...     try:\n...         1/0\n...     finally:\n...         return 42\n...\n>>> f()\n42\n\n",
+      "rank": 3,
+      "score": 34.894497009874506,
+      "components": null
+    }
+  ],
+  "latency_seconds": 87.6735858230004,
+  "attempts": [
+    {
+      "payload": {
+        "question": "If an exception is raised inside a try block, which of its else and finally suites runs? How does that compare with normal completion?",
+        "evidence": [
+          {
+            "chunk_id": "tutorial/errors#defining-clean-up-actions:160-32:110-270",
+            "document_title": "8. Errors and Exceptions",
+            "section_title": "8.7. Defining Clean-up Actions",
+            "source_url": "https://docs.python.org/release/3.12.8/tutorial/errors.html#defining-clean-up-actions",
+            "text": "before the try statement completes. The finally clause runs whether or not the try statement produces an exception. The following points discuss more complex cases when an exception occurs:\n\nIf an exception occurs during execution of the try clause, the exception may be handled by an except clause. If the exception is not handled by an except clause, the exception is re-raised after the finally clause has been executed.\n\nAn exception could occur during execution of an except or else clause. Again, the exception is re-raised after the finally clause has been executed.\n\nIf the finally clause executes a break, continue or return statement, exceptions are not re-raised.\n\nIf the try statement reaches a break, continue or return statement, the finally clause will execute just prior to the break, continue or return statement’s execution.\n\n"
+          },
+          {
+            "chunk_id": "tutorial/controlflow#else-clauses-on-loops:160-32:353-454",
+            "document_title": "4. More Control Flow Tools",
+            "section_title": "4.5. else Clauses on Loops",
+            "source_url": "https://docs.python.org/release/3.12.8/tutorial/controlflow.html#else-clauses-on-loops",
+            "text": "number of times. If the condition is ever true, a break will happen. If the condition is never true, the else clause outside the loop will execute.\n\nWhen used with a loop, the else clause has more in common with the else clause of a try statement than it does with that of if statements: a try statement’s else clause runs when no exception occurs, and a loop’s else clause runs when no break occurs. For more on the try statement and exceptions, see Handling Exceptions."
+          },
+          {
+            "chunk_id": "reference/compound_stmts#finally-clause:160-32:0-151",
+            "document_title": "8. Compound statements",
+            "section_title": "8.4.4. finally clause",
+            "source_url": "https://docs.python.org/release/3.12.8/reference/compound_stmts.html#finally-clause",
+            "text": "If finally is present, it specifies a ‘cleanup’ handler. The try clause is executed, including any except and else clauses. If an exception occurs in any of the clauses and is not handled, the exception is temporarily saved. The finally clause is executed. If there is a saved exception it is re-raised at the end of the finally clause. If the finally clause raises another exception, the saved exception is set as the context of the new exception. If the finally clause executes a return, break or continue statement, the saved exception is discarded:\n\n>>> def f():\n...     try:\n...         1/0\n...     finally:\n...         return 42\n...\n>>> f()\n42\n\n"
+          }
+        ]
+      },
+      "error": "Connection or timeout error"
+    },
+    {
+      "payload": {
+        "question": "If an exception is raised inside a try block, which of its else and finally suites runs? How does that compare with normal completion?",
+        "evidence": [
+          {
+            "chunk_id": "tutorial/errors#defining-clean-up-actions:160-32:110-270",
+            "document_title": "8. Errors and Exceptions",
+            "section_title": "8.7. Defining Clean-up Actions",
+            "source_url": "https://docs.python.org/release/3.12.8/tutorial/errors.html#defining-clean-up-actions",
+            "text": "before the try statement completes. The finally clause runs whether or not the try statement produces an exception. The following points discuss more complex cases when an exception occurs:\n\nIf an exception occurs during execution of the try clause, the exception may be handled by an except clause. If the exception is not handled by an except clause, the exception is re-raised after the finally clause has been executed.\n\nAn exception could occur during execution of an except or else clause. Again, the exception is re-raised after the finally clause has been executed.\n\nIf the finally clause executes a break, continue or return statement, exceptions are not re-raised.\n\nIf the try statement reaches a break, continue or return statement, the finally clause will execute just prior to the break, continue or return statement’s execution.\n\n"
+          },
+          {
+            "chunk_id": "tutorial/controlflow#else-clauses-on-loops:160-32:353-454",
+            "document_title": "4. More Control Flow Tools",
+            "section_title": "4.5. else Clauses on Loops",
+            "source_url": "https://docs.python.org/release/3.12.8/tutorial/controlflow.html#else-clauses-on-loops",
+            "text": "number of times. If the condition is ever true, a break will happen. If the condition is never true, the else clause outside the loop will execute.\n\nWhen used with a loop, the else clause has more in common with the else clause of a try statement than it does with that of if statements: a try statement’s else clause runs when no exception occurs, and a loop’s else clause runs when no break occurs. For more on the try statement and exceptions, see Handling Exceptions."
+          },
+          {
+            "chunk_id": "reference/compound_stmts#finally-clause:160-32:0-151",
+            "document_title": "8. Compound statements",
+            "section_title": "8.4.4. finally clause",
+            "source_url": "https://docs.python.org/release/3.12.8/reference/compound_stmts.html#finally-clause",
+            "text": "If finally is present, it specifies a ‘cleanup’ handler. The try clause is executed, including any except and else clauses. If an exception occurs in any of the clauses and is not handled, the exception is temporarily saved. The finally clause is executed. If there is a saved exception it is re-raised at the end of the finally clause. If the finally clause raises another exception, the saved exception is set as the context of the new exception. If the finally clause executes a return, break or continue statement, the saved exception is discarded:\n\n>>> def f():\n...     try:\n...         1/0\n...     finally:\n...         return 42\n...\n>>> f()\n42\n\n"
+          }
+        ]
+      },
+      "raw": "{\"status\": \"answered\", \"answer\": \"The finally clause runs whether or not the try statement produces an exception. The following points discuss more complex cases when an exception occurs: If an exception occurs during execution of the try clause, the exception may be handled by an except clause. If the exception is not handled by an except clause, the exception is re-raised after the finally clause has been executed.\", \"claims\": [{\"text\": \"The finally clause runs whether or not the try statement produces an exception.\", \"citation_ids\": [\"tutorial/errors#defining-clean-up-actions:160-32:110-270\"]}], \"abstention_reason\": \"Missing part: How does that compare with normal completion?\"}",
+      "returned_model": "llama3.2:3b"
+    }
+  ],
+  "cited_chunk_ids": [],
+  "citation_validation": "schema_or_citation_rejected"
+}

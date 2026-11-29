@@ -1,0 +1,89 @@
+{
+  "diagnostic": "oracle context; excluded from held-out metrics",
+  "question_id": "eval-031",
+  "question": "A CSV report starts with column names. I omit fieldnames in DictReader and count a column’s values with Counter. Does the header contribute a count, and how does most_common() order tied values?",
+  "expected_answer": "The first row supplies field names and is omitted from the data, so it contributes no count. Counter reports tied values in first-encounter order.",
+  "final_response_sha256": "0805d186d79e18d1cf98dd7670b0ddecad62bf1a750e53aebb8cb1405911d27d",
+  "model": "llama3.2:3b",
+  "seed": 42,
+  "temperature": 0,
+  "oracle_evidence": [
+    {
+      "chunk_id": "oracle:library/csv#module-contents@4171-4303",
+      "document_title": "library/csv",
+      "section_title": "module-contents",
+      "source_url": "https://docs.python.org/release/3.12.8/library/csv.html#csv.DictReader",
+      "text": "If fieldnames is omitted, the values in the first row of file f will be used as the fieldnames and will be omitted from the results."
+    },
+    {
+      "chunk_id": "oracle:library/collections#counter-objects@2597-2839",
+      "document_title": "library/collections",
+      "section_title": "counter-objects",
+      "source_url": "https://docs.python.org/release/3.12.8/library/collections.html#collections.Counter.most_common",
+      "text": "Return a list of the n most common elements and their counts from the most common to the least. If n is omitted or None, most_common() returns all elements in the counter. Elements with equal counts are ordered in the order first encountered:"
+    }
+  ],
+  "result": {
+    "status": "invalid_response",
+    "error": "Response failed schema or citation checks",
+    "generation": {
+      "provider": "ollama",
+      "requested_model": "llama3.2:3b",
+      "returned_model": "llama3.2:3b",
+      "temperature": 0,
+      "seed": 42,
+      "timeout_seconds": 60,
+      "attempts": 2
+    }
+  },
+  "attempts": [
+    {
+      "payload": {
+        "question": "A CSV report starts with column names. I omit fieldnames in DictReader and count a column’s values with Counter. Does the header contribute a count, and how does most_common() order tied values?",
+        "evidence": [
+          {
+            "chunk_id": "oracle:library/csv#module-contents@4171-4303",
+            "document_title": "library/csv",
+            "section_title": "module-contents",
+            "source_url": "https://docs.python.org/release/3.12.8/library/csv.html#csv.DictReader",
+            "text": "If fieldnames is omitted, the values in the first row of file f will be used as the fieldnames and will be omitted from the results."
+          },
+          {
+            "chunk_id": "oracle:library/collections#counter-objects@2597-2839",
+            "document_title": "library/collections",
+            "section_title": "counter-objects",
+            "source_url": "https://docs.python.org/release/3.12.8/library/collections.html#collections.Counter.most_common",
+            "text": "Return a list of the n most common elements and their counts from the most common to the least. If n is omitted or None, most_common() returns all elements in the counter. Elements with equal counts are ordered in the order first encountered:"
+          }
+        ]
+      },
+      "raw": "{\"status\": \"answered\", \"answer\": \"If fieldnames is omitted, the values in the first row of file f will be used as the fieldnames and will be omitted from the results.\", \"claims\": [{\"text\": \"Does the header contribute a count?\", \"citation_ids\": [\"oracle:library/csv#module-contents@4171-4303\"]}], \"abstention_reason\": \"Missing part: How does most_common() order tied values?\"}",
+      "returned_model": "llama3.2:3b"
+    },
+    {
+      "payload": {
+        "question": "A CSV report starts with column names. I omit fieldnames in DictReader and count a column’s values with Counter. Does the header contribute a count, and how does most_common() order tied values?",
+        "evidence": [
+          {
+            "chunk_id": "oracle:library/csv#module-contents@4171-4303",
+            "document_title": "library/csv",
+            "section_title": "module-contents",
+            "source_url": "https://docs.python.org/release/3.12.8/library/csv.html#csv.DictReader",
+            "text": "If fieldnames is omitted, the values in the first row of file f will be used as the fieldnames and will be omitted from the results."
+          },
+          {
+            "chunk_id": "oracle:library/collections#counter-objects@2597-2839",
+            "document_title": "library/collections",
+            "section_title": "counter-objects",
+            "source_url": "https://docs.python.org/release/3.12.8/library/collections.html#collections.Counter.most_common",
+            "text": "Return a list of the n most common elements and their counts from the most common to the least. If n is omitted or None, most_common() returns all elements in the counter. Elements with equal counts are ordered in the order first encountered:"
+          }
+        ],
+        "correction": "Missing claims or conflicting status"
+      },
+      "raw": "{\"status\": \"answered\", \"answer\": \"If fieldnames is omitted, the values in the first row of file f will be used as the fieldnames and will be omitted from the results.\", \"claims\": [{\"text\": \"Does the header contribute a count?\", \"citation_ids\": [\"oracle:library/csv#module-contents@4171-4303\"]}, {\"text\": \"most_common() orders tied values in the order first encountered:\", \"citation_ids\": [\"oracle:library/collections#counter-objects@2597-2839\"]}]}",
+      "returned_model": "llama3.2:3b"
+    }
+  ],
+  "latency_seconds": 41.760119580998435
+}

@@ -1,0 +1,193 @@
+{
+  "question_id": "eval-031",
+  "question": "A CSV report starts with column names. I omit fieldnames in DictReader and count a column’s values with Counter. Does the header contribute a count, and how does most_common() order tied values?",
+  "question_type": "multi_document",
+  "answerable": true,
+  "expected_answer": "The first row supplies field names and is omitted from the data, so it contributes no count. Counter reports tied values in first-encounter order.",
+  "required_evidence_groups": [
+    {
+      "group_id": "g1",
+      "answer_point": "DictReader consumes the header when fieldnames is omitted.",
+      "passages": [
+        {
+          "passage_id": "library/csv#module-contents@4171-4303",
+          "doc_id": "library/csv",
+          "section_anchor": "module-contents",
+          "char_start": 4171,
+          "char_end": 4303,
+          "text": "If fieldnames is omitted, the values in the first row of file f will be used as the fieldnames and will be omitted from the results.",
+          "source_url": "https://docs.python.org/release/3.12.8/library/csv.html#csv.DictReader",
+          "matching_chunk_ids": [
+            "library/csv#module-contents:160-32:1042-1154"
+          ]
+        }
+      ]
+    },
+    {
+      "group_id": "g2",
+      "answer_point": "Counter.most_common orders ties by first encounter.",
+      "passages": [
+        {
+          "passage_id": "library/collections#counter-objects@2597-2839",
+          "doc_id": "library/collections",
+          "section_anchor": "counter-objects",
+          "char_start": 2597,
+          "char_end": 2839,
+          "text": "Return a list of the n most common elements and their counts from the most common to the least. If n is omitted or None, most_common() returns all elements in the counter. Elements with equal counts are ordered in the order first encountered:",
+          "source_url": "https://docs.python.org/release/3.12.8/library/collections.html#collections.Counter.most_common",
+          "matching_chunk_ids": [
+            "library/collections#counter-objects:160-32:659-810"
+          ]
+        }
+      ]
+    }
+  ],
+  "supporting_doc_ids": [
+    "library/collections",
+    "library/csv"
+  ],
+  "review_status": "AI-assisted; pending manual verification",
+  "necessity_check": [
+    {
+      "doc_id": "library/csv",
+      "supplies": "g1",
+      "missing_if_used_alone": "Counter.most_common orders ties by first encounter.",
+      "api_probe": "DictReader"
+    },
+    {
+      "doc_id": "library/collections",
+      "supplies": "g2",
+      "missing_if_used_alone": "DictReader consumes the header when fieldnames is omitted.",
+      "api_probe": "most_common"
+    }
+  ],
+  "status": "answered",
+  "answer": "The header contributes to the count because it is considered as a row in the CSV file. Elements with equal counts are ordered in the order first encountered.",
+  "claims": [
+    {
+      "text": "The header contributes to the count because it is considered as a row in the CSV file.",
+      "citation_ids": [
+        "library/csv#module-contents:160-32:1042-1154"
+      ]
+    },
+    {
+      "text": "Elements with equal counts are ordered in the order first encountered.",
+      "citation_ids": [
+        "library/collections#counter-objects:160-32:659-810"
+      ]
+    }
+  ],
+  "abstention_reason": null,
+  "generation": {
+    "provider": "ollama",
+    "requested_model": "llama3.2:3b",
+    "returned_model": "llama3.2:3b",
+    "temperature": 0,
+    "seed": 42,
+    "timeout_seconds": 60,
+    "attempts": 2
+  },
+  "gate_threshold": null,
+  "gate_score": null,
+  "sources": [
+    {
+      "chunk_id": "library/collections#counter-objects:160-32:659-810",
+      "document_title": "collections — Container datatypes",
+      "section_title": "Counter objects",
+      "source_url": "https://docs.python.org/release/3.12.8/library/collections.html#counter-objects",
+      "text": "times as its count. Elements are returned in the order first encountered. If an element’s count is less than one, elements() will ignore it.\n\n>>> c = Counter(a=4, b=2, c=0, d=-2)\n>>> sorted(c.elements())\n['a', 'a', 'a', 'a', 'b', 'b']\n\nmost_common([n])\n\nReturn a list of the n most common elements and their counts from the most common to the least. If n is omitted or None, most_common() returns all elements in the counter. Elements with equal counts are ordered in the order first encountered:\n\n",
+      "rank": 1,
+      "score": 65.71004154365036,
+      "components": null
+    },
+    {
+      "chunk_id": "library/csv#module-contents:160-32:2122-2271",
+      "document_title": "csv — CSV File Reading and Writing",
+      "section_title": "Module Contents",
+      "source_url": "https://docs.python.org/release/3.12.8/library/csv.html#module-contents",
+      "text": "class csv.Sniffer\n\nThe Sniffer class is used to deduce the format of a CSV file.\n\nThe Sniffer class provides two methods:\n\nsniff(sample, delimiters=None)\n\nAnalyze the given sample and return a Dialect subclass reflecting the parameters found. If the optional delimiters parameter is given, it is interpreted as a string containing possible valid delimiter characters.\n\nhas_header(sample)\n\nAnalyze the sample text (presumed to be in CSV format) and return True if the first row appears to be a series of column headers. Inspecting each column, one of two key criteria will be considered to estimate if the sample contains a header:\n\nthe second through n-th rows contain numeric values\n\n",
+      "rank": 2,
+      "score": 51.97368501008841,
+      "components": null
+    },
+    {
+      "chunk_id": "library/csv#module-contents:160-32:1042-1154",
+      "document_title": "csv — CSV File Reading and Writing",
+      "section_title": "Module Contents",
+      "source_url": "https://docs.python.org/release/3.12.8/library/csv.html#module-contents",
+      "text": "Create an object that operates like a regular reader but maps the information in each row to a dict whose keys are given by the optional fieldnames parameter.\n\nThe fieldnames parameter is a sequence. If fieldnames is omitted, the values in the first row of file f will be used as the fieldnames and will be omitted from the results. If fieldnames is provided, they will be used and the first row will be included in the results. Regardless of how the fieldnames are determined, the dictionary preserves their original ordering.\n\n",
+      "rank": 3,
+      "score": 51.93630838399237,
+      "components": null
+    }
+  ],
+  "latency_seconds": 117.96749119299966,
+  "attempts": [
+    {
+      "payload": {
+        "question": "A CSV report starts with column names. I omit fieldnames in DictReader and count a column’s values with Counter. Does the header contribute a count, and how does most_common() order tied values?",
+        "evidence": [
+          {
+            "chunk_id": "library/collections#counter-objects:160-32:659-810",
+            "document_title": "collections — Container datatypes",
+            "section_title": "Counter objects",
+            "source_url": "https://docs.python.org/release/3.12.8/library/collections.html#counter-objects",
+            "text": "times as its count. Elements are returned in the order first encountered. If an element’s count is less than one, elements() will ignore it.\n\n>>> c = Counter(a=4, b=2, c=0, d=-2)\n>>> sorted(c.elements())\n['a', 'a', 'a', 'a', 'b', 'b']\n\nmost_common([n])\n\nReturn a list of the n most common elements and their counts from the most common to the least. If n is omitted or None, most_common() returns all elements in the counter. Elements with equal counts are ordered in the order first encountered:\n\n"
+          },
+          {
+            "chunk_id": "library/csv#module-contents:160-32:2122-2271",
+            "document_title": "csv — CSV File Reading and Writing",
+            "section_title": "Module Contents",
+            "source_url": "https://docs.python.org/release/3.12.8/library/csv.html#module-contents",
+            "text": "class csv.Sniffer\n\nThe Sniffer class is used to deduce the format of a CSV file.\n\nThe Sniffer class provides two methods:\n\nsniff(sample, delimiters=None)\n\nAnalyze the given sample and return a Dialect subclass reflecting the parameters found. If the optional delimiters parameter is given, it is interpreted as a string containing possible valid delimiter characters.\n\nhas_header(sample)\n\nAnalyze the sample text (presumed to be in CSV format) and return True if the first row appears to be a series of column headers. Inspecting each column, one of two key criteria will be considered to estimate if the sample contains a header:\n\nthe second through n-th rows contain numeric values\n\n"
+          },
+          {
+            "chunk_id": "library/csv#module-contents:160-32:1042-1154",
+            "document_title": "csv — CSV File Reading and Writing",
+            "section_title": "Module Contents",
+            "source_url": "https://docs.python.org/release/3.12.8/library/csv.html#module-contents",
+            "text": "Create an object that operates like a regular reader but maps the information in each row to a dict whose keys are given by the optional fieldnames parameter.\n\nThe fieldnames parameter is a sequence. If fieldnames is omitted, the values in the first row of file f will be used as the fieldnames and will be omitted from the results. If fieldnames is provided, they will be used and the first row will be included in the results. Regardless of how the fieldnames are determined, the dictionary preserves their original ordering.\n\n"
+          }
+        ]
+      },
+      "raw": "{\"status\": \"answered\", \"answer\": \"Elements with equal counts are ordered in the order first encountered:\", \"claims\": [{\"text\": \"Return a list of the n most common elements and their counts from the most common to the least. If n is omitted or None, most_common() returns all elements in the counter.\", \"citation_ids\": [\"library/collections#counter-objects:160-32:659-810\"]}, {\"text\": \"Elements are returned in the order first encountered. If an element\\u2019s count is less than one, elements() will ignore it.\", \"citation_ids\": [\"library/collections#counter-objects:160-32:659-810\"]}]}",
+      "returned_model": "llama3.2:3b"
+    },
+    {
+      "payload": {
+        "question": "A CSV report starts with column names. I omit fieldnames in DictReader and count a column’s values with Counter. Does the header contribute a count, and how does most_common() order tied values?",
+        "evidence": [
+          {
+            "chunk_id": "library/collections#counter-objects:160-32:659-810",
+            "document_title": "collections — Container datatypes",
+            "section_title": "Counter objects",
+            "source_url": "https://docs.python.org/release/3.12.8/library/collections.html#counter-objects",
+            "text": "times as its count. Elements are returned in the order first encountered. If an element’s count is less than one, elements() will ignore it.\n\n>>> c = Counter(a=4, b=2, c=0, d=-2)\n>>> sorted(c.elements())\n['a', 'a', 'a', 'a', 'b', 'b']\n\nmost_common([n])\n\nReturn a list of the n most common elements and their counts from the most common to the least. If n is omitted or None, most_common() returns all elements in the counter. Elements with equal counts are ordered in the order first encountered:\n\n"
+          },
+          {
+            "chunk_id": "library/csv#module-contents:160-32:2122-2271",
+            "document_title": "csv — CSV File Reading and Writing",
+            "section_title": "Module Contents",
+            "source_url": "https://docs.python.org/release/3.12.8/library/csv.html#module-contents",
+            "text": "class csv.Sniffer\n\nThe Sniffer class is used to deduce the format of a CSV file.\n\nThe Sniffer class provides two methods:\n\nsniff(sample, delimiters=None)\n\nAnalyze the given sample and return a Dialect subclass reflecting the parameters found. If the optional delimiters parameter is given, it is interpreted as a string containing possible valid delimiter characters.\n\nhas_header(sample)\n\nAnalyze the sample text (presumed to be in CSV format) and return True if the first row appears to be a series of column headers. Inspecting each column, one of two key criteria will be considered to estimate if the sample contains a header:\n\nthe second through n-th rows contain numeric values\n\n"
+          },
+          {
+            "chunk_id": "library/csv#module-contents:160-32:1042-1154",
+            "document_title": "csv — CSV File Reading and Writing",
+            "section_title": "Module Contents",
+            "source_url": "https://docs.python.org/release/3.12.8/library/csv.html#module-contents",
+            "text": "Create an object that operates like a regular reader but maps the information in each row to a dict whose keys are given by the optional fieldnames parameter.\n\nThe fieldnames parameter is a sequence. If fieldnames is omitted, the values in the first row of file f will be used as the fieldnames and will be omitted from the results. If fieldnames is provided, they will be used and the first row will be included in the results. Regardless of how the fieldnames are determined, the dictionary preserves their original ordering.\n\n"
+          }
+        ],
+        "correction": "Answer must consist of complete cited sentences"
+      },
+      "raw": "{\"status\": \"answered\", \"answer\": \"The header contributes to the count because it is considered as a row in the CSV file. Elements with equal counts are ordered in the order first encountered.\", \"claims\": [{\"text\": \"The header contributes to the count because it is considered as a row in the CSV file.\", \"citation_ids\": [\"library/csv#module-contents:160-32:1042-1154\"]}, {\"text\": \"Elements with equal counts are ordered in the order first encountered.\", \"citation_ids\": [\"library/collections#counter-objects:160-32:659-810\"]}]}",
+      "returned_model": "llama3.2:3b"
+    }
+  ],
+  "cited_chunk_ids": [
+    "library/collections#counter-objects:160-32:659-810",
+    "library/csv#module-contents:160-32:1042-1154"
+  ],
+  "citation_validation": "passed"
+}

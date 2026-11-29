@@ -1,0 +1,142 @@
+{
+  "question_id": "eval-018",
+  "question": "A measured float needs a nearby rational representation whose denominator cannot exceed 100. How do I ask a Fraction holding the measurement for its closest such approximation?",
+  "question_type": "paraphrased",
+  "answerable": true,
+  "expected_answer": "Call its limit_denominator(100) method.",
+  "required_evidence_groups": [
+    {
+      "group_id": "g1",
+      "answer_point": "Call its limit_denominator(100) method.",
+      "passages": [
+        {
+          "passage_id": "library/fractions#module-fractions@4314-4542",
+          "doc_id": "library/fractions",
+          "section_anchor": "module-fractions",
+          "char_start": 4314,
+          "char_end": 4542,
+          "text": "limit_denominator(max_denominator=1000000)\n\nFinds and returns the closest Fraction to self that has denominator at most max_denominator. This method is useful for finding rational approximations to a given floating-point number:",
+          "source_url": "https://docs.python.org/release/3.12.8/library/fractions.html#fractions.Fraction.limit_denominator",
+          "matching_chunk_ids": [
+            "library/fractions#module-fractions:160-32:1012-1166"
+          ]
+        }
+      ]
+    }
+  ],
+  "supporting_doc_ids": [
+    "library/fractions"
+  ],
+  "review_status": "AI-assisted; pending manual verification",
+  "status": "invalid_response",
+  "error": "Response failed schema or citation checks",
+  "generation": {
+    "provider": "ollama",
+    "requested_model": "llama3.2:3b",
+    "returned_model": "llama3.2:3b",
+    "temperature": 0,
+    "seed": 42,
+    "timeout_seconds": 60,
+    "attempts": 2
+  },
+  "gate_threshold": null,
+  "gate_score": null,
+  "sources": [
+    {
+      "chunk_id": "library/fractions#module-fractions:160-32:1012-1166",
+      "document_title": "fractions — Rational numbers",
+      "section_title": "fractions — Rational numbers",
+      "source_url": "https://docs.python.org/release/3.12.8/library/fractions.html#module-fractions",
+      "text": "or numbers.Integral. Beware that Fraction.from_float(0.3) is not the same value as Fraction(3, 10).\n\nNote\n\nFrom Python 3.2 onwards, you can also construct a Fraction instance directly from a float.\n\nclassmethod from_decimal(dec)\n\nAlternative constructor which only accepts instances of decimal.Decimal or numbers.Integral.\n\nNote\n\nFrom Python 3.2 onwards, you can also construct a Fraction instance directly from a decimal.Decimal instance.\n\nlimit_denominator(max_denominator=1000000)\n\nFinds and returns the closest Fraction to self that has denominator at most max_denominator. This method is useful for finding rational approximations to a given floating-point number:\n\n",
+      "rank": 1,
+      "score": 47.20877607124366,
+      "components": null
+    },
+    {
+      "chunk_id": "library/fractions#module-fractions:160-32:56-197",
+      "document_title": "fractions — Rational numbers",
+      "section_title": "fractions — Rational numbers",
+      "source_url": "https://docs.python.org/release/3.12.8/library/fractions.html#module-fractions",
+      "text": "denominator=1)\n\nclass fractions.Fraction(other_fraction)\n\nclass fractions.Fraction(float)\n\nclass fractions.Fraction(decimal)\n\nclass fractions.Fraction(string)\n\nThe first version requires that numerator and denominator are instances of numbers.Rational and returns a new Fraction instance with value numerator/denominator. If denominator is 0, it raises a ZeroDivisionError. The second version requires that other_fraction is an instance of numbers.Rational and returns a Fraction instance with the same value. The next two versions accept either a float or a decimal.Decimal instance, and return a Fraction instance with exactly the same value. ",
+      "rank": 2,
+      "score": 44.737766211945825,
+      "components": null
+    },
+    {
+      "chunk_id": "library/fractions#module-fractions:160-32:1134-1223",
+      "document_title": "fractions — Rational numbers",
+      "section_title": "fractions — Rational numbers",
+      "source_url": "https://docs.python.org/release/3.12.8/library/fractions.html#module-fractions",
+      "text": "to self that has denominator at most max_denominator. This method is useful for finding rational approximations to a given floating-point number:\n\n>>> from fractions import Fraction\n>>> Fraction('3.1415926535897932').limit_denominator(1000)\nFraction(355, 113)\n\nor for recovering a rational number that’s represented as a float:\n\n>",
+      "rank": 3,
+      "score": 44.515597849954844,
+      "components": null
+    }
+  ],
+  "latency_seconds": 59.51934367299873,
+  "attempts": [
+    {
+      "payload": {
+        "question": "A measured float needs a nearby rational representation whose denominator cannot exceed 100. How do I ask a Fraction holding the measurement for its closest such approximation?",
+        "evidence": [
+          {
+            "chunk_id": "library/fractions#module-fractions:160-32:1012-1166",
+            "document_title": "fractions — Rational numbers",
+            "section_title": "fractions — Rational numbers",
+            "source_url": "https://docs.python.org/release/3.12.8/library/fractions.html#module-fractions",
+            "text": "or numbers.Integral. Beware that Fraction.from_float(0.3) is not the same value as Fraction(3, 10).\n\nNote\n\nFrom Python 3.2 onwards, you can also construct a Fraction instance directly from a float.\n\nclassmethod from_decimal(dec)\n\nAlternative constructor which only accepts instances of decimal.Decimal or numbers.Integral.\n\nNote\n\nFrom Python 3.2 onwards, you can also construct a Fraction instance directly from a decimal.Decimal instance.\n\nlimit_denominator(max_denominator=1000000)\n\nFinds and returns the closest Fraction to self that has denominator at most max_denominator. This method is useful for finding rational approximations to a given floating-point number:\n\n"
+          },
+          {
+            "chunk_id": "library/fractions#module-fractions:160-32:56-197",
+            "document_title": "fractions — Rational numbers",
+            "section_title": "fractions — Rational numbers",
+            "source_url": "https://docs.python.org/release/3.12.8/library/fractions.html#module-fractions",
+            "text": "denominator=1)\n\nclass fractions.Fraction(other_fraction)\n\nclass fractions.Fraction(float)\n\nclass fractions.Fraction(decimal)\n\nclass fractions.Fraction(string)\n\nThe first version requires that numerator and denominator are instances of numbers.Rational and returns a new Fraction instance with value numerator/denominator. If denominator is 0, it raises a ZeroDivisionError. The second version requires that other_fraction is an instance of numbers.Rational and returns a Fraction instance with the same value. The next two versions accept either a float or a decimal.Decimal instance, and return a Fraction instance with exactly the same value. "
+          },
+          {
+            "chunk_id": "library/fractions#module-fractions:160-32:1134-1223",
+            "document_title": "fractions — Rational numbers",
+            "section_title": "fractions — Rational numbers",
+            "source_url": "https://docs.python.org/release/3.12.8/library/fractions.html#module-fractions",
+            "text": "to self that has denominator at most max_denominator. This method is useful for finding rational approximations to a given floating-point number:\n\n>>> from fractions import Fraction\n>>> Fraction('3.1415926535897932').limit_denominator(1000)\nFraction(355, 113)\n\nor for recovering a rational number that’s represented as a float:\n\n>"
+          }
+        ]
+      },
+      "raw": "{\"status\": \"answered\", \"answer\": \"Fraction.from_float(0.3)\", \"claims\": [{\"text\": \"Finds and returns the closest Fraction to self that has denominator at most max_denominator.\", \"citation_ids\": [\"library/fractions#module-fractions:160-32:1012-1166\"]}, {\"text\": \"This method is useful for finding rational approximations to a given floating-point number:\", \"citation_ids\": [\"library/fractions#module-fractions:160-32:1134-1223\"]}]}",
+      "returned_model": "llama3.2:3b"
+    },
+    {
+      "payload": {
+        "question": "A measured float needs a nearby rational representation whose denominator cannot exceed 100. How do I ask a Fraction holding the measurement for its closest such approximation?",
+        "evidence": [
+          {
+            "chunk_id": "library/fractions#module-fractions:160-32:1012-1166",
+            "document_title": "fractions — Rational numbers",
+            "section_title": "fractions — Rational numbers",
+            "source_url": "https://docs.python.org/release/3.12.8/library/fractions.html#module-fractions",
+            "text": "or numbers.Integral. Beware that Fraction.from_float(0.3) is not the same value as Fraction(3, 10).\n\nNote\n\nFrom Python 3.2 onwards, you can also construct a Fraction instance directly from a float.\n\nclassmethod from_decimal(dec)\n\nAlternative constructor which only accepts instances of decimal.Decimal or numbers.Integral.\n\nNote\n\nFrom Python 3.2 onwards, you can also construct a Fraction instance directly from a decimal.Decimal instance.\n\nlimit_denominator(max_denominator=1000000)\n\nFinds and returns the closest Fraction to self that has denominator at most max_denominator. This method is useful for finding rational approximations to a given floating-point number:\n\n"
+          },
+          {
+            "chunk_id": "library/fractions#module-fractions:160-32:56-197",
+            "document_title": "fractions — Rational numbers",
+            "section_title": "fractions — Rational numbers",
+            "source_url": "https://docs.python.org/release/3.12.8/library/fractions.html#module-fractions",
+            "text": "denominator=1)\n\nclass fractions.Fraction(other_fraction)\n\nclass fractions.Fraction(float)\n\nclass fractions.Fraction(decimal)\n\nclass fractions.Fraction(string)\n\nThe first version requires that numerator and denominator are instances of numbers.Rational and returns a new Fraction instance with value numerator/denominator. If denominator is 0, it raises a ZeroDivisionError. The second version requires that other_fraction is an instance of numbers.Rational and returns a Fraction instance with the same value. The next two versions accept either a float or a decimal.Decimal instance, and return a Fraction instance with exactly the same value. "
+          },
+          {
+            "chunk_id": "library/fractions#module-fractions:160-32:1134-1223",
+            "document_title": "fractions — Rational numbers",
+            "section_title": "fractions — Rational numbers",
+            "source_url": "https://docs.python.org/release/3.12.8/library/fractions.html#module-fractions",
+            "text": "to self that has denominator at most max_denominator. This method is useful for finding rational approximations to a given floating-point number:\n\n>>> from fractions import Fraction\n>>> Fraction('3.1415926535897932').limit_denominator(1000)\nFraction(355, 113)\n\nor for recovering a rational number that’s represented as a float:\n\n>"
+          }
+        ],
+        "correction": "Answer must consist of complete cited sentences"
+      },
+      "raw": "{\"status\": \"abstained\", \"answer\": \"\", \"claims\": [{\"text\": \"\", \"citation_ids\": []}], \"abstention_reason\": \"Missing information on how to ask a Fraction holding the measurement for its closest such approximation.\"}",
+      "returned_model": "llama3.2:3b"
+    }
+  ],
+  "cited_chunk_ids": [],
+  "citation_validation": "schema_or_citation_rejected"
+}

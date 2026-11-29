@@ -1,0 +1,39 @@
+{
+  "eval-019": {
+    "primary_classification": "Generation failure",
+    "evidence_assessment": "Although the exact labelled tutorial passage was absent, rank 1 states that all local state is retained and rank 3 states that execution resumes at the last yield and continues to the next yield. Together they were sufficient to answer correctly.",
+    "mixed_cause": "The exact labelled passage was not retrieved, but the retrieved reference passages jointly supplied the necessary facts; this is therefore not enough to make retrieval the primary cause.",
+    "failure_reason": "The answer conflated resumption at the last yield with suspending there again and returning its old value. It also cited only rank 3 for interpreter-state details that occur in rank 1.",
+    "proposed_improvement": "Require separate citations for resumption and retained state, and perform claim-to-cited-passage entailment checking before accepting the answer.",
+    "oracle_improved": false,
+    "oracle_diagnostic": "The oracle passage elicited the correct claim about resuming where the generator left off, but the displayed answer was fragmentary and inconsistent with that claim, so schema/claim validation rejected it. Oracle evidence improved the internal claim but did not produce a valid complete response."
+  },
+  "eval-031": {
+    "mixed_cause": "No retrieval deficit: both required evidence groups appeared in the top-three context. The error is generation-side reasoning over a two-part question.",
+    "failure_reason": "The rank-3 DictReader passage explicitly says the first row supplies field names and is omitted from results, while rank 1 explicitly gives Counter tie order. The answer reversed the first rule despite citing it correctly.",
+    "proposed_improvement": "Add a completeness check that maps each question part to a cited claim, and validate entailment rather than accepting a citation merely because its ID is valid.",
+    "oracle_improved": false,
+    "oracle_diagnostic": "With oracle passages, the answer corrected the header rule, but omitted the Counter part and produced a malformed claim phrased as a question. Validation rejected the response, so oracle context did not yield a valid complete answer."
+  },
+  "eval-026": {
+    "mixed_cause": "Primary retrieval failure with a secondary generation failure: the method-contract passage was absent, and the model invented return-value behavior rather than abstaining.",
+    "failure_reason": "The retrieved set chunks mention set operations but do not state the missing-member contracts for remove and discard. The generated answer invented Boolean and None return behavior and omitted the required KeyError distinction.",
+    "proposed_improvement": "Favor exact API-method sections for contract questions, retrieve a deeper candidate set before reranking, and abstain when the context does not state exception and no-op behavior.",
+    "oracle_improved": true,
+    "oracle_diagnostic": "The same frozen generator answered correctly when given the labelled passage directly: remove raises KeyError for an absent element, while discard does nothing. This strongly supports retrieval as the primary cause."
+  },
+  "eval-008": {
+    "mixed_cause": "No retrieval deficit: an overlapping rank-2 chunk contained the supporting unique-decorator passage. The failure is an overgeneralization during generation.",
+    "failure_reason": "The model correctly identified ValueError but copied the example-specific Mistake/FOUR/THREE diagnostic as though it were the universal error details.",
+    "proposed_improvement": "Prompt and validate for a distinction between normative API behavior and illustrative example output; avoid including example-specific identifiers unless the question asks for them.",
+    "oracle_improved": true,
+    "oracle_diagnostic": "Using the stable oracle passage produced a concise, schema-valid answer that states only the supported general behavior. This shows the model can answer correctly, although the original retrieved context was already sufficient, so the held-out failure remains generation-side."
+  },
+  "eval-001": {
+    "mixed_cause": "No retrieval deficit: the rank-1 passage supported both requested cases. The failure is answer assembly/completeness.",
+    "failure_reason": "Both claims were supported and cited, but the displayed answer included only the no-argument case and omitted the all-zero case requested by the question.",
+    "proposed_improvement": "Require every substantive validated claim to appear in the displayed answer and add a multi-part question coverage check before accepting the response.",
+    "oracle_improved": false,
+    "oracle_diagnostic": "The oracle run again returned only the no-argument case. Direct evidence therefore did not fix the omitted second part, confirming a generation/completeness failure."
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "question_id": "eval-004",
+  "question": "When datetime.isoformat omits lower-order time components via timespec, are those components rounded or truncated?",
+  "question_type": "direct_factual",
+  "answerable": true,
+  "expected_answer": "They are truncated.",
+  "required_evidence_groups": [
+    {
+      "group_id": "g1",
+      "answer_point": "They are truncated.",
+      "passages": [
+        {
+          "passage_id": "library/datetime#datetime-objects@21645-21697",
+          "doc_id": "library/datetime",
+          "section_anchor": "datetime-objects",
+          "char_start": 21645,
+          "char_end": 21697,
+          "text": "Excluded time components are truncated, not rounded.",
+          "source_url": "https://docs.python.org/release/3.12.8/library/datetime.html#datetime.datetime.isoformat",
+          "matching_chunk_ids": [
+            "library/datetime#datetime-objects:160-32:6043-6158",
+            "library/datetime#datetime-objects:160-32:6126-6284"
+          ]
+        }
+      ]
+    }
+  ],
+  "supporting_doc_ids": [
+    "library/datetime"
+  ],
+  "review_status": "AI-assisted; pending manual verification",
+  "status": "answered",
+  "answer": "Excluded time components are truncated, not rounded.",
+  "claims": [
+    {
+      "text": "Excluded time components are truncated, not rounded.",
+      "citation_ids": [
+        "library/datetime#datetime-objects:160-32:6126-6284"
+      ]
+    },
+    {
+      "text": "Excluded time components are truncated, not rounded.",
+      "citation_ids": [
+        "library/datetime#time-objects:160-32:1508-1667"
+      ]
+    }
+  ],
+  "abstention_reason": null,
+  "generation": {
+    "provider": "ollama",
+    "requested_model": "llama3.2:3b",
+    "returned_model": "llama3.2:3b",
+    "temperature": 0,
+    "seed": 42,
+    "timeout_seconds": 60,
+    "attempts": 1
+  },
+  "gate_threshold": null,
+  "gate_score": null,
+  "sources": [
+    {
+      "chunk_id": "library/datetime#datetime-objects:160-32:6126-6284",
+      "document_title": "datetime — Basic date and time types",
+      "section_title": "datetime Objects",
+      "source_url": "https://docs.python.org/release/3.12.8/library/datetime.html#datetime-objects",
+      "text": ":SS.ffffff format.\n\nNote\n\nExcluded time components are truncated, not rounded.\n\nValueError will be raised on an invalid timespec argument:\n\n>>> from datetime import datetime\n>>> datetime.now().isoformat(timespec='minutes')   \n'2002-12-25T00:00'\n>>> dt = datetime(2015, 1, 1, 12, 30, 59, 0)\n>>> dt.isoformat(timespec='microseconds')\n'2015-01-01T12:30:59.000000'\n\nChanged in version 3.6: Added the timespec parameter.\n\ndatetime.__str__()\n\n",
+      "rank": 1,
+      "score": 54.966305991990616,
+      "components": null
+    },
+    {
+      "chunk_id": "library/datetime#time-objects:160-32:1508-1667",
+      "document_title": "datetime — Basic date and time types",
+      "section_title": "time Objects",
+      "source_url": "https://docs.python.org/release/3.12.8/library/datetime.html#time-objects",
+      "text": "Note\n\nExcluded time components are truncated, not rounded.\n\nValueError will be raised on an invalid timespec argument.\n\nExample:\n\n>>> from datetime import time\n>>> time(hour=12, minute=34, second=56, microsecond=123456).isoformat(timespec='minutes')\n'12:34'\n>>> dt = time(hour=12, minute=34, second=56, microsecond=0)\n>>> dt.isoformat(timespec='microseconds')\n'12:34:56.000000'\n>>> dt.isoformat(timespec='auto')\n'12:34:56'\n\n",
+      "rank": 2,
+      "score": 51.686043923954465,
+      "components": null
+    },
+    {
+      "chunk_id": "library/datetime#datetime-objects:160-32:6043-6158",
+      "document_title": "datetime — Basic date and time types",
+      "section_title": "datetime Objects",
+      "source_url": "https://docs.python.org/release/3.12.8/library/datetime.html#datetime-objects",
+      "text": ": Include hour and minute in HH:MM format.\n\n'seconds': Include hour, minute, and second in HH:MM:SS format.\n\n'milliseconds': Include full time, but truncate fractional second part to milliseconds. HH:MM:SS.sss format.\n\n'microseconds': Include full time in HH:MM:SS.ffffff format.\n\nNote\n\nExcluded time components are truncated, not rounded.\n\nValueError will be raised on an invalid timespec argument:\n\n",
+      "rank": 3,
+      "score": 48.947012772736485,
+      "components": null
+    }
+  ],
+  "latency_seconds": 32.682549248000214,
+  "attempts": [
+    {
+      "payload": {
+        "question": "When datetime.isoformat omits lower-order time components via timespec, are those components rounded or truncated?",
+        "evidence": [
+          {
+            "chunk_id": "library/datetime#datetime-objects:160-32:6126-6284",
+            "document_title": "datetime — Basic date and time types",
+            "section_title": "datetime Objects",
+            "source_url": "https://docs.python.org/release/3.12.8/library/datetime.html#datetime-objects",
+            "text": ":SS.ffffff format.\n\nNote\n\nExcluded time components are truncated, not rounded.\n\nValueError will be raised on an invalid timespec argument:\n\n>>> from datetime import datetime\n>>> datetime.now().isoformat(timespec='minutes')   \n'2002-12-25T00:00'\n>>> dt = datetime(2015, 1, 1, 12, 30, 59, 0)\n>>> dt.isoformat(timespec='microseconds')\n'2015-01-01T12:30:59.000000'\n\nChanged in version 3.6: Added the timespec parameter.\n\ndatetime.__str__()\n\n"
+          },
+          {
+            "chunk_id": "library/datetime#time-objects:160-32:1508-1667",
+            "document_title": "datetime — Basic date and time types",
+            "section_title": "time Objects",
+            "source_url": "https://docs.python.org/release/3.12.8/library/datetime.html#time-objects",
+            "text": "Note\n\nExcluded time components are truncated, not rounded.\n\nValueError will be raised on an invalid timespec argument.\n\nExample:\n\n>>> from datetime import time\n>>> time(hour=12, minute=34, second=56, microsecond=123456).isoformat(timespec='minutes')\n'12:34'\n>>> dt = time(hour=12, minute=34, second=56, microsecond=0)\n>>> dt.isoformat(timespec='microseconds')\n'12:34:56.000000'\n>>> dt.isoformat(timespec='auto')\n'12:34:56'\n\n"
+          },
+          {
+            "chunk_id": "library/datetime#datetime-objects:160-32:6043-6158",
+            "document_title": "datetime — Basic date and time types",
+            "section_title": "datetime Objects",
+            "source_url": "https://docs.python.org/release/3.12.8/library/datetime.html#datetime-objects",
+            "text": ": Include hour and minute in HH:MM format.\n\n'seconds': Include hour, minute, and second in HH:MM:SS format.\n\n'milliseconds': Include full time, but truncate fractional second part to milliseconds. HH:MM:SS.sss format.\n\n'microseconds': Include full time in HH:MM:SS.ffffff format.\n\nNote\n\nExcluded time components are truncated, not rounded.\n\nValueError will be raised on an invalid timespec argument:\n\n"
+          }
+        ]
+      },
+      "raw": "{\"status\": \"answered\", \"answer\": \"Excluded time components are truncated, not rounded.\", \"claims\": [\n  {\"text\": \"Excluded time components are truncated, not rounded.\", \"citation_ids\": [\"library/datetime#datetime-objects:160-32:6126-6284\"]},\n  {\"text\": \"Excluded time components are truncated, not rounded.\", \"citation_ids\": [\"library/datetime#time-objects:160-32:1508-1667\"]}\n]}",
+      "returned_model": "llama3.2:3b"
+    }
+  ],
+  "cited_chunk_ids": [
+    "library/datetime#datetime-objects:160-32:6126-6284",
+    "library/datetime#time-objects:160-32:1508-1667"
+  ],
+  "citation_validation": "passed"
+}

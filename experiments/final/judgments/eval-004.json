@@ -1,0 +1,22 @@
+{
+  "response_sha256": "e62baa6f0f9cf0db46cc986c5b3ec36462791ebb664f8a14ca8957ca65d0808a",
+  "reviewer": "AI-assisted Codex review; human verification pending",
+  "correct": true,
+  "correctness_reason": "The answer identifies truncation.",
+  "claims": [
+    [
+      {
+        "assertion": "Excluded time components are truncated, not rounded.",
+        "label": "supported",
+        "reason": "The datetime note states exactly this rule."
+      }
+    ],
+    [
+      {
+        "assertion": "Excluded time components are truncated, not rounded.",
+        "label": "supported",
+        "reason": "The time note also explicitly states the rule."
+      }
+    ]
+  ]
+}

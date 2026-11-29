@@ -1,0 +1,294 @@
+{
+  "retriever": "rank_bm25.BM25Okapi",
+  "library_version": "0.2.2",
+  "parameters": {
+    "k1": 1.5,
+    "b": 0.75,
+    "epsilon": 0.25
+  },
+  "chunks_indexed": 3228,
+  "chunks_sha256": "ad2ade7dbd8a6b017cff08bd8f66c6ad8938bf2ba8be5a75a512e1830b9ebd41",
+  "top_k": 3,
+  "queries": [
+    {
+      "query": "My reader is a zero-argument callable. How can I make iteration stop as soon as it returns my chosen marker, without yielding that marker?",
+      "results": [
+        {
+          "chunk_id": "library/itertools#itertool-functions:200-40:2984-3147",
+          "doc_id": "library/itertools",
+          "document_title": "itertools — Functions creating iterators for efficient looping",
+          "documentation_version": "3.12.8",
+          "source_url": "https://docs.python.org/release/3.12.8/library/itertools.html",
+          "heading_path": [
+            "itertools — Functions creating iterators for efficient looping",
+            "Itertool Functions"
+          ],
+          "section_title": "Itertool Functions",
+          "section_anchor": "itertool-functions",
+          "section_index": 1,
+          "block_start": 67,
+          "block_end": 75,
+          "source_anchors": [
+            "itertools.groupby",
+            "itertools.islice",
+            "itertool-functions"
+          ],
+          "char_start": 11013,
+          "char_end": 11722,
+          "token_start": 2984,
+          "token_end": 3147,
+          "text": "curr_group:\n                pass\n\nitertools.islice(iterable, stop)\n\nitertools.islice(iterable, start, stop[, step])\n\nMake an iterator that returns selected elements from the iterable. Works like sequence slicing but does not support negative values for start, stop, or step.\n\nIf start is zero or None, iteration starts at zero. Otherwise, elements from the iterable are skipped until start is reached.\n\nIf stop is None, iteration continues until the iterator is exhausted, if at all. Otherwise, it stops at the specified position.\n\nIf step is None, the step defaults to one. Elements are returned consecutively unless step is set higher than one which results in items being skipped.\n\nRoughly equivalent to:\n\n",
+          "token_count": 163,
+          "embedding_token_count": 169,
+          "rank": 1,
+          "score": 25.999182697495012
+        },
+        {
+          "chunk_id": "tutorial/inputoutput#formatted-string-literals:200-40:251-398",
+          "doc_id": "tutorial/inputoutput",
+          "document_title": "7. Input and Output",
+          "documentation_version": "3.12.8",
+          "source_url": "https://docs.python.org/release/3.12.8/tutorial/inputoutput.html",
+          "heading_path": [
+            "7. Input and Output",
+            "7.1. Fancier Output Formatting",
+            "7.1.1. Formatted String Literals"
+          ],
+          "section_title": "7.1.1. Formatted String Literals",
+          "section_anchor": "formatted-string-literals",
+          "section_index": 2,
+          "block_start": 5,
+          "block_end": 9,
+          "source_anchors": [
+            "formatted-string-literals"
+          ],
+          "char_start": 909,
+          "char_end": 1355,
+          "token_start": 251,
+          "token_end": 398,
+          "text": "the value before it is formatted. '!a' applies ascii(), '!s' applies str(), and '!r' applies repr():\n\n>>> animals = 'eels'\n>>> print(f'My hovercraft is full of {animals}.')\nMy hovercraft is full of eels.\n>>> print(f'My hovercraft is full of {animals!r}.')\nMy hovercraft is full of 'eels'.\n\nThe = specifier can be used to expand an expression to the text of the expression, an equal sign, then the representation of the evaluated expression:\n\n>>> ",
+          "token_count": 147,
+          "embedding_token_count": 160,
+          "rank": 2,
+          "score": 25.98065069369179
+        },
+        {
+          "chunk_id": "library/io#id1:200-40:649-847",
+          "doc_id": "library/io",
+          "document_title": "io — Core tools for working with streams",
+          "documentation_version": "3.12.8",
+          "source_url": "https://docs.python.org/release/3.12.8/library/io.html",
+          "heading_path": [
+            "io — Core tools for working with streams",
+            "Class hierarchy",
+            "Text I/O"
+          ],
+          "section_title": "Text I/O",
+          "section_anchor": "id1",
+          "section_index": 12,
+          "block_start": 34,
+          "block_end": 36,
+          "source_anchors": [
+            "io.TextIOWrapper"
+          ],
+          "char_start": 2742,
+          "char_end": 3557,
+          "token_start": 649,
+          "token_end": 847,
+          "text": "defaults to locale.getencoding(). encoding=\"locale\" can be used to specify the current locale’s encoding explicitly. See Text Encoding for more information.\n\nerrors is an optional string that specifies how encoding and decoding errors are to be handled. Pass 'strict' to raise a ValueError exception if there is an encoding error (the default of None has the same effect), or pass 'ignore' to ignore errors. (Note that ignoring encoding errors can lead to data loss.) 'replace' causes a replacement marker (such as '?') to be inserted where there is malformed data. 'backslashreplace' causes malformed data to be replaced by a backslashed escape sequence. When writing, 'xmlcharrefreplace' (replace with the appropriate XML character reference) or 'namereplace' (replace with \\N{...} escape sequences) can be used. ",
+          "token_count": 198,
+          "embedding_token_count": 204,
+          "rank": 3,
+          "score": 25.55097454040191
+        }
+      ]
+    },
+    {
+      "query": "My clock shows the same local time twice after the clocks move back. For a datetime.time, which fold value identifies the later occurrence?",
+      "results": [
+        {
+          "chunk_id": "library/datetime#datetime-objects:200-40:2636-2764",
+          "doc_id": "library/datetime",
+          "document_title": "datetime — Basic date and time types",
+          "documentation_version": "3.12.8",
+          "source_url": "https://docs.python.org/release/3.12.8/library/datetime.html",
+          "heading_path": [
+            "datetime — Basic date and time types",
+            "datetime Objects"
+          ],
+          "section_title": "datetime Objects",
+          "section_anchor": "datetime-objects",
+          "section_index": 10,
+          "block_start": 100,
+          "block_end": 107,
+          "source_anchors": [
+            "datetime.datetime.microsecond",
+            "datetime.datetime.tzinfo",
+            "datetime.datetime.fold",
+            "datetime-objects"
+          ],
+          "char_start": 9277,
+          "char_end": 9840,
+          "token_start": 2636,
+          "token_end": 2764,
+          "text": "range(1000000).\n\ndatetime.tzinfo\n\nThe object passed as the tzinfo argument to the datetime constructor, or None if none was passed.\n\ndatetime.fold\n\nIn [0, 1]. Used to disambiguate wall times during a repeated interval. (A repeated interval occurs when clocks are rolled back at the end of daylight saving time or when the UTC offset for the current zone is decreased for political reasons.) The values 0 and 1 represent, respectively, the earlier and later of the two moments with the same wall time representation.\n\nAdded in version 3.6.\n\nSupported operations:\n\n",
+          "token_count": 128,
+          "embedding_token_count": 133,
+          "rank": 1,
+          "score": 53.26242630676459
+        },
+        {
+          "chunk_id": "library/datetime#time-objects:200-40:290-464",
+          "doc_id": "library/datetime",
+          "document_title": "datetime — Basic date and time types",
+          "documentation_version": "3.12.8",
+          "source_url": "https://docs.python.org/release/3.12.8/library/datetime.html",
+          "heading_path": [
+            "datetime — Basic date and time types",
+            "time Objects"
+          ],
+          "section_title": "time Objects",
+          "section_anchor": "time-objects",
+          "section_index": 12,
+          "block_start": 23,
+          "block_end": 32,
+          "source_anchors": [
+            "datetime.time.microsecond",
+            "datetime.time.tzinfo",
+            "datetime.time.fold",
+            "time-objects"
+          ],
+          "char_start": 1040,
+          "char_end": 1819,
+          "token_start": 290,
+          "token_end": 464,
+          "text": ".microsecond\n\nIn range(1000000).\n\ntime.tzinfo\n\nThe object passed as the tzinfo argument to the time constructor, or None if none was passed.\n\ntime.fold\n\nIn [0, 1]. Used to disambiguate wall times during a repeated interval. (A repeated interval occurs when clocks are rolled back at the end of daylight saving time or when the UTC offset for the current zone is decreased for political reasons.) The values 0 and 1 represent, respectively, the earlier and later of the two moments with the same wall time representation.\n\nAdded in version 3.6.\n\ntime objects support equality and order comparisons, where a is considered less than b when a precedes b in time.\n\nNaive and aware time objects are never equal. Order comparison between naive and aware time objects raises TypeError.\n\n",
+          "token_count": 174,
+          "embedding_token_count": 178,
+          "rank": 2,
+          "score": 51.27504651051719
+        },
+        {
+          "chunk_id": "library/datetime#tzinfo-objects:200-40:4181-4283",
+          "doc_id": "library/datetime",
+          "document_title": "datetime — Basic date and time types",
+          "documentation_version": "3.12.8",
+          "source_url": "https://docs.python.org/release/3.12.8/library/datetime.html",
+          "heading_path": [
+            "datetime — Basic date and time types",
+            "tzinfo Objects"
+          ],
+          "section_title": "tzinfo Objects",
+          "section_anchor": "tzinfo-objects",
+          "section_index": 14,
+          "block_start": 43,
+          "block_end": 44,
+          "source_anchors": [
+            "tzinfo-objects"
+          ],
+          "char_start": 15145,
+          "char_end": 15562,
+          "token_start": 4181,
+          "token_end": 4283,
+          "text": ") again. Local times of the form 1:MM are ambiguous. astimezone() mimics the local clock’s behavior by mapping two adjacent UTC hours into the same local hour then. In the Eastern example, UTC times of the form 5:MM and 6:MM both map to 1:MM when converted to Eastern, but earlier times have the fold attribute set to 0 and the later times have it set to 1. For example, at the Fall back transition of 2016, we get:\n\n",
+          "token_count": 102,
+          "embedding_token_count": 108,
+          "rank": 3,
+          "score": 50.35774251187871
+        }
+      ]
+    },
+    {
+      "query": "What does ZipFile.testzip return if it finds a bad archive member, and what if all checks pass?",
+      "results": [
+        {
+          "chunk_id": "library/zipfile#zipfile-objects:200-40:2383-2492",
+          "doc_id": "library/zipfile",
+          "document_title": "zipfile — Work with ZIP archives",
+          "documentation_version": "3.12.8",
+          "source_url": "https://docs.python.org/release/3.12.8/library/zipfile.html",
+          "heading_path": [
+            "zipfile — Work with ZIP archives",
+            "ZipFile Objects"
+          ],
+          "section_title": "ZipFile Objects",
+          "section_anchor": "zipfile-objects",
+          "section_index": 1,
+          "block_start": 62,
+          "block_end": 66,
+          "source_anchors": [
+            "zipfile.ZipFile.read",
+            "zipfile.ZipFile.testzip"
+          ],
+          "char_start": 9039,
+          "char_end": 9425,
+          "token_start": 2383,
+          "token_end": 2492,
+          "text": "3.6: Calling read() on a closed ZipFile will raise a ValueError. Previously, a RuntimeError was raised.\n\nZipFile.testzip()\n\nRead all the files in the archive and check their CRC’s and file headers. Return the name of the first bad file, or else return None.\n\nChanged in version 3.6: Calling testzip() on a closed ZipFile will raise a ValueError. Previously, a RuntimeError was raised.\n\n",
+          "token_count": 109,
+          "embedding_token_count": 115,
+          "rank": 1,
+          "score": 51.777710123871465
+        },
+        {
+          "chunk_id": "library/zipfile#zipfile-objects:200-40:2452-2626",
+          "doc_id": "library/zipfile",
+          "document_title": "zipfile — Work with ZIP archives",
+          "documentation_version": "3.12.8",
+          "source_url": "https://docs.python.org/release/3.12.8/library/zipfile.html",
+          "heading_path": [
+            "zipfile — Work with ZIP archives",
+            "ZipFile Objects"
+          ],
+          "section_title": "ZipFile Objects",
+          "section_anchor": "zipfile-objects",
+          "section_index": 1,
+          "block_start": 64,
+          "block_end": 69,
+          "source_anchors": [
+            "zipfile.ZipFile.testzip",
+            "zipfile.ZipFile.write"
+          ],
+          "char_start": 9279,
+          "char_end": 9945,
+          "token_start": 2452,
+          "token_end": 2626,
+          "text": "else return None.\n\nChanged in version 3.6: Calling testzip() on a closed ZipFile will raise a ValueError. Previously, a RuntimeError was raised.\n\nZipFile.write(filename, arcname=None, compress_type=None, compresslevel=None)\n\nWrite the file named filename to the archive, giving it the archive name arcname (by default, this will be the same as filename, but without a drive letter and with leading path separators removed). If given, compress_type overrides the value given for the compression parameter to the constructor for the new entry. Similarly, compresslevel will override the constructor if given. The archive must be open with mode 'w', 'x' or 'a'.\n\nNote\n\n",
+          "token_count": 174,
+          "embedding_token_count": 180,
+          "rank": 2,
+          "score": 42.03344303843728
+        },
+        {
+          "chunk_id": "library/zipfile#zipfile-objects:200-40:2277-2423",
+          "doc_id": "library/zipfile",
+          "document_title": "zipfile — Work with ZIP archives",
+          "documentation_version": "3.12.8",
+          "source_url": "https://docs.python.org/release/3.12.8/library/zipfile.html",
+          "heading_path": [
+            "zipfile — Work with ZIP archives",
+            "ZipFile Objects"
+          ],
+          "section_title": "ZipFile Objects",
+          "section_anchor": "zipfile-objects",
+          "section_index": 1,
+          "block_start": 61,
+          "block_end": 64,
+          "source_anchors": [
+            "zipfile.ZipFile.read",
+            "zipfile.ZipFile.testzip"
+          ],
+          "char_start": 8627,
+          "char_end": 9163,
+          "token_start": 2277,
+          "token_end": 2423,
+          "text": "read or append. pwd is the password used for encrypted files as a bytes object and, if specified, overrides the default password set with setpassword(). Calling read() on a ZipFile that uses a compression method other than ZIP_STORED, ZIP_DEFLATED, ZIP_BZIP2 or ZIP_LZMA will raise a NotImplementedError. An error will also be raised if the corresponding compression module is not available.\n\nChanged in version 3.6: Calling read() on a closed ZipFile will raise a ValueError. Previously, a RuntimeError was raised.\n\nZipFile.testzip()\n\n",
+          "token_count": 146,
+          "embedding_token_count": 152,
+          "rank": 3,
+          "score": 38.26085218298131
+        }
+      ]
+    }
+  ]
+}

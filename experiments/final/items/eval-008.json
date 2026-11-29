@@ -1,0 +1,153 @@
+{
+  "question_id": "eval-008",
+  "question": "What does the enum.unique decorator do if an enumeration contains an alias?",
+  "question_type": "direct_factual",
+  "answerable": true,
+  "expected_answer": "It raises ValueError with details of the alias.",
+  "required_evidence_groups": [
+    {
+      "group_id": "g1",
+      "answer_point": "It raises ValueError with details of the alias.",
+      "passages": [
+        {
+          "passage_id": "library/enum#utilities-and-decorators@1582-1760",
+          "doc_id": "library/enum",
+          "section_anchor": "utilities-and-decorators",
+          "char_start": 1582,
+          "char_end": 1760,
+          "text": "A class decorator specifically for enumerations. It searches an enumeration’s __members__, gathering any aliases it finds; if any are found ValueError is raised with the details:",
+          "source_url": "https://docs.python.org/release/3.12.8/library/enum.html#enum.unique",
+          "matching_chunk_ids": [
+            "library/enum#utilities-and-decorators:160-32:357-438"
+          ]
+        }
+      ]
+    }
+  ],
+  "supporting_doc_ids": [
+    "library/enum"
+  ],
+  "review_status": "AI-assisted; pending manual verification",
+  "status": "answered",
+  "answer": "If an enumeration contains an alias, the @enum.unique decorator raises a ValueError with the details: duplicate values found in <enum 'Mistake'>: FOUR -> THREE.",
+  "claims": [
+    {
+      "text": "If an enumeration contains an alias, the @enum.unique decorator raises a ValueError with the details: duplicate values found in <enum 'Mistake'>: FOUR -> THREE.",
+      "citation_ids": [
+        "library/enum#utilities-and-decorators:160-32:406-560"
+      ]
+    }
+  ],
+  "abstention_reason": null,
+  "generation": {
+    "provider": "ollama",
+    "requested_model": "llama3.2:3b",
+    "returned_model": "llama3.2:3b",
+    "temperature": 0,
+    "seed": 42,
+    "timeout_seconds": 60,
+    "attempts": 2
+  },
+  "gate_threshold": null,
+  "gate_score": null,
+  "sources": [
+    {
+      "chunk_id": "library/enum#utilities-and-decorators:160-32:357-438",
+      "document_title": "enum — Support for enumerations",
+      "section_title": "Utilities and Decorators",
+      "source_url": "https://docs.python.org/release/3.12.8/library/enum.html#utilities-and-decorators",
+      "text": "attributes are defined in the Enum class, and Enum subclasses can define members with the names value and name.\n\nAdded in version 3.11.\n\n@enum.unique\n\nA class decorator specifically for enumerations. It searches an enumeration’s __members__, gathering any aliases it finds; if any are found ValueError is raised with the details:\n\n",
+      "rank": 1,
+      "score": 42.222117096869496,
+      "components": null
+    },
+    {
+      "chunk_id": "library/enum#utilities-and-decorators:160-32:406-560",
+      "document_title": "enum — Support for enumerations",
+      "section_title": "Utilities and Decorators",
+      "source_url": "https://docs.python.org/release/3.12.8/library/enum.html#utilities-and-decorators",
+      "text": "an enumeration’s __members__, gathering any aliases it finds; if any are found ValueError is raised with the details:\n\n>>> from enum import Enum, unique\n>>> @unique\n... class Mistake(Enum):\n...     ONE = 1\n...     TWO = 2\n...     THREE = 3\n...     FOUR = 3\n...\nTraceback (most recent call last):\n...\nValueError: duplicate values found in <enum 'Mistake'>: FOUR -> THREE\n\n@enum.verify\n\nA class decorator specifically for enumerations. Members from EnumCheck are used to specify which constraints should be checked on the decorated enumeration.\n\n",
+      "rank": 2,
+      "score": 39.567918581392014,
+      "components": null
+    },
+    {
+      "chunk_id": "library/enum#module-contents:160-32:224-381",
+      "document_title": "enum — Support for enumerations",
+      "section_title": "Module Contents",
+      "source_url": "https://docs.python.org/release/3.12.8/library/enum.html#module-contents",
+      "text": "STRICT, CONFORM, EJECT, and KEEP which allows for more fine-grained control over how invalid values are dealt with in an enumeration.\n\nauto\n\nInstances are replaced with an appropriate value for Enum members. StrEnum defaults to the lower-cased version of the member name, while other Enums default to 1 and increase from there.\n\nproperty()\n\nAllows Enum members to have attributes without conflicting with member names. The value and name attributes are implemented this way.\n\nunique()\n\nEnum class decorator that ensures only one name is bound to any one value.\n\nverify()\n\nEnum class decorator that checks user-selectable constraints on an enumeration.\n\nmember()\n\nMake obj a member. Can be used as a decorator.\n\n",
+      "rank": 3,
+      "score": 29.20439094204917,
+      "components": null
+    }
+  ],
+  "latency_seconds": 71.00308667299942,
+  "attempts": [
+    {
+      "payload": {
+        "question": "What does the enum.unique decorator do if an enumeration contains an alias?",
+        "evidence": [
+          {
+            "chunk_id": "library/enum#utilities-and-decorators:160-32:357-438",
+            "document_title": "enum — Support for enumerations",
+            "section_title": "Utilities and Decorators",
+            "source_url": "https://docs.python.org/release/3.12.8/library/enum.html#utilities-and-decorators",
+            "text": "attributes are defined in the Enum class, and Enum subclasses can define members with the names value and name.\n\nAdded in version 3.11.\n\n@enum.unique\n\nA class decorator specifically for enumerations. It searches an enumeration’s __members__, gathering any aliases it finds; if any are found ValueError is raised with the details:\n\n"
+          },
+          {
+            "chunk_id": "library/enum#utilities-and-decorators:160-32:406-560",
+            "document_title": "enum — Support for enumerations",
+            "section_title": "Utilities and Decorators",
+            "source_url": "https://docs.python.org/release/3.12.8/library/enum.html#utilities-and-decorators",
+            "text": "an enumeration’s __members__, gathering any aliases it finds; if any are found ValueError is raised with the details:\n\n>>> from enum import Enum, unique\n>>> @unique\n... class Mistake(Enum):\n...     ONE = 1\n...     TWO = 2\n...     THREE = 3\n...     FOUR = 3\n...\nTraceback (most recent call last):\n...\nValueError: duplicate values found in <enum 'Mistake'>: FOUR -> THREE\n\n@enum.verify\n\nA class decorator specifically for enumerations. Members from EnumCheck are used to specify which constraints should be checked on the decorated enumeration.\n\n"
+          },
+          {
+            "chunk_id": "library/enum#module-contents:160-32:224-381",
+            "document_title": "enum — Support for enumerations",
+            "section_title": "Module Contents",
+            "source_url": "https://docs.python.org/release/3.12.8/library/enum.html#module-contents",
+            "text": "STRICT, CONFORM, EJECT, and KEEP which allows for more fine-grained control over how invalid values are dealt with in an enumeration.\n\nauto\n\nInstances are replaced with an appropriate value for Enum members. StrEnum defaults to the lower-cased version of the member name, while other Enums default to 1 and increase from there.\n\nproperty()\n\nAllows Enum members to have attributes without conflicting with member names. The value and name attributes are implemented this way.\n\nunique()\n\nEnum class decorator that ensures only one name is bound to any one value.\n\nverify()\n\nEnum class decorator that checks user-selectable constraints on an enumeration.\n\nmember()\n\nMake obj a member. Can be used as a decorator.\n\n"
+          }
+        ]
+      },
+      "raw": "{\"status\": \"answered\", \"answer\": \"@enum.unique\\nA class decorator specifically for enumerations. It searches an enumeration\\u2019s __members__, gathering any aliases it finds; if any are found ValueError is raised with the details:\\n\\n\", \"claims\": [{\"text\": \"What does the enum.unique decorator do?\", \"citation_ids\": [\"library/enum#utilities-and-decorators:160-32:357-438\"]}, {\"text\": \"If an enumeration contains an alias, @enum.unique raises a ValueError with the details.\", \"citation_ids\": [\"library/enum#utilities-and-decorators:160-32:406-560\"]}]}",
+      "returned_model": "llama3.2:3b"
+    },
+    {
+      "payload": {
+        "question": "What does the enum.unique decorator do if an enumeration contains an alias?",
+        "evidence": [
+          {
+            "chunk_id": "library/enum#utilities-and-decorators:160-32:357-438",
+            "document_title": "enum — Support for enumerations",
+            "section_title": "Utilities and Decorators",
+            "source_url": "https://docs.python.org/release/3.12.8/library/enum.html#utilities-and-decorators",
+            "text": "attributes are defined in the Enum class, and Enum subclasses can define members with the names value and name.\n\nAdded in version 3.11.\n\n@enum.unique\n\nA class decorator specifically for enumerations. It searches an enumeration’s __members__, gathering any aliases it finds; if any are found ValueError is raised with the details:\n\n"
+          },
+          {
+            "chunk_id": "library/enum#utilities-and-decorators:160-32:406-560",
+            "document_title": "enum — Support for enumerations",
+            "section_title": "Utilities and Decorators",
+            "source_url": "https://docs.python.org/release/3.12.8/library/enum.html#utilities-and-decorators",
+            "text": "an enumeration’s __members__, gathering any aliases it finds; if any are found ValueError is raised with the details:\n\n>>> from enum import Enum, unique\n>>> @unique\n... class Mistake(Enum):\n...     ONE = 1\n...     TWO = 2\n...     THREE = 3\n...     FOUR = 3\n...\nTraceback (most recent call last):\n...\nValueError: duplicate values found in <enum 'Mistake'>: FOUR -> THREE\n\n@enum.verify\n\nA class decorator specifically for enumerations. Members from EnumCheck are used to specify which constraints should be checked on the decorated enumeration.\n\n"
+          },
+          {
+            "chunk_id": "library/enum#module-contents:160-32:224-381",
+            "document_title": "enum — Support for enumerations",
+            "section_title": "Module Contents",
+            "source_url": "https://docs.python.org/release/3.12.8/library/enum.html#module-contents",
+            "text": "STRICT, CONFORM, EJECT, and KEEP which allows for more fine-grained control over how invalid values are dealt with in an enumeration.\n\nauto\n\nInstances are replaced with an appropriate value for Enum members. StrEnum defaults to the lower-cased version of the member name, while other Enums default to 1 and increase from there.\n\nproperty()\n\nAllows Enum members to have attributes without conflicting with member names. The value and name attributes are implemented this way.\n\nunique()\n\nEnum class decorator that ensures only one name is bound to any one value.\n\nverify()\n\nEnum class decorator that checks user-selectable constraints on an enumeration.\n\nmember()\n\nMake obj a member. Can be used as a decorator.\n\n"
+          }
+        ],
+        "correction": "Answer must consist of complete cited sentences"
+      },
+      "raw": "{\"status\": \"answered\", \"answer\": \"If an enumeration contains an alias, the @enum.unique decorator raises a ValueError with the details: duplicate values found in <enum 'Mistake'>: FOUR -> THREE.\", \"claims\": [{\"text\": \"If an enumeration contains an alias, the @enum.unique decorator raises a ValueError with the details: duplicate values found in <enum 'Mistake'>: FOUR -> THREE.\", \"citation_ids\": [\"library/enum#utilities-and-decorators:160-32:406-560\"]}]}",
+      "returned_model": "llama3.2:3b"
+    }
+  ],
+  "cited_chunk_ids": [
+    "library/enum#utilities-and-decorators:160-32:406-560"
+  ],
+  "citation_validation": "passed"
+}

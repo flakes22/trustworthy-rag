@@ -1,0 +1,15 @@
+{
+  "response_sha256": "51c2bd2499ee638580b08bf171afda9ef2e0045d6ce86a021c4314a649404888",
+  "reviewer": "AI-assisted Codex review; human verification pending",
+  "correct": false,
+  "correctness_reason": "The stopping condition does not explain how to bound consumption of an infinite input.",
+  "claims": [
+    [
+      {
+        "assertion": "Iteration continues until the longest iterable is exhausted.",
+        "label": "supported",
+        "reason": "The zip_longest entry explicitly states this stopping condition."
+      }
+    ]
+  ]
+}

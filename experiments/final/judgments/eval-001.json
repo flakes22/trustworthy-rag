@@ -1,0 +1,22 @@
+{
+  "response_sha256": "33f2e4787d96a08f52924a5f549d2bfba2531ac14d2db315ed3dfdb56163c862",
+  "reviewer": "AI-assisted Codex review; human verification pending",
+  "correct": false,
+  "correctness_reason": "The displayed answer covers only the no-argument call. The all-zero case occurs in the claims but is missing from the answer text.",
+  "claims": [
+    [
+      {
+        "assertion": "math.gcd() without arguments returns 0.",
+        "label": "supported",
+        "reason": "The gcd paragraph explicitly gives 0 for a call without arguments."
+      }
+    ],
+    [
+      {
+        "assertion": "If all arguments are zero, then the returned value is 0.",
+        "label": "supported",
+        "reason": "The preceding sentence explicitly gives 0 when all inputs are zero."
+      }
+    ]
+  ]
+}

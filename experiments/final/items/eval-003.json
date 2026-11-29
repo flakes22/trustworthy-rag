@@ -1,0 +1,153 @@
+{
+  "question_id": "eval-003",
+  "question": "Which exception does ZipFile.getinfo raise for a member name missing from an open archive?",
+  "question_type": "direct_factual",
+  "answerable": true,
+  "expected_answer": "It raises KeyError.",
+  "required_evidence_groups": [
+    {
+      "group_id": "g1",
+      "answer_point": "It raises KeyError.",
+      "passages": [
+        {
+          "passage_id": "library/zipfile#zipfile-objects@4150-4312",
+          "doc_id": "library/zipfile",
+          "section_anchor": "zipfile-objects",
+          "char_start": 4150,
+          "char_end": 4312,
+          "text": "Return a ZipInfo object with information about the archive member name. Calling getinfo() for a name not currently contained in the archive will raise a KeyError.",
+          "source_url": "https://docs.python.org/release/3.12.8/library/zipfile.html#zipfile.ZipFile.getinfo",
+          "matching_chunk_ids": [
+            "library/zipfile#zipfile-objects:160-32:973-1120"
+          ]
+        }
+      ]
+    }
+  ],
+  "supporting_doc_ids": [
+    "library/zipfile"
+  ],
+  "review_status": "AI-assisted; pending manual verification",
+  "status": "answered",
+  "answer": "Calling getinfo() for a name not currently contained in the archive will raise a KeyError.",
+  "claims": [
+    {
+      "text": "Calling getinfo() for a name not currently contained in the archive will raise a KeyError.",
+      "citation_ids": [
+        "library/zipfile#zipfile-objects:160-32:1088-1205"
+      ]
+    }
+  ],
+  "abstention_reason": null,
+  "generation": {
+    "provider": "ollama",
+    "requested_model": "llama3.2:3b",
+    "returned_model": "llama3.2:3b",
+    "temperature": 0,
+    "seed": 42,
+    "timeout_seconds": 60,
+    "attempts": 2
+  },
+  "gate_threshold": null,
+  "gate_score": null,
+  "sources": [
+    {
+      "chunk_id": "library/zipfile#zipfile-objects:160-32:1088-1205",
+      "document_title": "zipfile — Work with ZIP archives",
+      "section_title": "ZipFile Objects",
+      "source_url": "https://docs.python.org/release/3.12.8/library/zipfile.html#zipfile-objects",
+      "text": "name. Calling getinfo() for a name not currently contained in the archive will raise a KeyError.\n\nZipFile.infolist()\n\nReturn a list containing a ZipInfo object for each member of the archive. The objects are in the same order as their entries in the actual ZIP file on disk if an existing archive was opened.\n\nZipFile.namelist()\n\nReturn a list of archive members by name.\n\nZipFile.open(name, mode='r', pwd=None, *, force_zip64=False)\n\n",
+      "rank": 1,
+      "score": 53.98736537787659,
+      "components": null
+    },
+    {
+      "chunk_id": "library/zipfile#zipfile-objects:160-32:973-1120",
+      "document_title": "zipfile — Work with ZIP archives",
+      "section_title": "ZipFile Objects",
+      "source_url": "https://docs.python.org/release/3.12.8/library/zipfile.html#zipfile-objects",
+      "text": "version 3.7: Add the compresslevel parameter.\n\nChanged in version 3.8: The strict_timestamps keyword-only parameter.\n\nChanged in version 3.11: Added support for specifying member name encoding for reading metadata in the zipfile’s directory and file headers.\n\nZipFile.close()\n\nClose the archive file. You must call close() before exiting your program or essential records will not be written.\n\nZipFile.getinfo(name)\n\nReturn a ZipInfo object with information about the archive member name. Calling getinfo() for a name not currently contained in the archive will raise a KeyError.\n\nZipFile.infolist()\n\n",
+      "rank": 2,
+      "score": 51.944203433445516,
+      "components": null
+    },
+    {
+      "chunk_id": "library/zipfile#zipfile-objects:160-32:1617-1774",
+      "document_title": "zipfile — Work with ZIP archives",
+      "section_title": "ZipFile Objects",
+      "source_url": "https://docs.python.org/release/3.12.8/library/zipfile.html#zipfile-objects",
+      "text": "in version 3.6: ZipFile.open() can now be used to write files into the archive with the mode='w' option.\n\nChanged in version 3.6: Calling open() on a closed ZipFile will raise a ValueError. Previously, a RuntimeError was raised.\n\nZipFile.extract(member, path=None, pwd=None)\n\nExtract a member from the archive to the current working directory; member must be its full name or a ZipInfo object. Its file information is extracted as accurately as possible. path specifies a different directory to extract to. member can be a filename or a ZipInfo object. pwd is the password used for encrypted files as a bytes object.\n\n",
+      "rank": 3,
+      "score": 35.703315769212935,
+      "components": null
+    }
+  ],
+  "latency_seconds": 57.50316023999949,
+  "attempts": [
+    {
+      "payload": {
+        "question": "Which exception does ZipFile.getinfo raise for a member name missing from an open archive?",
+        "evidence": [
+          {
+            "chunk_id": "library/zipfile#zipfile-objects:160-32:1088-1205",
+            "document_title": "zipfile — Work with ZIP archives",
+            "section_title": "ZipFile Objects",
+            "source_url": "https://docs.python.org/release/3.12.8/library/zipfile.html#zipfile-objects",
+            "text": "name. Calling getinfo() for a name not currently contained in the archive will raise a KeyError.\n\nZipFile.infolist()\n\nReturn a list containing a ZipInfo object for each member of the archive. The objects are in the same order as their entries in the actual ZIP file on disk if an existing archive was opened.\n\nZipFile.namelist()\n\nReturn a list of archive members by name.\n\nZipFile.open(name, mode='r', pwd=None, *, force_zip64=False)\n\n"
+          },
+          {
+            "chunk_id": "library/zipfile#zipfile-objects:160-32:973-1120",
+            "document_title": "zipfile — Work with ZIP archives",
+            "section_title": "ZipFile Objects",
+            "source_url": "https://docs.python.org/release/3.12.8/library/zipfile.html#zipfile-objects",
+            "text": "version 3.7: Add the compresslevel parameter.\n\nChanged in version 3.8: The strict_timestamps keyword-only parameter.\n\nChanged in version 3.11: Added support for specifying member name encoding for reading metadata in the zipfile’s directory and file headers.\n\nZipFile.close()\n\nClose the archive file. You must call close() before exiting your program or essential records will not be written.\n\nZipFile.getinfo(name)\n\nReturn a ZipInfo object with information about the archive member name. Calling getinfo() for a name not currently contained in the archive will raise a KeyError.\n\nZipFile.infolist()\n\n"
+          },
+          {
+            "chunk_id": "library/zipfile#zipfile-objects:160-32:1617-1774",
+            "document_title": "zipfile — Work with ZIP archives",
+            "section_title": "ZipFile Objects",
+            "source_url": "https://docs.python.org/release/3.12.8/library/zipfile.html#zipfile-objects",
+            "text": "in version 3.6: ZipFile.open() can now be used to write files into the archive with the mode='w' option.\n\nChanged in version 3.6: Calling open() on a closed ZipFile will raise a ValueError. Previously, a RuntimeError was raised.\n\nZipFile.extract(member, path=None, pwd=None)\n\nExtract a member from the archive to the current working directory; member must be its full name or a ZipInfo object. Its file information is extracted as accurately as possible. path specifies a different directory to extract to. member can be a filename or a ZipInfo object. pwd is the password used for encrypted files as a bytes object.\n\n"
+          }
+        ]
+      },
+      "raw": "{\"status\": \"answered\", \"answer\": \"KeyError\", \"claims\": [\n  {\"text\": \"Calling getinfo() for a name not currently contained in the archive will raise a KeyError.\", \"citation_ids\": [\"library/zipfile#zipfile-objects:160-32:1088-1205\"]}]}",
+      "returned_model": "llama3.2:3b"
+    },
+    {
+      "payload": {
+        "question": "Which exception does ZipFile.getinfo raise for a member name missing from an open archive?",
+        "evidence": [
+          {
+            "chunk_id": "library/zipfile#zipfile-objects:160-32:1088-1205",
+            "document_title": "zipfile — Work with ZIP archives",
+            "section_title": "ZipFile Objects",
+            "source_url": "https://docs.python.org/release/3.12.8/library/zipfile.html#zipfile-objects",
+            "text": "name. Calling getinfo() for a name not currently contained in the archive will raise a KeyError.\n\nZipFile.infolist()\n\nReturn a list containing a ZipInfo object for each member of the archive. The objects are in the same order as their entries in the actual ZIP file on disk if an existing archive was opened.\n\nZipFile.namelist()\n\nReturn a list of archive members by name.\n\nZipFile.open(name, mode='r', pwd=None, *, force_zip64=False)\n\n"
+          },
+          {
+            "chunk_id": "library/zipfile#zipfile-objects:160-32:973-1120",
+            "document_title": "zipfile — Work with ZIP archives",
+            "section_title": "ZipFile Objects",
+            "source_url": "https://docs.python.org/release/3.12.8/library/zipfile.html#zipfile-objects",
+            "text": "version 3.7: Add the compresslevel parameter.\n\nChanged in version 3.8: The strict_timestamps keyword-only parameter.\n\nChanged in version 3.11: Added support for specifying member name encoding for reading metadata in the zipfile’s directory and file headers.\n\nZipFile.close()\n\nClose the archive file. You must call close() before exiting your program or essential records will not be written.\n\nZipFile.getinfo(name)\n\nReturn a ZipInfo object with information about the archive member name. Calling getinfo() for a name not currently contained in the archive will raise a KeyError.\n\nZipFile.infolist()\n\n"
+          },
+          {
+            "chunk_id": "library/zipfile#zipfile-objects:160-32:1617-1774",
+            "document_title": "zipfile — Work with ZIP archives",
+            "section_title": "ZipFile Objects",
+            "source_url": "https://docs.python.org/release/3.12.8/library/zipfile.html#zipfile-objects",
+            "text": "in version 3.6: ZipFile.open() can now be used to write files into the archive with the mode='w' option.\n\nChanged in version 3.6: Calling open() on a closed ZipFile will raise a ValueError. Previously, a RuntimeError was raised.\n\nZipFile.extract(member, path=None, pwd=None)\n\nExtract a member from the archive to the current working directory; member must be its full name or a ZipInfo object. Its file information is extracted as accurately as possible. path specifies a different directory to extract to. member can be a filename or a ZipInfo object. pwd is the password used for encrypted files as a bytes object.\n\n"
+          }
+        ],
+        "correction": "Answer must consist of complete cited sentences"
+      },
+      "raw": "{\"status\": \"answered\", \"answer\": \"Calling getinfo() for a name not currently contained in the archive will raise a KeyError.\", \"claims\": [{\"text\": \"Calling getinfo() for a name not currently contained in the archive will raise a KeyError.\", \"citation_ids\": [\"library/zipfile#zipfile-objects:160-32:1088-1205\"]}]}\n\n",
+      "returned_model": "llama3.2:3b"
+    }
+  ],
+  "cited_chunk_ids": [
+    "library/zipfile#zipfile-objects:160-32:1088-1205"
+  ],
+  "citation_validation": "passed"
+}

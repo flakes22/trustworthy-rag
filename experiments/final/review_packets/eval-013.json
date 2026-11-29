@@ -1,0 +1,20 @@
+{
+  "question_id": "eval-013",
+  "response_sha256": "2359fe1f606330d90a703e3173fefa23f8423786209a54e671a779be82cb5210",
+  "faithfulness_prompts": [
+    {
+      "instruction": "Split the quoted claim into individual factual assertions if needed. Using ONLY the attached cited passages, mark each supported, unsupported (insufficient evidence), or contradicted (explicit conflict). Give a brief justification. Do not use a reference answer or world knowledge.",
+      "claim": "Raised when a generator or coroutine is closed; see generator.close() and coroutine.close(). It directly inherits from BaseException instead of Exception since it is technically not an error.",
+      "cited_passages": {
+        "library/exceptions#concrete-exceptions:160-32:97-252": "and the object that was accessed for said attribute, respectively.\n\nChanged in version 3.10: Added the name and obj attributes.\n\nexception EOFError\n\nRaised when the input() function hits an end-of-file condition (EOF) without reading any data. (N.B.: the io.IOBase.read() and io.IOBase.readline() methods return an empty string when they hit EOF.)\n\nexception FloatingPointError\n\nNot currently used.\n\nexception GeneratorExit\n\nRaised when a generator or coroutine is closed; see generator.close() and coroutine.close(). It directly inherits from BaseException instead of Exception since it is technically not an error.\n\nexception ImportError\n\n"
+      }
+    }
+  ],
+  "correctness_prompt": {
+    "instruction": "Compare the displayed answer with the question and reference answer. Mark correct only if it answers all essential parts without a material error. Assess correctness independently of citations.",
+    "question": "What is the direct base class of GeneratorExit, and when is it raised?",
+    "answer": "Raised when a generator or coroutine is closed; see generator.close() and coroutine.close(). It directly inherits from BaseException instead of Exception since it is technically not an error.",
+    "reference": "It inherits directly from BaseException and is raised when a generator or coroutine is closed.",
+    "answerable": true
+  }
+}

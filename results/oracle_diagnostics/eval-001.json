@@ -1,0 +1,60 @@
+{
+  "diagnostic": "oracle context; excluded from held-out metrics",
+  "question_id": "eval-001",
+  "question": "What does math.gcd return with no arguments, and what does it return when all its arguments are zero?",
+  "expected_answer": "Both calls return 0.",
+  "final_response_sha256": "33f2e4787d96a08f52924a5f549d2bfba2531ac14d2db315ed3dfdb56163c862",
+  "model": "llama3.2:3b",
+  "seed": 42,
+  "temperature": 0,
+  "oracle_evidence": [
+    {
+      "chunk_id": "oracle:library/math#number-theoretic-and-representation-functions@3153-3244",
+      "document_title": "library/math",
+      "section_title": "number-theoretic-and-representation-functions",
+      "source_url": "https://docs.python.org/release/3.12.8/library/math.html#math.gcd",
+      "text": "If all arguments are zero, then the returned value is 0. gcd() without arguments returns 0."
+    }
+  ],
+  "result": {
+    "status": "answered",
+    "answer": "gcd() without arguments returns 0.",
+    "claims": [
+      {
+        "text": "gcd() without arguments returns 0.",
+        "citation_ids": [
+          "oracle:library/math#number-theoretic-and-representation-functions@3153-3244"
+        ]
+      }
+    ],
+    "abstention_reason": null,
+    "generation": {
+      "provider": "ollama",
+      "requested_model": "llama3.2:3b",
+      "returned_model": "llama3.2:3b",
+      "temperature": 0,
+      "seed": 42,
+      "timeout_seconds": 60,
+      "attempts": 1
+    }
+  },
+  "attempts": [
+    {
+      "payload": {
+        "question": "What does math.gcd return with no arguments, and what does it return when all its arguments are zero?",
+        "evidence": [
+          {
+            "chunk_id": "oracle:library/math#number-theoretic-and-representation-functions@3153-3244",
+            "document_title": "library/math",
+            "section_title": "number-theoretic-and-representation-functions",
+            "source_url": "https://docs.python.org/release/3.12.8/library/math.html#math.gcd",
+            "text": "If all arguments are zero, then the returned value is 0. gcd() without arguments returns 0."
+          }
+        ]
+      },
+      "raw": "{\"status\": \"answered\", \"answer\": \"gcd() without arguments returns 0.\", \"claims\": [{\"text\": \"gcd() without arguments returns 0.\", \"citation_ids\": [\"oracle:library/math#number-theoretic-and-representation-functions@3153-3244\"]}]}\n\n",
+      "returned_model": "llama3.2:3b"
+    }
+  ],
+  "latency_seconds": 9.215450476000115
+}

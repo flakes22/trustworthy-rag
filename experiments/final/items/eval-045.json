@@ -1,0 +1,131 @@
+{
+  "question_id": "eval-045",
+  "question": "In CPython 3.12.8, how many entries can the compiled-pattern cache used by re.compile hold before eviction?",
+  "question_type": "unanswerable",
+  "answerable": false,
+  "expected_answer": null,
+  "required_evidence_groups": [],
+  "supporting_doc_ids": [],
+  "review_status": "AI-assisted; pending manual verification",
+  "unanswerable_kind": "in_domain_missing",
+  "unanswerable_reason": "The re page mentions caching recent patterns but gives no numeric capacity. The implementation source is outside the corpus.",
+  "absence_search_terms": [
+    "cache",
+    "re.compile",
+    "_MAXCACHE"
+  ],
+  "status": "abstained",
+  "answer": "The available documents do not contain sufficient information to answer this question.",
+  "claims": [],
+  "abstention_reason": "Missing information on cache eviction size for compiled-pattern cache used by re.compile.",
+  "generation": {
+    "provider": "ollama",
+    "requested_model": "llama3.2:3b",
+    "returned_model": "llama3.2:3b",
+    "temperature": 0,
+    "seed": 42,
+    "timeout_seconds": 60,
+    "attempts": 2
+  },
+  "abstention_origin": "model",
+  "gate_threshold": null,
+  "gate_score": null,
+  "sources": [
+    {
+      "chunk_id": "library/re#functions:160-32:0-149",
+      "document_title": "re — Regular expression operations",
+      "section_title": "Functions",
+      "source_url": "https://docs.python.org/release/3.12.8/library/re.html#functions",
+      "text": "re.compile(pattern, flags=0)\n\nCompile a regular expression pattern into a regular expression object, which can be used for matching using its match(), search() and other methods, described below.\n\nThe expression’s behaviour can be modified by specifying a flags value. Values can be any of the flags variables, combined using bitwise OR (the | operator).\n\nThe sequence\n\nprog = re.compile(pattern)\nresult = prog.match(string)\n\nis equivalent to\n\nresult = re.match(pattern, string)\n\nbut using re.compile() and saving the resulting regular expression object for reuse is more efficient when the expression will be used several times in a single program.\n\nNote\n\n",
+      "rank": 1,
+      "score": 38.632203704228786,
+      "components": null
+    },
+    {
+      "chunk_id": "library/re#functions:160-32:117-264",
+      "document_title": "re — Regular expression operations",
+      "section_title": "Functions",
+      "source_url": "https://docs.python.org/release/3.12.8/library/re.html#functions",
+      "text": ".compile() and saving the resulting regular expression object for reuse is more efficient when the expression will be used several times in a single program.\n\nNote\n\nThe compiled versions of the most recent patterns passed to re.compile() and the module-level matching functions are cached, so programs that use only a few regular expressions at a time needn’t worry about compiling regular expressions.\n\nre.search(pattern, string, flags=0)\n\nScan through string looking for the first location where the regular expression pattern produces a match, and return a corresponding Match. Return None if no position in the string matches the pattern; note that this is different from finding a zero-length match at some point in the string.\n\n",
+      "rank": 2,
+      "score": 35.384446795147205,
+      "components": null
+    },
+    {
+      "chunk_id": "library/re#regular-expression-objects:160-32:0-117",
+      "document_title": "re — Regular expression operations",
+      "section_title": "Regular Expression Objects",
+      "source_url": "https://docs.python.org/release/3.12.8/library/re.html#regular-expression-objects",
+      "text": "class re.Pattern\n\nCompiled regular expression object returned by re.compile().\n\nChanged in version 3.9: re.Pattern supports [] to indicate a Unicode (str) or bytes pattern. See Generic Alias Type.\n\nPattern.search(string[, pos[, endpos]])\n\nScan through string looking for the first location where this regular expression produces a match, and return a corresponding Match. Return None if no position in the string matches the pattern; note that this is different from finding a zero-length match at some point in the string.\n\n",
+      "rank": 3,
+      "score": 33.66416083713482,
+      "components": null
+    }
+  ],
+  "latency_seconds": 45.14840540300065,
+  "attempts": [
+    {
+      "payload": {
+        "question": "In CPython 3.12.8, how many entries can the compiled-pattern cache used by re.compile hold before eviction?",
+        "evidence": [
+          {
+            "chunk_id": "library/re#functions:160-32:0-149",
+            "document_title": "re — Regular expression operations",
+            "section_title": "Functions",
+            "source_url": "https://docs.python.org/release/3.12.8/library/re.html#functions",
+            "text": "re.compile(pattern, flags=0)\n\nCompile a regular expression pattern into a regular expression object, which can be used for matching using its match(), search() and other methods, described below.\n\nThe expression’s behaviour can be modified by specifying a flags value. Values can be any of the flags variables, combined using bitwise OR (the | operator).\n\nThe sequence\n\nprog = re.compile(pattern)\nresult = prog.match(string)\n\nis equivalent to\n\nresult = re.match(pattern, string)\n\nbut using re.compile() and saving the resulting regular expression object for reuse is more efficient when the expression will be used several times in a single program.\n\nNote\n\n"
+          },
+          {
+            "chunk_id": "library/re#functions:160-32:117-264",
+            "document_title": "re — Regular expression operations",
+            "section_title": "Functions",
+            "source_url": "https://docs.python.org/release/3.12.8/library/re.html#functions",
+            "text": ".compile() and saving the resulting regular expression object for reuse is more efficient when the expression will be used several times in a single program.\n\nNote\n\nThe compiled versions of the most recent patterns passed to re.compile() and the module-level matching functions are cached, so programs that use only a few regular expressions at a time needn’t worry about compiling regular expressions.\n\nre.search(pattern, string, flags=0)\n\nScan through string looking for the first location where the regular expression pattern produces a match, and return a corresponding Match. Return None if no position in the string matches the pattern; note that this is different from finding a zero-length match at some point in the string.\n\n"
+          },
+          {
+            "chunk_id": "library/re#regular-expression-objects:160-32:0-117",
+            "document_title": "re — Regular expression operations",
+            "section_title": "Regular Expression Objects",
+            "source_url": "https://docs.python.org/release/3.12.8/library/re.html#regular-expression-objects",
+            "text": "class re.Pattern\n\nCompiled regular expression object returned by re.compile().\n\nChanged in version 3.9: re.Pattern supports [] to indicate a Unicode (str) or bytes pattern. See Generic Alias Type.\n\nPattern.search(string[, pos[, endpos]])\n\nScan through string looking for the first location where this regular expression produces a match, and return a corresponding Match. Return None if no position in the string matches the pattern; note that this is different from finding a zero-length match at some point in the string.\n\n"
+          }
+        ]
+      },
+      "raw": "{\"status\": \"abstained\", \"answer\": \"\", \"claims\": [{\"text\": \"The compiled versions of the most recent patterns passed to re.compile() and the module-level matching functions are cached, so programs that use only a few regular expressions at a time needn’t worry about compiling regular expressions.\", \"citation_ids\": [\"library/re#functions:160-32:117-264\"]}, {\"text\": \"Note\\n\", \"citation_ids\": []}], \"abstention_reason\": \"Missing information on the number of entries the compiled-pattern cache can hold before eviction.\"}",
+      "returned_model": "llama3.2:3b"
+    },
+    {
+      "payload": {
+        "question": "In CPython 3.12.8, how many entries can the compiled-pattern cache used by re.compile hold before eviction?",
+        "evidence": [
+          {
+            "chunk_id": "library/re#functions:160-32:0-149",
+            "document_title": "re — Regular expression operations",
+            "section_title": "Functions",
+            "source_url": "https://docs.python.org/release/3.12.8/library/re.html#functions",
+            "text": "re.compile(pattern, flags=0)\n\nCompile a regular expression pattern into a regular expression object, which can be used for matching using its match(), search() and other methods, described below.\n\nThe expression’s behaviour can be modified by specifying a flags value. Values can be any of the flags variables, combined using bitwise OR (the | operator).\n\nThe sequence\n\nprog = re.compile(pattern)\nresult = prog.match(string)\n\nis equivalent to\n\nresult = re.match(pattern, string)\n\nbut using re.compile() and saving the resulting regular expression object for reuse is more efficient when the expression will be used several times in a single program.\n\nNote\n\n"
+          },
+          {
+            "chunk_id": "library/re#functions:160-32:117-264",
+            "document_title": "re — Regular expression operations",
+            "section_title": "Functions",
+            "source_url": "https://docs.python.org/release/3.12.8/library/re.html#functions",
+            "text": ".compile() and saving the resulting regular expression object for reuse is more efficient when the expression will be used several times in a single program.\n\nNote\n\nThe compiled versions of the most recent patterns passed to re.compile() and the module-level matching functions are cached, so programs that use only a few regular expressions at a time needn’t worry about compiling regular expressions.\n\nre.search(pattern, string, flags=0)\n\nScan through string looking for the first location where the regular expression pattern produces a match, and return a corresponding Match. Return None if no position in the string matches the pattern; note that this is different from finding a zero-length match at some point in the string.\n\n"
+          },
+          {
+            "chunk_id": "library/re#regular-expression-objects:160-32:0-117",
+            "document_title": "re — Regular expression operations",
+            "section_title": "Regular Expression Objects",
+            "source_url": "https://docs.python.org/release/3.12.8/library/re.html#regular-expression-objects",
+            "text": "class re.Pattern\n\nCompiled regular expression object returned by re.compile().\n\nChanged in version 3.9: re.Pattern supports [] to indicate a Unicode (str) or bytes pattern. See Generic Alias Type.\n\nPattern.search(string[, pos[, endpos]])\n\nScan through string looking for the first location where this regular expression produces a match, and return a corresponding Match. Return None if no position in the string matches the pattern; note that this is different from finding a zero-length match at some point in the string.\n\n"
+          }
+        ],
+        "correction": "Invalid abstention"
+      },
+      "raw": "{\"status\": \"abstained\", \"answer\": \"\", \"claims\": [], \"abstention_reason\": \"Missing information on cache eviction size for compiled-pattern cache used by re.compile.\"}",
+      "returned_model": "llama3.2:3b"
+    }
+  ],
+  "cited_chunk_ids": [],
+  "citation_validation": "not_applicable"
+}

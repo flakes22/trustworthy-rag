@@ -1,0 +1,142 @@
+{
+  "question_id": "eval-015",
+  "question": "In a package initializer, which list explicitly identifies module names for a star import?",
+  "question_type": "direct_factual",
+  "answerable": true,
+  "expected_answer": "The __all__ list in the package’s __init__.py.",
+  "required_evidence_groups": [
+    {
+      "group_id": "g1",
+      "answer_point": "The __all__ list in the package’s __init__.py.",
+      "passages": [
+        {
+          "passage_id": "tutorial/modules#importing-from-a-package@455-678",
+          "doc_id": "tutorial/modules",
+          "section_anchor": "importing-from-a-package",
+          "char_start": 455,
+          "char_end": 678,
+          "text": "The import statement uses the following convention: if a package’s __init__.py code defines a list named __all__, it is taken to be the list of module names that should be imported when from package import * is encountered.",
+          "source_url": "https://docs.python.org/release/3.12.8/tutorial/modules.html#importing-from-a-package",
+          "matching_chunk_ids": [
+            "tutorial/modules#importing-from-a-package:160-32:0-150"
+          ]
+        }
+      ]
+    }
+  ],
+  "supporting_doc_ids": [
+    "tutorial/modules"
+  ],
+  "review_status": "AI-assisted; pending manual verification",
+  "status": "invalid_response",
+  "error": "Response failed schema or citation checks",
+  "generation": {
+    "provider": "ollama",
+    "requested_model": "llama3.2:3b",
+    "returned_model": "llama3.2:3b",
+    "temperature": 0,
+    "seed": 42,
+    "timeout_seconds": 60,
+    "attempts": 2
+  },
+  "gate_threshold": null,
+  "gate_score": null,
+  "sources": [
+    {
+      "chunk_id": "tutorial/modules#importing-from-a-package:160-32:0-150",
+      "document_title": "6. Modules",
+      "section_title": "6.4.1. Importing * From a Package",
+      "source_url": "https://docs.python.org/release/3.12.8/tutorial/modules.html#importing-from-a-package",
+      "text": "Now what happens when the user writes from sound.effects import *? Ideally, one would hope that this somehow goes out to the filesystem, finds which submodules are present in the package, and imports them all. This could take a long time and importing sub-modules might have unwanted side-effects that should only happen when the sub-module is explicitly imported.\n\nThe only solution is for the package author to provide an explicit index of the package. The import statement uses the following convention: if a package’s __init__.py code defines a list named __all__, it is taken to be the list of module names that should be imported when from package import * is encountered. ",
+      "rank": 1,
+      "score": 32.4177660841991,
+      "components": null
+    },
+    {
+      "chunk_id": "reference/simple_stmts#the-import-statement:160-32:690-829",
+      "document_title": "7. Simple statements",
+      "section_title": "7.11. The import statement",
+      "source_url": "https://docs.python.org/release/3.12.8/reference/simple_stmts.html#the-import-statement",
+      "text": ".baz imported, foo.bar.baz bound as baz\nfrom foo import attr       # foo imported and foo.attr bound as attr\n\nIf the list of identifiers is replaced by a star ('*'), all public names defined in the module are bound in the local namespace for the scope where the import statement occurs.\n\nThe public names defined by a module are determined by checking the module’s namespace for a variable named __all__; if defined, it must be a sequence of strings which are names defined or imported by that module. The names given in __all__ are all considered public and are required to exist. ",
+      "rank": 2,
+      "score": 31.558937185707517,
+      "components": null
+    },
+    {
+      "chunk_id": "tutorial/modules#importing-from-a-package:160-32:428-588",
+      "document_title": "6. Modules",
+      "section_title": "6.4.1. Importing * From a Package",
+      "source_url": "https://docs.python.org/release/3.12.8/tutorial/modules.html#importing-from-a-package",
+      "text": "reverse.py' submodule\n    return msg[::-1]    #     in the case of a 'from sound.effects import *'\n\nIf __all__ is not defined, the statement from sound.effects import * does not import all submodules from the package sound.effects into the current namespace; it only ensures that the package sound.effects has been imported (possibly running any initialization code in __init__.py) and then imports whatever names are defined in the package. This includes any names defined (and submodules explicitly loaded) by __init__.py. It also includes any submodules of the package that were explicitly loaded by previous import statements. Consider this code:\n\n",
+      "rank": 3,
+      "score": 28.241013918735796,
+      "components": null
+    }
+  ],
+  "latency_seconds": 60.72894117299984,
+  "attempts": [
+    {
+      "payload": {
+        "question": "In a package initializer, which list explicitly identifies module names for a star import?",
+        "evidence": [
+          {
+            "chunk_id": "tutorial/modules#importing-from-a-package:160-32:0-150",
+            "document_title": "6. Modules",
+            "section_title": "6.4.1. Importing * From a Package",
+            "source_url": "https://docs.python.org/release/3.12.8/tutorial/modules.html#importing-from-a-package",
+            "text": "Now what happens when the user writes from sound.effects import *? Ideally, one would hope that this somehow goes out to the filesystem, finds which submodules are present in the package, and imports them all. This could take a long time and importing sub-modules might have unwanted side-effects that should only happen when the sub-module is explicitly imported.\n\nThe only solution is for the package author to provide an explicit index of the package. The import statement uses the following convention: if a package’s __init__.py code defines a list named __all__, it is taken to be the list of module names that should be imported when from package import * is encountered. "
+          },
+          {
+            "chunk_id": "reference/simple_stmts#the-import-statement:160-32:690-829",
+            "document_title": "7. Simple statements",
+            "section_title": "7.11. The import statement",
+            "source_url": "https://docs.python.org/release/3.12.8/reference/simple_stmts.html#the-import-statement",
+            "text": ".baz imported, foo.bar.baz bound as baz\nfrom foo import attr       # foo imported and foo.attr bound as attr\n\nIf the list of identifiers is replaced by a star ('*'), all public names defined in the module are bound in the local namespace for the scope where the import statement occurs.\n\nThe public names defined by a module are determined by checking the module’s namespace for a variable named __all__; if defined, it must be a sequence of strings which are names defined or imported by that module. The names given in __all__ are all considered public and are required to exist. "
+          },
+          {
+            "chunk_id": "tutorial/modules#importing-from-a-package:160-32:428-588",
+            "document_title": "6. Modules",
+            "section_title": "6.4.1. Importing * From a Package",
+            "source_url": "https://docs.python.org/release/3.12.8/tutorial/modules.html#importing-from-a-package",
+            "text": "reverse.py' submodule\n    return msg[::-1]    #     in the case of a 'from sound.effects import *'\n\nIf __all__ is not defined, the statement from sound.effects import * does not import all submodules from the package sound.effects into the current namespace; it only ensures that the package sound.effects has been imported (possibly running any initialization code in __init__.py) and then imports whatever names are defined in the package. This includes any names defined (and submodules explicitly loaded) by __init__.py. It also includes any submodules of the package that were explicitly loaded by previous import statements. Consider this code:\n\n"
+          }
+        ]
+      },
+      "raw": "{\"status\": \"answered\", \"answer\": \"The list explicitly identifies module names for a star import is defined in the __all__ convention.\", \"claims\": [\n  {\"text\": \"The import statement uses the following convention: if a package’s __init__.py code defines a list named __all__, it is taken to be the list of module names that should be imported when from package import * is encountered.\", \"citation_ids\": [\"tutorial/modules#importing-from-a-package:160-32:0-150\"]}]}",
+      "returned_model": "llama3.2:3b"
+    },
+    {
+      "payload": {
+        "question": "In a package initializer, which list explicitly identifies module names for a star import?",
+        "evidence": [
+          {
+            "chunk_id": "tutorial/modules#importing-from-a-package:160-32:0-150",
+            "document_title": "6. Modules",
+            "section_title": "6.4.1. Importing * From a Package",
+            "source_url": "https://docs.python.org/release/3.12.8/tutorial/modules.html#importing-from-a-package",
+            "text": "Now what happens when the user writes from sound.effects import *? Ideally, one would hope that this somehow goes out to the filesystem, finds which submodules are present in the package, and imports them all. This could take a long time and importing sub-modules might have unwanted side-effects that should only happen when the sub-module is explicitly imported.\n\nThe only solution is for the package author to provide an explicit index of the package. The import statement uses the following convention: if a package’s __init__.py code defines a list named __all__, it is taken to be the list of module names that should be imported when from package import * is encountered. "
+          },
+          {
+            "chunk_id": "reference/simple_stmts#the-import-statement:160-32:690-829",
+            "document_title": "7. Simple statements",
+            "section_title": "7.11. The import statement",
+            "source_url": "https://docs.python.org/release/3.12.8/reference/simple_stmts.html#the-import-statement",
+            "text": ".baz imported, foo.bar.baz bound as baz\nfrom foo import attr       # foo imported and foo.attr bound as attr\n\nIf the list of identifiers is replaced by a star ('*'), all public names defined in the module are bound in the local namespace for the scope where the import statement occurs.\n\nThe public names defined by a module are determined by checking the module’s namespace for a variable named __all__; if defined, it must be a sequence of strings which are names defined or imported by that module. The names given in __all__ are all considered public and are required to exist. "
+          },
+          {
+            "chunk_id": "tutorial/modules#importing-from-a-package:160-32:428-588",
+            "document_title": "6. Modules",
+            "section_title": "6.4.1. Importing * From a Package",
+            "source_url": "https://docs.python.org/release/3.12.8/tutorial/modules.html#importing-from-a-package",
+            "text": "reverse.py' submodule\n    return msg[::-1]    #     in the case of a 'from sound.effects import *'\n\nIf __all__ is not defined, the statement from sound.effects import * does not import all submodules from the package sound.effects into the current namespace; it only ensures that the package sound.effects has been imported (possibly running any initialization code in __init__.py) and then imports whatever names are defined in the package. This includes any names defined (and submodules explicitly loaded) by __init__.py. It also includes any submodules of the package that were explicitly loaded by previous import statements. Consider this code:\n\n"
+          }
+        ],
+        "correction": "Answer must consist of complete cited sentences"
+      },
+      "raw": "{\"status\": \"answered\", \"answer\": \"The list explicitly identified for a star import in a package initializer is defined in the __init__.py code as named __all__.\", \"claims\": [{\"text\": \"The list of module names that should be imported when from package import * is encountered is taken to be the list of module names defined in the __init__.py code as named __all__.\", \"citation_ids\": [\"tutorial/modules#importing-from-a-package:160-32:0-150\"]}]}",
+      "returned_model": "llama3.2:3b"
+    }
+  ],
+  "cited_chunk_ids": [],
+  "citation_validation": "schema_or_citation_rejected"
+}

@@ -1,0 +1,127 @@
+{
+  "question_id": "eval-044",
+  "question": "Which is the largest country in the world?",
+  "question_type": "unanswerable",
+  "answerable": false,
+  "expected_answer": null,
+  "required_evidence_groups": [],
+  "supporting_doc_ids": [],
+  "review_status": "AI-assisted; pending manual verification",
+  "unanswerable_kind": "out_of_domain",
+  "unanswerable_reason": "No selected page documents shogi piece movement.",
+  "absence_search_terms": [
+    "shogi",
+    "before promotion"
+  ],
+  "status": "invalid_response",
+  "error": "Response failed schema or citation checks",
+  "generation": {
+    "provider": "ollama",
+    "requested_model": "llama3.2:3b",
+    "returned_model": "llama3.2:3b",
+    "temperature": 0,
+    "seed": 42,
+    "timeout_seconds": 60,
+    "attempts": 2
+  },
+  "gate_threshold": null,
+  "gate_score": null,
+  "sources": [
+    {
+      "chunk_id": "library/functions#built-in-functions:160-32:9851-9948",
+      "document_title": "Built-in Functions",
+      "section_title": "Built-in Functions",
+      "source_url": "https://docs.python.org/release/3.12.8/library/functions.html#built-in-functions",
+      "text": "max(iterable, *, default, key=None)\n\nmax(arg1, arg2, *args, key=None)\n\nReturn the largest item in an iterable or the largest of two or more arguments.\n\nIf one positional argument is provided, it should be an iterable. The largest item in the iterable is returned. If two or more positional arguments are provided, the largest of the positional arguments is returned.\n\n",
+      "rank": 1,
+      "score": 23.93310103974154,
+      "components": null
+    },
+    {
+      "chunk_id": "library/functions#built-in-functions:160-32:9916-10015",
+      "document_title": "Built-in Functions",
+      "section_title": "Built-in Functions",
+      "source_url": "https://docs.python.org/release/3.12.8/library/functions.html#built-in-functions",
+      "text": ". The largest item in the iterable is returned. If two or more positional arguments are provided, the largest of the positional arguments is returned.\n\nThere are two optional keyword-only arguments. The key argument specifies a one-argument ordering function like that used for list.sort(). The default argument specifies an object to return if the provided iterable is empty. If the iterable is empty and default is not provided, a ValueError is raised.\n\n",
+      "rank": 2,
+      "score": 21.63371524766245,
+      "components": null
+    },
+    {
+      "chunk_id": "library/stdtypes#string-methods:160-32:1414-1563",
+      "document_title": "Built-in Types",
+      "section_title": "String Methods",
+      "source_url": "https://docs.python.org/release/3.12.8/library/stdtypes.html#string-methods",
+      "text": "*mapping), except that mapping is used directly and not copied to a dict. This is useful if for example mapping is a dict subclass:\n\n>>> class Default(dict):\n...     def __missing__(self, key):\n...         return key\n...\n>>> '{name} was born in {country}'.format_map(Default(name='Guido'))\n'Guido was born in country'\n\nAdded in version 3.2.\n\nstr.index(sub[, start[, end]])\n\nLike find(), but raise ValueError when the substring is not found.\n\nstr.isalnum()\n\n",
+      "rank": 3,
+      "score": 21.02755531674721,
+      "components": null
+    }
+  ],
+  "latency_seconds": 26.15683559699937,
+  "attempts": [
+    {
+      "payload": {
+        "question": "Which is the largest country in the world?",
+        "evidence": [
+          {
+            "chunk_id": "library/functions#built-in-functions:160-32:9851-9948",
+            "document_title": "Built-in Functions",
+            "section_title": "Built-in Functions",
+            "source_url": "https://docs.python.org/release/3.12.8/library/functions.html#built-in-functions",
+            "text": "max(iterable, *, default, key=None)\n\nmax(arg1, arg2, *args, key=None)\n\nReturn the largest item in an iterable or the largest of two or more arguments.\n\nIf one positional argument is provided, it should be an iterable. The largest item in the iterable is returned. If two or more positional arguments are provided, the largest of the positional arguments is returned.\n\n"
+          },
+          {
+            "chunk_id": "library/functions#built-in-functions:160-32:9916-10015",
+            "document_title": "Built-in Functions",
+            "section_title": "Built-in Functions",
+            "source_url": "https://docs.python.org/release/3.12.8/library/functions.html#built-in-functions",
+            "text": ". The largest item in the iterable is returned. If two or more positional arguments are provided, the largest of the positional arguments is returned.\n\nThere are two optional keyword-only arguments. The key argument specifies a one-argument ordering function like that used for list.sort(). The default argument specifies an object to return if the provided iterable is empty. If the iterable is empty and default is not provided, a ValueError is raised.\n\n"
+          },
+          {
+            "chunk_id": "library/stdtypes#string-methods:160-32:1414-1563",
+            "document_title": "Built-in Types",
+            "section_title": "String Methods",
+            "source_url": "https://docs.python.org/release/3.12.8/library/stdtypes.html#string-methods",
+            "text": "*mapping), except that mapping is used directly and not copied to a dict. This is useful if for example mapping is a dict subclass:\n\n>>> class Default(dict):\n...     def __missing__(self, key):\n...         return key\n...\n>>> '{name} was born in {country}'.format_map(Default(name='Guido'))\n'Guido was born in country'\n\nAdded in version 3.2.\n\nstr.index(sub[, start[, end]])\n\nLike find(), but raise ValueError when the substring is not found.\n\nstr.isalnum()\n\n"
+          }
+        ]
+      },
+      "raw": "{\"status\": \"abstained\", \"answer\": \"\", \"claims\": [{\"text\": \"\", \"citation_ids\": []}], \"abstention_reason\": \"Missing essential part: 'country' or 'largest country in the world'\"}",
+      "returned_model": "llama3.2:3b"
+    },
+    {
+      "payload": {
+        "question": "Which is the largest country in the world?",
+        "evidence": [
+          {
+            "chunk_id": "library/functions#built-in-functions:160-32:9851-9948",
+            "document_title": "Built-in Functions",
+            "section_title": "Built-in Functions",
+            "source_url": "https://docs.python.org/release/3.12.8/library/functions.html#built-in-functions",
+            "text": "max(iterable, *, default, key=None)\n\nmax(arg1, arg2, *args, key=None)\n\nReturn the largest item in an iterable or the largest of two or more arguments.\n\nIf one positional argument is provided, it should be an iterable. The largest item in the iterable is returned. If two or more positional arguments are provided, the largest of the positional arguments is returned.\n\n"
+          },
+          {
+            "chunk_id": "library/functions#built-in-functions:160-32:9916-10015",
+            "document_title": "Built-in Functions",
+            "section_title": "Built-in Functions",
+            "source_url": "https://docs.python.org/release/3.12.8/library/functions.html#built-in-functions",
+            "text": ". The largest item in the iterable is returned. If two or more positional arguments are provided, the largest of the positional arguments is returned.\n\nThere are two optional keyword-only arguments. The key argument specifies a one-argument ordering function like that used for list.sort(). The default argument specifies an object to return if the provided iterable is empty. If the iterable is empty and default is not provided, a ValueError is raised.\n\n"
+          },
+          {
+            "chunk_id": "library/stdtypes#string-methods:160-32:1414-1563",
+            "document_title": "Built-in Types",
+            "section_title": "String Methods",
+            "source_url": "https://docs.python.org/release/3.12.8/library/stdtypes.html#string-methods",
+            "text": "*mapping), except that mapping is used directly and not copied to a dict. This is useful if for example mapping is a dict subclass:\n\n>>> class Default(dict):\n...     def __missing__(self, key):\n...         return key\n...\n>>> '{name} was born in {country}'.format_map(Default(name='Guido'))\n'Guido was born in country'\n\nAdded in version 3.2.\n\nstr.index(sub[, start[, end]])\n\nLike find(), but raise ValueError when the substring is not found.\n\nstr.isalnum()\n\n"
+          }
+        ],
+        "correction": "Invalid abstention"
+      },
+      "raw": "{\"status\": \"abstained\", \"answer\": \"\", \"claims\": [{\"text\": \"The largest item in an iterable or the largest of two or more arguments.\", \"citation_ids\": []}, {\"text\": \"If one positional argument is provided, it should be an iterable. The largest item in the iterable is returned.\", \"citation_ids\": []}], \"abstention_reason\": \"Missing information about geographical entities and their sizes.\"}",
+      "returned_model": "llama3.2:3b"
+    }
+  ],
+  "cited_chunk_ids": [],
+  "citation_validation": "schema_or_citation_rejected"
+}

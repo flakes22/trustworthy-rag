@@ -1,0 +1,187 @@
+{
+  "question_id": "eval-033",
+  "question": "I read JSON prices from a file and need decimal rounding to the exponent of a reference price. Which json.load hook should receive decimal.Decimal, and which Decimal method then uses the reference exponent?",
+  "question_type": "multi_document",
+  "answerable": true,
+  "expected_answer": "Set parse_float=decimal.Decimal so the numeric string is parsed as a Decimal. Call price.quantize(reference) to round to the exponent of reference.",
+  "required_evidence_groups": [
+    {
+      "group_id": "g1",
+      "answer_point": "json.load passes the float token string to parse_float.",
+      "passages": [
+        {
+          "passage_id": "library/json#basic-usage@4345-4592",
+          "doc_id": "library/json",
+          "section_anchor": "basic-usage",
+          "char_start": 4345,
+          "char_end": 4592,
+          "text": "parse_float is an optional function that will be called with the string of every JSON float to be decoded. By default, this is equivalent to float(num_str). This can be used to use another datatype or parser for JSON floats (e.g. decimal.Decimal).",
+          "source_url": "https://docs.python.org/release/3.12.8/library/json.html#json.load",
+          "matching_chunk_ids": [
+            "library/json#basic-usage:160-32:1131-1287"
+          ]
+        },
+        {
+          "passage_id": "library/json#encoders-and-decoders@1129-1376",
+          "doc_id": "library/json",
+          "section_anchor": "encoders-and-decoders",
+          "char_start": 1129,
+          "char_end": 1376,
+          "text": "parse_float is an optional function that will be called with the string of every JSON float to be decoded. By default, this is equivalent to float(num_str). This can be used to use another datatype or parser for JSON floats (e.g. decimal.Decimal).",
+          "source_url": "https://docs.python.org/release/3.12.8/library/json.html#json.JSONDecoder",
+          "matching_chunk_ids": [
+            "library/json#encoders-and-decoders:160-32:251-391"
+          ]
+        }
+      ]
+    },
+    {
+      "group_id": "g2",
+      "answer_point": "Decimal.quantize takes the exponent from its second operand.",
+      "passages": [
+        {
+          "passage_id": "library/decimal#decimal-objects@14599-14746",
+          "doc_id": "library/decimal",
+          "section_anchor": "decimal-objects",
+          "char_start": 14599,
+          "char_end": 14746,
+          "text": "quantize(exp, rounding=None, context=None)\n\nReturn a value equal to the first operand after rounding and having the exponent of the second operand.",
+          "source_url": "https://docs.python.org/release/3.12.8/library/decimal.html#decimal.Decimal.quantize",
+          "matching_chunk_ids": [
+            "library/decimal#decimal-objects:160-32:3614-3735"
+          ]
+        }
+      ]
+    }
+  ],
+  "supporting_doc_ids": [
+    "library/decimal",
+    "library/json"
+  ],
+  "review_status": "AI-assisted; pending manual verification",
+  "necessity_check": [
+    {
+      "doc_id": "library/json",
+      "supplies": "g1",
+      "missing_if_used_alone": "Decimal.quantize takes the exponent from its second operand.",
+      "api_probe": "parse_float"
+    },
+    {
+      "doc_id": "library/decimal",
+      "supplies": "g2",
+      "missing_if_used_alone": "json.load passes the float token string to parse_float.",
+      "api_probe": "quantize"
+    }
+  ],
+  "status": "invalid_response",
+  "error": "Response failed schema or citation checks",
+  "generation": {
+    "provider": "ollama",
+    "requested_model": "llama3.2:3b",
+    "returned_model": "llama3.2:3b",
+    "temperature": 0,
+    "seed": 42,
+    "timeout_seconds": 60,
+    "attempts": 2
+  },
+  "gate_threshold": null,
+  "gate_score": null,
+  "sources": [
+    {
+      "chunk_id": "library/json#basic-usage:160-32:901-1047",
+      "document_title": "json — JSON encoder and decoder",
+      "section_title": "Basic Usage",
+      "source_url": "https://docs.python.org/release/3.12.8/library/json.html#basic-usage",
+      "text": ", the dictionary may not equal the original one. That is, loads(dumps(x)) != x if x has non-string keys.\n\njson.load(fp, *, cls=None, object_hook=None, parse_float=None, parse_int=None, parse_constant=None, object_pairs_hook=None, **kw)\n\nDeserialize fp (a .read()-supporting text file or binary file containing a JSON document) to a Python object using this conversion table.\n\nobject_hook is an optional function that will be called with the result of any object literal decoded (a dict). ",
+      "rank": 1,
+      "score": 64.57230242914953,
+      "components": null
+    },
+    {
+      "chunk_id": "tutorial/inputoutput#saving-structured-data-with-json:160-32:354-483",
+      "document_title": "7. Input and Output",
+      "section_title": "7.2.2. Saving structured data with json",
+      "source_url": "https://docs.python.org/release/3.12.8/tutorial/inputoutput.html#saving-structured-data-with-json",
+      "text": ".dump(x, f)\n\nTo decode the object again, if f is a binary file or text file object which has been opened for reading:\n\nx = json.load(f)\n\nNote\n\nJSON files must be encoded in UTF-8. Use encoding=\"utf-8\" when opening JSON file as a text file for both of reading and writing.\n\nThis simple serialization technique can handle lists and dictionaries, but serializing arbitrary class instances in JSON requires a bit of extra effort. The reference for the json module contains an explanation of this.\n\nSee also\n\npickle - the pickle module\n\n",
+      "rank": 2,
+      "score": 62.071222825500286,
+      "components": null
+    },
+    {
+      "chunk_id": "library/decimal#decimal-objects:160-32:4433-4570",
+      "document_title": "decimal — Decimal fixed-point and floating-point arithmetic",
+      "section_title": "Decimal objects",
+      "source_url": "https://docs.python.org/release/3.12.8/library/decimal.html#decimal-objects",
+      "text": ". The sign and exponent of the first operand are unchanged.\n\nsqrt(context=None)\n\nReturn the square root of the argument to full precision.\n\nto_eng_string(context=None)\n\nConvert to a string, using engineering notation if an exponent is needed.\n\nEngineering notation has an exponent which is a multiple of 3. This can leave up to 3 digits to the left of the decimal place and may require the addition of either one or two trailing zeros.\n\nFor example, this converts Decimal('123E+1') to Decimal('1.23E+3').\n\nto_integral(rounding=None, context=None)\n\n",
+      "rank": 3,
+      "score": 59.429337966161015,
+      "components": null
+    }
+  ],
+  "latency_seconds": 91.9509020179994,
+  "attempts": [
+    {
+      "payload": {
+        "question": "I read JSON prices from a file and need decimal rounding to the exponent of a reference price. Which json.load hook should receive decimal.Decimal, and which Decimal method then uses the reference exponent?",
+        "evidence": [
+          {
+            "chunk_id": "library/json#basic-usage:160-32:901-1047",
+            "document_title": "json — JSON encoder and decoder",
+            "section_title": "Basic Usage",
+            "source_url": "https://docs.python.org/release/3.12.8/library/json.html#basic-usage",
+            "text": ", the dictionary may not equal the original one. That is, loads(dumps(x)) != x if x has non-string keys.\n\njson.load(fp, *, cls=None, object_hook=None, parse_float=None, parse_int=None, parse_constant=None, object_pairs_hook=None, **kw)\n\nDeserialize fp (a .read()-supporting text file or binary file containing a JSON document) to a Python object using this conversion table.\n\nobject_hook is an optional function that will be called with the result of any object literal decoded (a dict). "
+          },
+          {
+            "chunk_id": "tutorial/inputoutput#saving-structured-data-with-json:160-32:354-483",
+            "document_title": "7. Input and Output",
+            "section_title": "7.2.2. Saving structured data with json",
+            "source_url": "https://docs.python.org/release/3.12.8/tutorial/inputoutput.html#saving-structured-data-with-json",
+            "text": ".dump(x, f)\n\nTo decode the object again, if f is a binary file or text file object which has been opened for reading:\n\nx = json.load(f)\n\nNote\n\nJSON files must be encoded in UTF-8. Use encoding=\"utf-8\" when opening JSON file as a text file for both of reading and writing.\n\nThis simple serialization technique can handle lists and dictionaries, but serializing arbitrary class instances in JSON requires a bit of extra effort. The reference for the json module contains an explanation of this.\n\nSee also\n\npickle - the pickle module\n\n"
+          },
+          {
+            "chunk_id": "library/decimal#decimal-objects:160-32:4433-4570",
+            "document_title": "decimal — Decimal fixed-point and floating-point arithmetic",
+            "section_title": "Decimal objects",
+            "source_url": "https://docs.python.org/release/3.12.8/library/decimal.html#decimal-objects",
+            "text": ". The sign and exponent of the first operand are unchanged.\n\nsqrt(context=None)\n\nReturn the square root of the argument to full precision.\n\nto_eng_string(context=None)\n\nConvert to a string, using engineering notation if an exponent is needed.\n\nEngineering notation has an exponent which is a multiple of 3. This can leave up to 3 digits to the left of the decimal place and may require the addition of either one or two trailing zeros.\n\nFor example, this converts Decimal('123E+1') to Decimal('1.23E+3').\n\nto_integral(rounding=None, context=None)\n\n"
+          }
+        ]
+      },
+      "raw": "{\"status\": \"abstained\", \"answer\": \"\", \"claims\": [{\"text\": \"\", \"citation_ids\": []}], \"abstention_reason\": \"Missing information on which JSON load hook should receive decimal.Decimal and which Decimal method uses the reference exponent.\"}",
+      "returned_model": "llama3.2:3b"
+    },
+    {
+      "payload": {
+        "question": "I read JSON prices from a file and need decimal rounding to the exponent of a reference price. Which json.load hook should receive decimal.Decimal, and which Decimal method then uses the reference exponent?",
+        "evidence": [
+          {
+            "chunk_id": "library/json#basic-usage:160-32:901-1047",
+            "document_title": "json — JSON encoder and decoder",
+            "section_title": "Basic Usage",
+            "source_url": "https://docs.python.org/release/3.12.8/library/json.html#basic-usage",
+            "text": ", the dictionary may not equal the original one. That is, loads(dumps(x)) != x if x has non-string keys.\n\njson.load(fp, *, cls=None, object_hook=None, parse_float=None, parse_int=None, parse_constant=None, object_pairs_hook=None, **kw)\n\nDeserialize fp (a .read()-supporting text file or binary file containing a JSON document) to a Python object using this conversion table.\n\nobject_hook is an optional function that will be called with the result of any object literal decoded (a dict). "
+          },
+          {
+            "chunk_id": "tutorial/inputoutput#saving-structured-data-with-json:160-32:354-483",
+            "document_title": "7. Input and Output",
+            "section_title": "7.2.2. Saving structured data with json",
+            "source_url": "https://docs.python.org/release/3.12.8/tutorial/inputoutput.html#saving-structured-data-with-json",
+            "text": ".dump(x, f)\n\nTo decode the object again, if f is a binary file or text file object which has been opened for reading:\n\nx = json.load(f)\n\nNote\n\nJSON files must be encoded in UTF-8. Use encoding=\"utf-8\" when opening JSON file as a text file for both of reading and writing.\n\nThis simple serialization technique can handle lists and dictionaries, but serializing arbitrary class instances in JSON requires a bit of extra effort. The reference for the json module contains an explanation of this.\n\nSee also\n\npickle - the pickle module\n\n"
+          },
+          {
+            "chunk_id": "library/decimal#decimal-objects:160-32:4433-4570",
+            "document_title": "decimal — Decimal fixed-point and floating-point arithmetic",
+            "section_title": "Decimal objects",
+            "source_url": "https://docs.python.org/release/3.12.8/library/decimal.html#decimal-objects",
+            "text": ". The sign and exponent of the first operand are unchanged.\n\nsqrt(context=None)\n\nReturn the square root of the argument to full precision.\n\nto_eng_string(context=None)\n\nConvert to a string, using engineering notation if an exponent is needed.\n\nEngineering notation has an exponent which is a multiple of 3. This can leave up to 3 digits to the left of the decimal place and may require the addition of either one or two trailing zeros.\n\nFor example, this converts Decimal('123E+1') to Decimal('1.23E+3').\n\nto_integral(rounding=None, context=None)\n\n"
+          }
+        ],
+        "correction": "Invalid abstention"
+      },
+      "raw": "{\"status\": \"abstained\", \"answer\": \"\", \"claims\": [{\"text\": \"parse_float=None\", \"citation_ids\": [\"library/json#basic-usage:160-32:901-1047\"]}], \"abstention_reason\": \"Missing information on which Decimal method uses the reference exponent.\"}",
+      "returned_model": "llama3.2:3b"
+    }
+  ],
+  "cited_chunk_ids": [],
+  "citation_validation": "schema_or_citation_rejected"
+}
